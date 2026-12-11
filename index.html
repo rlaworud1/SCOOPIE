@@ -187,8 +187,8 @@
                             <!-- 브랜드 소개 레터링 -->
                             <h2 class="brand-story-title" id="brand-story-title" lang="en">Scoop Your Joy, Every Day!</h2>
                             <p class="brand-story-wordmark" lang="en"><span class="brand-story-wordmark-text">SCOOPIE</span>
-                            <!-- 모바일 브랜드 로고: 제공된 PNG 원본 사용 -->
-                            <img class="brand-story-wordmark-mobile" src="img/main/story_logo.png" alt="" width="370" height="98" loading="lazy"></p>
+                            <!-- 브랜드 로고: 모든 화면에서 제공된 PNG 원본 사용 -->
+                            <img class="brand-story-wordmark-mobile" src="img/main/story_logo.png" alt="SCOOPIE" width="370" height="98" loading="lazy"></p>
                             <!-- 브랜드 소개 케이크 -->
                             <img class="brand-story-cake" src="img/main/main_cake.png" alt="딸기와 생크림, 빨간 리본으로 장식한 SCOOPIE 케이크" width="800" height="800" loading="lazy">
                             </div>
@@ -336,7 +336,7 @@
 
                 <!-- 팝업 스토어 이벤트 -->
                 <article class="events-card events-card-popup" aria-labelledby="events-popup-title">
-                    <img class="events-photo" src="img/main/event_01.jpg" alt="분홍색 쇼케이스에 케이크가 진열된 SCOOPIE 팝업 스토어" width="436" height="398" loading="lazy">
+                    <div class="events-photo-frame"><img class="events-photo" src="img/main/event_01.jpg" alt="분홍색 쇼케이스에 케이크가 진열된 SCOOPIE 팝업 스토어" width="436" height="398" loading="lazy"></div>
                     <img class="events-clip" src="img/main/event_clip_01.png" alt="" width="32" height="58" loading="lazy">
                     <div class="events-copy">
                         <h3 id="events-popup-title" lang="en">HELLO, <span>SCOOPIE</span> !</h3>
@@ -348,7 +348,7 @@
 
                 <!-- 부산 협업 이벤트 -->
                 <article class="events-card events-card-busan" id="event-busan" aria-labelledby="events-busan-title">
-                    <img class="events-photo" src="img/main/event_02.jpg" alt="부산의 동백꽃을 닮은 붉은 케이크" width="429" height="391" loading="lazy">
+                    <div class="events-photo-frame"><img class="events-photo" src="img/main/event_02.jpg" alt="부산의 동백꽃을 닮은 붉은 케이크" width="429" height="391" loading="lazy"></div>
                     <img class="events-clip" src="img/main/event_clip_02.png" alt="" width="59" height="75" loading="lazy">
                     <div class="events-copy">
                         <h3 id="events-busan-title" lang="en"><span>SCOOPIE</span> X <span>BUSAN</span></h3>
@@ -361,6 +361,22 @@
         </section>
         <!-- 섹션5 매장 안내 -->
         <section class="store-guide" id="store-guide" aria-labelledby="store-guide-title">
+            <!-- 모바일 매장 사진 슬라이드 -->
+            <div class="store-guide-slideshow" role="region" aria-label="SCOOPIE 매장 사진 슬라이드" aria-roledescription="슬라이드 쇼">
+                <img class="is-active" src="img/main/store_mobile_01.jpg" alt="SCOOPIE 매장 사진 1" loading="lazy">
+                <img src="img/main/store_mobile_02.jpg" alt="SCOOPIE 매장 사진 2" loading="lazy" aria-hidden="true">
+                <img src="img/main/store_mobile_03.jpg" alt="SCOOPIE 매장 사진 3" loading="lazy" aria-hidden="true">
+                <img src="img/main/store_mobile_04.jpg" alt="SCOOPIE 매장 사진 4" loading="lazy" aria-hidden="true">
+                <img src="img/main/store_mobile_05.jpg" alt="SCOOPIE 매장 사진 5" loading="lazy" aria-hidden="true">
+                <!-- 모바일 매장 슬라이드 위치 표시 -->
+                <div class="store-guide-dots" role="group" aria-label="매장 사진 위치">
+                    <span data-store-dot="0" aria-label="1번째 사진" aria-current="true"></span>
+                    <span data-store-dot="1" aria-label="2번째 사진" aria-current="false"></span>
+                    <span data-store-dot="2" aria-label="3번째 사진" aria-current="false"></span>
+                    <span data-store-dot="3" aria-label="4번째 사진" aria-current="false"></span>
+                    <span data-store-dot="4" aria-label="5번째 사진" aria-current="false"></span>
+                </div>
+            </div>
             <div class="store-guide-inner">
                 <!-- 매장 안내 노트 -->
                 <div class="store-guide-note">
@@ -392,6 +408,7 @@
             <!-- SNS 별 장식 -->
             <div class="section-stars sns-stars" aria-hidden="true">
                 <img src="img/main/star.svg" alt=""><img src="img/main/star.svg" alt=""><img src="img/main/star.svg" alt=""><img src="img/main/star.svg" alt=""><img src="img/main/star.svg" alt=""><img src="img/main/star.svg" alt=""><img src="img/main/star.svg" alt=""><img src="img/main/star.svg" alt="">
+                <img src="img/main/star.svg" alt=""><img src="img/main/star.svg" alt=""><img src="img/main/star.svg" alt="">
             </div>
             <div class="sns-moments-inner">
                 <!-- SNS 사진 모음 -->

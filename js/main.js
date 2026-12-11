@@ -13,7 +13,7 @@
         const rootSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
         const tablet = matchMedia('(min-width: 361px) and (max-width: 768px)').matches;
         const mobile = matchMedia('(max-width: 360px)').matches;
-        const baseHeight = (mobile ? 42.8125 : tablet ? 37.75 : 68.5) * rootSize;
+        const baseHeight = (mobile ? 42.8125 : tablet ? 37.75 : 70.5) * rootSize;
         const innerWidth = section.querySelector('.brand-story-inner').clientWidth;
         const widthScale = matchMedia('(max-width: 768px)').matches ? Math.min(1, innerWidth / ((mobile ? 20 : tablet ? 41.25 : 75) * rootSize)) : 1;
         const height = mobile ? baseHeight * widthScale : Math.min(baseHeight * widthScale, Math.max(1, innerHeight - 8 * rootSize));
@@ -344,6 +344,51 @@
     }
     const observer = new IntersectionObserver(revealEvents, { threshold: .15, rootMargin: '0px 0px -12% 0px' });
     cards.forEach((card) => observer.observe(card));
+})();
+
+/* 태블릿·모바일 매장 사진 슬라이드 */
+// 태블릿·모바일에서 매장 사진 다섯 장을 파일 순서대로 반복 전환한다.
+(() => {
+    const slideshow = document.querySelector('.store-guide-slideshow');
+    if (!slideshow) return;
+    const slides = [...slideshow.querySelectorAll('img')];
+    const dots = [...slideshow.querySelectorAll('[data-store-dot]')];
+    const mobile = matchMedia('(max-width: 768px)');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    let current = 0;
+    let visible = false;
+    let timer;
+
+    // 선택한 사진과 하단 동그라미 표시를 함께 갱신한다.
+    function showStorePhoto(index) {
+        slides[current].classList.remove('is-active');
+        slides[current].setAttribute('aria-hidden', 'true');
+        current = index;
+        slides[current].classList.add('is-active');
+        slides[current].removeAttribute('aria-hidden');
+        dots.forEach((dot, dotIndex) => dot.setAttribute('aria-current', String(dotIndex === current)));
+    }
+
+    // 마지막 사진 다음에는 첫 사진으로 자연스럽게 돌아간다.
+    function showNextPhoto() {
+        showStorePhoto((current + 1) % slides.length);
+    }
+
+    // 화면 밖이나 다른 탭에서는 자동 전환을 멈춘다.
+    function updateStoreSlideshow() {
+        clearInterval(timer);
+        if (mobile.matches && visible && !document.hidden && !reducedMotion.matches && slides.length > 1) {
+            timer = setInterval(showNextPhoto, 4000);
+        }
+    }
+
+    new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        updateStoreSlideshow();
+    }).observe(slideshow);
+    mobile.addEventListener('change', updateStoreSlideshow);
+    reducedMotion.addEventListener('change', updateStoreSlideshow);
+    document.addEventListener('visibilitychange', updateStoreSlideshow);
 })();
 
 /* SNS 사진 무한 흐름 */

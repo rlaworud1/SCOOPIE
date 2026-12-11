@@ -190,8 +190,8 @@
 
 /* 섹션1 브랜드 소개 레이아웃 */
 .brand-story {
-    --brand-scene-height: 68.5rem;
-    --brand-scene-top: max(8rem, calc(50vh - 34.25rem));
+    --brand-scene-height: 70.5rem;
+    --brand-scene-top: max(8rem, calc(50vh - 35.25rem));
     position: relative;
     isolation: isolate;
     min-width: 78rem;
@@ -299,9 +299,10 @@
     -webkit-text-stroke: .75rem var(--color-strawberry);
     paint-order: stroke fill;
 }
-.brand-story-title { top: 0; left: 10rem; width: 57.5rem; }
-.brand-story-wordmark { top: 8.4375rem; left: 28.75rem; width: 20rem; }
-.brand-story-wordmark-mobile { display: none; }
+.brand-story-title { top: 0; left: 8.75rem; width: 57.5rem; font-family: "HS Jandari", "Hada Round", sans-serif; font-weight: 400; letter-spacing: .05em; -webkit-text-stroke-width: .5rem; }
+.brand-story-wordmark { top: 11rem; left: 27.5rem; width: 20rem; line-height: 0; -webkit-text-stroke: 0; }
+.brand-story-wordmark-text { display: none; }
+.brand-story-wordmark-mobile { display: block; width: 100%; height: auto; }
 
 /* 브랜드 소개 케이크 */
 .brand-story-cake-stage {
@@ -319,13 +320,13 @@
     height: var(--brand-scene-height);
 }
 /* 영어 문구와 케이크 전체가 화면 안에 보이는 고정 구도 */
-.brand-story-composition { position: relative; width: 75rem; height: 68.5rem; transform: scale(var(--brand-scene-scale, 1)); transform-origin: center top; }
+.brand-story-composition { position: relative; width: 75rem; height: 70.5rem; transform: scale(var(--brand-scene-scale, 1)); transform-origin: center top; }
 /* 신메뉴 전환 중 브랜드 고정 구도가 다시 드러나지 않게 처리 */
 .brand-story.is-covered-by-new-menu .brand-story-cake-stage { visibility: hidden; }
 .brand-story-cake {
     display: block;
     position: absolute;
-    top: 18.5rem;
+    top: 20.5rem;
     left: 13.4375rem;
     width: 50rem;
     height: auto;
@@ -566,6 +567,7 @@
 }
 
 /* 이벤트 사진과 클립 */
+.events-photo-frame { display: contents; }
 .events-photo,
 .events-clip { position: absolute; height: auto; }
 .events-card-popup .events-photo { top: 0; left: -.75rem; width: 27.25rem; height: 24.875rem; object-fit: cover; }
@@ -675,6 +677,8 @@
     .store-guide-more { transition: none; }
 }
 
+/* 모바일 매장 사진 슬라이드 표시 범위 */
+.store-guide-slideshow { display: none; }
 /* 섹션6 SNS 소개 레이아웃 */
 .sns-moments { position: relative; isolation: isolate; min-width: 78rem; height: 57.1875rem; overflow: clip; color: var(--color-text-body); background: var(--color-vanilla); }
 .sns-moments-inner { position: relative; z-index: 1; width: 75rem; height: 100%; margin-inline: auto; }
@@ -750,6 +754,7 @@
 .events-stars img:nth-child(11) { --star-x: 106rem; --star-y: 76rem; --star-size: 2.5rem; --star-angle: 20deg; }
 
 /* SNS 별 위치 */
+.sns-stars img:nth-child(n+9) { display: none; }
 .sns-stars img:nth-child(1) { --star-x: 12rem; --star-y: 10rem; --star-size: 2.75rem; --star-angle: 12deg; }
 .sns-stars img:nth-child(2) { --star-x: 109.5rem; --star-y: 3.75rem; --star-size: 2.75rem; --star-angle: 18deg; }
 .sns-stars img:nth-child(3) { --star-x: 60rem; --star-y: 11rem; --star-size: 5.5rem; --star-angle: 18deg; }
@@ -905,9 +910,10 @@
     .brand-story-cake-stage { top: 166.6667cqw; }
     .brand-story-composition { width: 41.25rem; height: 37.75rem; margin-left: -20.625rem; }
     .brand-story-title, .brand-story-wordmark { left: 0; width: 100%; font-size: 1.875rem; line-height: 2.75rem; -webkit-text-stroke-width: .375rem; }
-    .brand-story-title { top: .375rem; }
-    .brand-story-wordmark { top: 3.875rem; }
-    .brand-story-cake { top: 11.625rem; left: 8.75rem; width: 23.75rem; }
+    .brand-story-title { top: .375rem; -webkit-text-stroke-width: .25rem; }
+    .brand-story-wordmark { top: 6.375rem; line-height: 0; -webkit-text-stroke: 0; }
+    .brand-story-wordmark-mobile { width: 11.5625rem; margin-inline: auto; }
+    .brand-story-cake { top: 13.625rem; left: 8.75rem; width: 23.75rem; }
     .brand-story-strawberry-first, .brand-story-strawberry-second, .brand-story-strawberry-third { left: var(--tablet-berry-x); top: var(--tablet-berry-y); }
     .brand-story-strawberry-first { left: calc(50% - 3.25rem); }
     .brand-story-strawberry-fourth { left: calc(50% - 3.25rem); }
@@ -967,20 +973,31 @@
     .events > .new-menu-edge-top { height: 1.6875rem; }
     .events > .new-menu-edge-top::before,
     .events > .new-menu-edge-top::after { mask-size: 4.125rem 1.6875rem; }
-    .events-stars { display: none; }
+    /* 태블릿 이벤트 배경 별을 카드 주변에 배치 */
+    .events-stars { display: block; left: 0; width: 100%; transform: none; }
+    .events-stars img:nth-child(1) { --star-x: 10%; --star-y: 10%; --star-size: 2.75rem; }
+    .events-stars img:nth-child(2) { --star-x: 92%; --star-y: 6%; --star-size: 2.5rem; }
+    .events-stars img:nth-child(3) { --star-x: 2%; --star-y: 30%; --star-size: 2.75rem; }
+    .events-stars img:nth-child(4) { --star-x: 92%; --star-y: 43%; --star-size: 3rem; }
+    .events-stars img:nth-child(5) { --star-x: 1%; --star-y: 66%; --star-size: 2.5rem; }
+    .events-stars img:nth-child(6) { --star-x: 93%; --star-y: 80%; --star-size: 3rem; }
+    .events-stars img:nth-child(7) { --star-x: 12%; --star-y: 93%; --star-size: 2.5rem; }
+    .events-stars img:nth-child(n+8) { display: none; }
     .events-inner { padding-block: 6.5rem 6.5rem; }
     .events-heading { margin-bottom: 3.75rem; }
     .events-heading h2 { font-size: 1.375rem; }
-    .events-card { display: flex; flex-direction: column; align-items: center; isolation: isolate; width: min(37.5rem, 100%); min-height: 34rem; margin: 0 auto; padding: 1rem 1.25rem 2rem; background: none; }
+    .events-card { display: flex; flex-direction: column; align-items: center; isolation: isolate; width: min(37.5rem, 100%); min-height: 34rem; margin: 0 auto; padding: 1rem 1.25rem 4rem; background: none; }
     .events-card + .events-card { margin-top: 2.25rem; }
     .events-card::before { position: absolute; inset: 0; z-index: -1; background: url("../img/main/event_paper_tablet.png") center / 100% 100% no-repeat; transform: rotate(-1.5deg); content: ""; }
     .events-card-busan::before { transform: rotate(1.5deg); }
     /* 원본 사진을 왜곡 없이 시안의 가로 사진 영역에 맞춤 */
-    .events-card-popup .events-photo, .events-card-busan .events-photo { position: relative; top: auto; left: auto; right: auto; width: 100%; height: auto; aspect-ratio: 1.83; object-fit: cover; object-position: center; box-shadow: 0 .1875rem .3125rem color-mix(in srgb, var(--color-chocolate-brown) 20%, transparent); }
-    .events-card-popup .events-photo { object-view-box: inset(12% 11% 16% 11%); }
-    .events-card-busan .events-photo { object-view-box: inset(0 15%); object-position: center 26%; }
-    .events-card-popup .events-photo { transform: rotate(-1.5deg); }
-    .events-card-busan .events-photo { transform: rotate(1.5deg); }
+    .events-photo-frame { display: block; position: relative; flex: none; width: 100%; aspect-ratio: 1.83; overflow: hidden; box-shadow: 0 .1875rem .3125rem color-mix(in srgb, var(--color-chocolate-brown) 20%, transparent); }
+    .events-card-popup .events-photo-frame { transform: rotate(-1.5deg); }
+    .events-card-busan .events-photo-frame { transform: rotate(1.5deg); }
+    .main-page .events-card-popup .events-photo, .main-page .events-card-busan .events-photo { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; object-view-box: none; object-position: center; box-shadow: none; }
+    /* 시안 구도: 팝업은 간판과 진열대를 함께, 부산은 위쪽 케이크 배열 표시 */
+    .main-page .events-card-popup .events-photo { transform: scale(1.28); transform-origin: 50% 45%; }
+    .main-page .events-card-busan .events-photo { transform: scale(1.25); transform-origin: 20% 50%; object-position: center 15%; }
     .events-card-popup .events-copy, .events-card-busan .events-copy { width: 100%; margin: 0; padding: 1rem 0 0; transform: rotate(-1.5deg); }
     .events-card-busan .events-copy { transform: rotate(1.5deg); }
     .events-copy h3 { font-size: 1.25rem; }
@@ -994,14 +1011,24 @@
 
     /* 태블릿 매장 시안: 왼쪽 매장 사진과 오른쪽 세로줄 안내 패널 */
     .store-guide { position: relative; isolation: isolate; height: auto; border-block: .625rem solid var(--color-border); background: var(--color-vanilla); }
-    .store-guide::before { position: absolute; inset: 0 auto 0 0; width: 60.9375%; background: url("../img/main/store.png") no-repeat 28% center / cover; content: ""; }
+    .store-guide::before { display: none; }
+    /* 태블릿 매장 사진은 모바일과 같은 순서의 슬라이드 사용 */
+    .store-guide-slideshow { display: block; position: absolute; inset: 0 auto 0 0; width: 60.9375%; overflow: hidden; }
+    .store-guide-slideshow img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .7s ease; }
+    .store-guide-slideshow img.is-active { opacity: 1; }
+    .store-guide-dots { position: absolute; bottom: 1.0625rem; left: 50%; z-index: 1; display: flex; gap: .75rem; transform: translateX(-50%); pointer-events: none; }
+    .store-guide-dots span { width: .375rem; height: .375rem; border: 1px solid var(--color-border); border-radius: 50%; background: transparent; }
+    .store-guide-dots span[aria-current="true"] { background: var(--color-chocolate-brown); }
     .store-guide-inner { display: grid; grid-template-columns: 60.9375% minmax(0, 1fr); width: 100%; height: auto; container-type: inline-size; }
-    .store-guide-note { position: relative; inset: auto; grid-column: 2; isolation: isolate; width: 100%; height: auto; padding: clamp(3rem, 13.5417cqw, 6.5rem) 1.25rem clamp(3rem, 12.2396cqw, 5.875rem); overflow: hidden; border-left: 1px solid var(--color-border); background: var(--color-vanilla); transform: none; }
-    .store-guide-note::before { position: absolute; inset: -1rem; z-index: -1; background: repeating-linear-gradient(to right, color-mix(in srgb, #F3DFA9 40%, transparent) 0 .25rem, transparent .25rem 1.25rem); filter: blur(.25rem); content: ""; }
+    .store-guide-note { position: relative; inset: auto; grid-column: 2; isolation: isolate; width: 100%; height: auto; padding: clamp(3rem, 13.5417cqw, 6.5rem) 1.25rem clamp(3rem, 12.2396cqw, 5.875rem); overflow: hidden; border-left: 1px solid var(--color-border); background: #FFD5CA; transform: none; }
+    .store-guide-note::before { position: absolute; inset: -.75rem; z-index: -1; background: repeating-linear-gradient(to right, color-mix(in srgb, var(--color-coral) 40%, transparent) 0 .3125rem, transparent .3125rem 1.3125rem); filter: blur(.1875rem); content: ""; }
     .store-guide-copy { position: static; width: 100%; transform: none; text-align: center; }
     .store-guide-copy h2 { font-size: clamp(.75rem, 2.8646cqw, 1.375rem); white-space: normal; }
     .store-guide-intro { margin-top: 1rem; font-size: clamp(.625rem, 1.823cqw, .875rem); line-height: 1.85; letter-spacing: 0; white-space: normal; }
-    .store-guide-intro span { background: none; }
+    /* 태블릿 매장 안내 강조 네모는 모바일과 같은 진한 분홍색 */
+    .store-guide-intro span,
+    .store-guide-details dd span,
+    .store-guide-details dd a { background: var(--color-coral); }
     .store-guide-details { grid-template-columns: minmax(0, 1fr); gap: .3125rem; margin-top: 1.75rem; font-size: clamp(.625rem, 1.823cqw, .875rem); line-height: 1.5; }
     .store-guide-details dt:not(:first-child) { margin-top: 1.125rem; }
     .store-guide-details dd { white-space: normal; overflow-wrap: anywhere; }
@@ -1012,8 +1039,21 @@
 
     /* 태블릿 SNS 시안: 상단 문구와 높이가 다른 가로 사진 두 줄 */
     .sns-moments { height: auto; }
-    /* 태블릿 SNS에서도 PC와 같은 배경 별 장식을 표시 */
-    .sns-stars { display: block; }
+    /* 태블릿 SNS 별은 딸기와 문구 바깥 여백에서 회전 */
+    .sns-stars { display: block; left: 0; width: 100%; transform: none; }
+    .sns-stars img { transform-origin: center; animation: event-star-spin calc(28s / 3) linear infinite; }
+    .sns-stars img:nth-child(even) { animation-duration: calc(34s / 3); animation-direction: reverse; }
+    .sns-stars img:nth-child(1) { --star-x: 8%; --star-y: 3rem; --star-size: 1.75rem; }
+    .sns-stars img:nth-child(2) { --star-x: 86%; --star-y: 5rem; --star-size: 2.5rem; }
+    .sns-stars img:nth-child(3) { --star-x: -2%; --star-y: 12rem; --star-size: 1.5rem; }
+    .sns-stars img:nth-child(4) { --star-x: 95%; --star-y: 17rem; --star-size: 2rem; }
+    .sns-stars img:nth-child(5) { --star-x: 9%; --star-y: 24.5rem; --star-size: 2rem; }
+    .sns-stars img:nth-child(6) { --star-x: 80%; --star-y: 49.25rem; --star-size: 2.25rem; }
+    .sns-stars img:nth-child(7) { display: none; }
+    .sns-stars img:nth-child(8) { --star-x: 0%; --star-y: 67.5rem; --star-size: 1.5rem; }
+    .sns-stars img:nth-child(9) { display: block; --star-x: 94%; --star-y: 69rem; --star-size: 2rem; }
+    .sns-stars img:nth-child(10) { display: block; --star-x: 26%; --star-y: 72rem; --star-size: 1.75rem; }
+    .sns-stars img:nth-child(11) { display: block; --star-x: 73%; --star-y: 73rem; --star-size: 1.75rem; }
     .sns-moments-inner { display: flex; flex-direction: column; align-items: center; height: auto; padding-block: 4.75rem 9.5rem; }
     .sns-moments-strawberry { position: static; order: 0; width: 5.0625rem; height: 5.0625rem; }
     .sns-moments-copy { display: contents; }
@@ -1021,7 +1061,12 @@
     .sns-moments-first-line, .sns-moments-second-line { display: inline; font-size: 1.375rem; line-height: 1.5; white-space: normal; }
     .sns-moments-subtitle { order: 2; margin-top: .25rem; font-size: 1rem; line-height: 1.5; text-align: center; }
     .sns-moments-gallery { position: relative; inset: auto; order: 3; display: flex; flex-direction: column; align-self: center; gap: 3.25rem; width: 100vw; margin-top: 5rem; overflow: hidden; }
-    .sns-moments-column { flex-direction: row; width: max-content; }
+    /* 태블릿 사진 두 줄 사이 여백의 회전 별 */
+    .sns-moments-gallery::before,
+    .sns-moments-gallery::after { position: absolute; top: 22rem; z-index: 1; width: 1.75rem; height: 1.75rem; background: url("../img/main/star.svg") center / contain no-repeat; pointer-events: none; animation: event-star-spin calc(28s / 3) linear infinite; content: ""; }
+    .sns-moments-gallery::before { left: 28%; }
+    .sns-moments-gallery::after { top: calc(22rem - 100px); right: 22%; z-index: 0; width: 1.5rem; height: 1.5rem; animation-duration: calc(34s / 3); animation-direction: reverse; }
+    .sns-moments-column { z-index: 1; flex-direction: row; width: max-content; }
     .sns-moments-column-first { position: relative; left: -6.125rem; }
     .sns-moments-column-second { position: relative; left: -12.25rem; }
     .sns-moments-column.is-flowing { animation-name: sns-photos-across; touch-action: pan-y; }
@@ -1033,6 +1078,9 @@
 }
 
 /* 태블릿 SNS 가로 무한 흐름 */
+@media (min-width: 361px) and (max-width: 768px) and (prefers-reduced-motion: reduce) {
+    .sns-moments-gallery::before, .sns-moments-gallery::after { animation: none; }
+}
 @keyframes sns-photos-across {
     from { transform: translateX(-50%); }
     to { transform: translateX(0); }
@@ -1163,7 +1211,15 @@
 
     /* 모바일 매장 시안: 상단 사진과 하단 분홍 줄무늬 안내 */
     .store-guide { position: relative; isolation: isolate; height: auto; border-top: .625rem solid var(--color-border); border-bottom: 0; background: var(--color-light-pink); }
-    .store-guide::before { display: block; position: relative; inset: auto; width: 100%; height: calc(100vw * 400 / 360); background: url("../img/main/store.png") no-repeat 28% center / cover; content: ""; }
+    .store-guide::before { display: none; }
+    /* 모바일 매장 사진은 파일 순서대로 한 장씩 페이드 전환 */
+    .store-guide-slideshow { display: block; position: relative; width: 100%; aspect-ratio: 360 / 400; overflow: hidden; }
+    .store-guide-slideshow img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .7s ease; }
+    .store-guide-slideshow img.is-active { opacity: 1; }
+    /* 모바일 매장 사진 하단 동그라미 위치 표시 */
+    .store-guide-dots { position: absolute; bottom: 1.0625rem; left: 50%; z-index: 1; display: flex; gap: .75rem; transform: translateX(-50%); pointer-events: none; }
+    .store-guide-dots span { width: .375rem; height: .375rem; border: 1px solid var(--color-border); border-radius: 50%; background: transparent; }
+    .store-guide-dots span[aria-current="true"] { background: var(--color-chocolate-brown); }
     .store-guide-inner { width: 100%; height: auto; }
     .store-guide-note { position: relative; isolation: isolate; inset: auto; width: 100%; height: auto; padding: 2rem 1.25rem 2.75rem; overflow: hidden; border-top: 1px solid var(--color-border); background: #FFD5CA; transform: none; }
     .store-guide-note::before { position: absolute; inset: -.75rem; z-index: -1; background: repeating-linear-gradient(to right, color-mix(in srgb, var(--color-coral) 40%, transparent) 0 .3125rem, transparent .3125rem 1.3125rem); filter: blur(.1875rem); content: ""; }
@@ -1183,9 +1239,9 @@
     .sns-moments-inner { display: flex; flex-direction: column; align-items: center; height: auto; padding-block: 3.625rem 6.25rem; }
     .sns-moments-strawberry { position: static; order: 0; align-self: center; width: 3.25rem; height: 3.25rem; }
     .sns-moments-copy { display: contents; }
-    .sns-moments-copy h2 { order: 1; display: flex; justify-content: center; flex-wrap: wrap; gap: 0 .25em; margin-top: 1.75rem; text-align: center; }
-    .sns-moments-first-line, .sns-moments-second-line { display: inline; font-size: 1.125rem; line-height: 1.5; white-space: normal; }
-    .sns-moments-subtitle { order: 2; margin-top: 0; font-size: .875rem; line-height: 1.5; text-align: center; white-space: normal; }
+    .sns-moments-copy h2 { order: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; margin-top: 1.75rem; text-align: center; }
+    .sns-moments-first-line, .sns-moments-second-line { display: inline; font-size: 1.125rem; line-height: 1.2; white-space: normal; }
+    .sns-moments-subtitle { order: 2; margin-top: .5rem; font-size: .875rem; line-height: 1.5; text-align: center; white-space: normal; }
     .sns-moments-gallery { position: relative; inset: auto; order: 3; display: flex; flex-direction: column; align-self: center; width: 100vw; margin-top: 3rem; gap: 1.25rem; }
     .sns-moments-column { flex-direction: row; width: max-content; }
     .sns-moments-column-first { position: relative; left: -7rem; }
@@ -1214,9 +1270,10 @@
     .sns-stars img:nth-child(8) { display: block; --star-x: 84%; --star-y: 5rem; --star-size: 1.875rem; }
 }
 
-/* 모바일 SNS에서도 동작 줄이기 설정 존중 */
-@media (max-width: 360px) and (prefers-reduced-motion: reduce) {
+/* 작은 화면에서도 동작 줄이기 설정 존중 */
+@media (max-width: 768px) and (prefers-reduced-motion: reduce) {
     .sns-stars img { animation: none; }
+    .store-guide-slideshow img { transition: none; }
 }
 
 /* 높이가 짧은 모바일도 문구와 버튼의 크기를 유지하고 사진만 소폭 조정 */
