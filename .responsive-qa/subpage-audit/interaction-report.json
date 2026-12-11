@@ -1,0 +1,33 @@
+[
+  {
+    "name": "sub1",
+    "width": 1024,
+    "errors": [],
+    "logoOverlapsNavigation": false,
+    "motionContentVisible": true,
+    "expandedPopupOverflow": 0,
+    "closeButtonVisible": true,
+    "backToTop": true,
+    "overflow": -15
+  },
+  {
+    "name": "sub1",
+    "width": 768,
+    "errors": [],
+    "motionContentVisible": true,
+    "expandedPopupOverflow": 0,
+    "closeButtonVisible": true,
+    "backToTop": true,
+    "overflow": 0
+  },
+  {
+    "name": "sub1",
+    "width": 360,
+    "errors": [],
+    "motionContentVisible": true,
+    "expandedPopupOverflow": 0,
+    "closeButtonVisible": true,
+    "backToTop": true,
+    "overflow": 0
+  }
+]

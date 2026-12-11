@@ -1,0 +1,1118 @@
+[
+  {
+    "overflow": -15,
+    "viewport": 1920,
+    "header": 1905,
+    "footer": 1905,
+    "bodyWidth": 1905,
+    "badImages": [],
+    "fonts": [
+      [
+        "HS Jandari",
+        "loaded"
+      ]
+    ],
+    "name": "sub1",
+    "width": 1920,
+    "errors": [],
+    "missing": [],
+    "desktopMenuOpen": true,
+    "desktopMenuOverflow": 0,
+    "searchOpen": true,
+    "searchOverflow": 0
+  },
+  {
+    "overflow": -15,
+    "viewport": 1280,
+    "header": 1265,
+    "footer": 1265,
+    "bodyWidth": 1265,
+    "badImages": [],
+    "fonts": [
+      [
+        "HS Jandari",
+        "loaded"
+      ]
+    ],
+    "name": "sub1",
+    "width": 1280,
+    "errors": [],
+    "missing": []
+  },
+  {
+    "overflow": -15,
+    "viewport": 1024,
+    "header": 1009,
+    "footer": 1009,
+    "bodyWidth": 1009,
+    "badImages": [],
+    "fonts": [
+      [
+        "HS Jandari",
+        "loaded"
+      ]
+    ],
+    "name": "sub1",
+    "width": 1024,
+    "errors": [],
+    "missing": [],
+    "desktopMenuOpen": true,
+    "desktopMenuOverflow": 0,
+    "searchOpen": true,
+    "searchOverflow": 0
+  },
+  {
+    "overflow": -15,
+    "viewport": 820,
+    "header": 805,
+    "footer": 805,
+    "bodyWidth": 805,
+    "badImages": [],
+    "fonts": [
+      [
+        "HS Jandari",
+        "loaded"
+      ]
+    ],
+    "name": "sub1",
+    "width": 820,
+    "errors": [],
+    "missing": [],
+    "desktopMenuOpen": true,
+    "desktopMenuOverflow": 0,
+    "searchOpen": true,
+    "searchOverflow": 0
+  },
+  {
+    "overflow": -15,
+    "viewport": 769,
+    "header": 754,
+    "footer": 754,
+    "bodyWidth": 754,
+    "badImages": [],
+    "fonts": [
+      [
+        "HS Jandari",
+        "loaded"
+      ]
+    ],
+    "name": "sub1",
+    "width": 769,
+    "errors": [],
+    "missing": [],
+    "desktopMenuOpen": true,
+    "desktopMenuOverflow": 0,
+    "searchOpen": true,
+    "searchOverflow": 0
+  },
+  {
+    "overflow": 0,
+    "viewport": 768,
+    "header": 768,
+    "footer": 768,
+    "bodyWidth": 768,
+    "badImages": [],
+    "fonts": [
+      [
+        "HS Jandari",
+        "loaded"
+      ]
+    ],
+    "name": "sub1",
+    "width": 768,
+    "errors": [],
+    "missing": [],
+    "searchOpen": true,
+    "searchOverflow": 0,
+    "menuOpen": true,
+    "menuClosed": true,
+    "goodsColumns": 3,
+    "goodsRestored": true,
+    "drinks": 20,
+    "popupOpen": true,
+    "nutritionOpen": true,
+    "popupOverflow": 0,
+    "popupClosed": true
+  },
+  {
+    "overflow": 0,
+    "viewport": 540,
+    "header": 540,
+    "footer": 540,
+    "bodyWidth": 540,
+    "badImages": [],
+    "fonts": [
+      [
+        "HS Jandari",
+        "loaded"
+      ]
+    ],
+    "name": "sub1",
+    "width": 540,
+    "errors": [],
+    "missing": []
+  },
+  {
+    "overflow": 0,
+    "viewport": 480,
+    "header": 480,
+    "footer": 480,
+    "bodyWidth": 480,
+    "badImages": [],
+    "fonts": [
+      [
+        "HS Jandari",
+        "loaded"
+      ]
+    ],
+    "name": "sub1",
+    "width": 480,
+    "errors": [],
+    "missing": []
+  },
+  {
+    "overflow": 0,
+    "viewport": 390,
+    "header": 390,
+    "footer": 390,
+    "bodyWidth": 390,
+    "badImages": [],
+    "fonts": [
+      [
+        "HS Jandari",
+        "loaded"
+      ]
+    ],
+    "name": "sub1",
+    "width": 390,
+    "errors": [],
+    "missing": [],
+    "menuOpen": true,
+    "menuClosed": true,
+    "goodsColumns": 3,
+    "goodsRestored": true,
+    "drinks": 20,
+    "popupOpen": true,
+    "nutritionOpen": true,
+    "popupOverflow": 0,
+    "popupClosed": true
+  },
+  {
+    "overflow": 0,
+    "viewport": 361,
+    "header": 361,
+    "footer": 361,
+    "bodyWidth": 361,
+    "badImages": [],
+    "fonts": [
+      [
+        "HS Jandari",
+        "loaded"
+      ]
+    ],
+    "name": "sub1",
+    "width": 361,
+    "errors": [],
+    "missing": []
+  },
+  {
+    "overflow": 0,
+    "viewport": 360,
+    "header": 360,
+    "footer": 360,
+    "bodyWidth": 360,
+    "badImages": [],
+    "fonts": [
+      [
+        "HS Jandari",
+        "loaded"
+      ]
+    ],
+    "name": "sub1",
+    "width": 360,
+    "errors": [],
+    "missing": [],
+    "searchOpen": true,
+    "searchOverflow": 0,
+    "menuOpen": true,
+    "menuClosed": true,
+    "goodsColumns": 2,
+    "goodsRestored": true,
+    "drinks": 20,
+    "popupOpen": true,
+    "nutritionOpen": true,
+    "popupOverflow": 0,
+    "popupClosed": true
+  },
+  {
+    "overflow": 0,
+    "viewport": 320,
+    "header": 320,
+    "footer": 320,
+    "bodyWidth": 320,
+    "badImages": [],
+    "fonts": [
+      [
+        "HS Jandari",
+        "loaded"
+      ]
+    ],
+    "name": "sub1",
+    "width": 320,
+    "errors": [],
+    "missing": [],
+    "searchOpen": true,
+    "searchOverflow": 0,
+    "menuOpen": true,
+    "menuClosed": true,
+    "goodsColumns": 2,
+    "goodsRestored": true,
+    "drinks": 20,
+    "popupOpen": true,
+    "nutritionOpen": true,
+    "popupOverflow": 0,
+    "popupClosed": true
+  },
+  {
+    "overflow": 0,
+    "viewport": 1920,
+    "header": 1920,
+    "footer": 1920,
+    "bodyWidth": 1920,
+    "badImages": [],
+    "fonts": [
+      [
+        "HS Jandari",
+        "loaded"
+      ]
+    ],
+    "name": "sub2",
+    "width": 1920,
+    "errors": [],
+    "missing": [],
+    "desktopMenuOpen": true,
+    "desktopMenuOverflow": 0,
+    "searchOpen": true,
+    "searchOverflow": 0
+  },
+  {
+    "overflow": 0,
+    "viewport": 1280,
+    "header": 1280,
+    "footer": 1280,
+    "bodyWidth": 1280,
+    "badImages": [],
+    "fonts": [
+      [
+        "HS Jandari",
+        "loaded"
+      ]
+    ],
+    "name": "sub2",
+    "width": 1280,
+    "errors": [],
+    "missing": []
+  },
+  {
+    "overflow": 0,
+    "viewport": 1024,
+    "header": 1024,
+    "footer": 1024,
+    "bodyWidth": 1024,
+    "badImages": [],
+    "fonts": [
+      [
+        "HS Jandari",
+        "loaded"
+      ]
+    ],
+    "name": "sub2",
+    "width": 1024,
+    "errors": [],
+    "missing": [],
+    "desktopMenuOpen": true,
+    "desktopMenuOverflow": 0,
+    "searchOpen": true,
+    "searchOverflow": 0
+  },
+  {
+    "overflow": 0,
+    "viewport": 820,
+    "header": 820,
+    "footer": 820,
+    "bodyWidth": 820,
+    "badImages": [],
+    "fonts": [
+      [
+        "HS Jandari",
+        "loaded"
+      ]
+    ],
+    "name": "sub2",
+    "width": 820,
+    "errors": [],
+    "missing": [],
+    "desktopMenuOpen": true,
+    "desktopMenuOverflow": 0,
+    "searchOpen": true,
+    "searchOverflow": 0
+  },
+  {
+    "overflow": 0,
+    "viewport": 769,
+    "header": 769,
+    "footer": 769,
+    "bodyWidth": 769,
+    "badImages": [],
+    "fonts": [
+      [
+        "HS Jandari",
+        "loaded"
+      ]
+    ],
+    "name": "sub2",
+    "width": 769,
+    "errors": [],
+    "missing": [],
+    "desktopMenuOpen": true,
+    "desktopMenuOverflow": 0,
+    "searchOpen": true,
+    "searchOverflow": 0
+  },
+  {
+    "overflow": 0,
+    "viewport": 768,
+    "header": 768,
+    "footer": 768,
+    "bodyWidth": 768,
+    "badImages": [],
+    "fonts": [
+      [
+        "HS Jandari",
+        "loaded"
+      ]
+    ],
+    "name": "sub2",
+    "width": 768,
+    "errors": [],
+    "missing": [],
+    "searchOpen": true,
+    "searchOverflow": 0,
+    "menuOpen": true,
+    "menuClosed": true,
+    "posterOpen": true,
+    "posterClosed": true
+  },
+  {
+    "overflow": 0,
+    "viewport": 540,
+    "header": 540,
+    "footer": 540,
+    "bodyWidth": 540,
+    "badImages": [],
+    "fonts": [
+      [
+        "HS Jandari",
+        "loaded"
+      ]
+    ],
+    "name": "sub2",
+    "width": 540,
+    "errors": [],
+    "missing": []
+  },
+  {
+    "overflow": 0,
+    "viewport": 480,
+    "header": 480,
+    "footer": 480,
+    "bodyWidth": 480,
+    "badImages": [],
+    "fonts": [
+      [
+        "HS Jandari",
+        "loaded"
+      ]
+    ],
+    "name": "sub2",
+    "width": 480,
+    "errors": [],
+    "missing": []
+  },
+  {
+    "overflow": 0,
+    "viewport": 390,
+    "header": 390,
+    "footer": 390,
+    "bodyWidth": 390,
+    "badImages": [],
+    "fonts": [
+      [
+        "HS Jandari",
+        "loaded"
+      ]
+    ],
+    "name": "sub2",
+    "width": 390,
+    "errors": [],
+    "missing": [],
+    "menuOpen": true,
+    "menuClosed": true,
+    "posterOpen": true,
+    "posterClosed": true
+  },
+  {
+    "overflow": 0,
+    "viewport": 361,
+    "header": 361,
+    "footer": 361,
+    "bodyWidth": 361,
+    "badImages": [],
+    "fonts": [
+      [
+        "HS Jandari",
+        "loaded"
+      ]
+    ],
+    "name": "sub2",
+    "width": 361,
+    "errors": [],
+    "missing": []
+  },
+  {
+    "overflow": 0,
+    "viewport": 360,
+    "header": 360,
+    "footer": 360,
+    "bodyWidth": 360,
+    "badImages": [],
+    "fonts": [
+      [
+        "HS Jandari",
+        "loaded"
+      ]
+    ],
+    "name": "sub2",
+    "width": 360,
+    "errors": [],
+    "missing": [],
+    "searchOpen": true,
+    "searchOverflow": 0,
+    "menuOpen": true,
+    "menuClosed": true,
+    "posterOpen": true,
+    "posterClosed": true
+  },
+  {
+    "overflow": 0,
+    "viewport": 320,
+    "header": 320,
+    "footer": 320,
+    "bodyWidth": 320,
+    "badImages": [],
+    "fonts": [
+      [
+        "HS Jandari",
+        "loaded"
+      ]
+    ],
+    "name": "sub2",
+    "width": 320,
+    "errors": [],
+    "missing": [],
+    "searchOpen": true,
+    "searchOverflow": 0,
+    "menuOpen": true,
+    "menuClosed": true,
+    "posterOpen": true,
+    "posterClosed": true
+  },
+  {
+    "overflow": -15,
+    "viewport": 1920,
+    "header": 1905,
+    "footer": 1905,
+    "bodyWidth": 1905,
+    "badImages": [],
+    "fonts": [
+      [
+        "HS Jandari",
+        "loaded"
+      ]
+    ],
+    "name": "sub3",
+    "width": 1920,
+    "errors": [],
+    "missing": []
+  },
+  {
+    "overflow": -15,
+    "viewport": 1280,
+    "header": 1265,
+    "footer": 1265,
+    "bodyWidth": 1265,
+    "badImages": [],
+    "fonts": [
+      [
+        "HS Jandari",
+        "loaded"
+      ]
+    ],
+    "name": "sub3",
+    "width": 1280,
+    "errors": [],
+    "missing": []
+  },
+  {
+    "overflow": -15,
+    "viewport": 1024,
+    "header": 1009,
+    "footer": 1009,
+    "bodyWidth": 1009,
+    "badImages": [],
+    "fonts": [
+      [
+        "HS Jandari",
+        "loaded"
+      ]
+    ],
+    "name": "sub3",
+    "width": 1024,
+    "errors": [],
+    "missing": []
+  },
+  {
+    "overflow": -15,
+    "viewport": 820,
+    "header": 805,
+    "footer": 805,
+    "bodyWidth": 805,
+    "badImages": [],
+    "fonts": [
+      [
+        "HS Jandari",
+        "loaded"
+      ]
+    ],
+    "name": "sub3",
+    "width": 820,
+    "errors": [],
+    "missing": []
+  },
+  {
+    "overflow": -15,
+    "viewport": 769,
+    "header": 754,
+    "footer": 754,
+    "bodyWidth": 754,
+    "badImages": [],
+    "fonts": [
+      [
+        "HS Jandari",
+        "loaded"
+      ]
+    ],
+    "name": "sub3",
+    "width": 769,
+    "errors": [],
+    "missing": []
+  },
+  {
+    "overflow": 0,
+    "viewport": 768,
+    "header": 768,
+    "footer": 768,
+    "bodyWidth": 768,
+    "badImages": [],
+    "fonts": [
+      [
+        "HS Jandari",
+        "loaded"
+      ]
+    ],
+    "name": "sub3",
+    "width": 768,
+    "errors": [],
+    "missing": [],
+    "menuOpen": true,
+    "menuClosed": true
+  },
+  {
+    "overflow": 0,
+    "viewport": 540,
+    "header": 540,
+    "footer": 540,
+    "bodyWidth": 540,
+    "badImages": [],
+    "fonts": [
+      [
+        "HS Jandari",
+        "loaded"
+      ]
+    ],
+    "name": "sub3",
+    "width": 540,
+    "errors": [],
+    "missing": []
+  },
+  {
+    "overflow": 0,
+    "viewport": 480,
+    "header": 480,
+    "footer": 480,
+    "bodyWidth": 480,
+    "badImages": [],
+    "fonts": [
+      [
+        "HS Jandari",
+        "loaded"
+      ]
+    ],
+    "name": "sub3",
+    "width": 480,
+    "errors": [],
+    "missing": []
+  },
+  {
+    "overflow": 0,
+    "viewport": 390,
+    "header": 390,
+    "footer": 390,
+    "bodyWidth": 390,
+    "badImages": [],
+    "fonts": [
+      [
+        "HS Jandari",
+        "loaded"
+      ]
+    ],
+    "name": "sub3",
+    "width": 390,
+    "errors": [],
+    "missing": [],
+    "menuOpen": true,
+    "menuClosed": true
+  },
+  {
+    "overflow": 0,
+    "viewport": 361,
+    "header": 361,
+    "footer": 361,
+    "bodyWidth": 361,
+    "badImages": [],
+    "fonts": [
+      [
+        "HS Jandari",
+        "loaded"
+      ]
+    ],
+    "name": "sub3",
+    "width": 361,
+    "errors": [],
+    "missing": []
+  },
+  {
+    "overflow": 0,
+    "viewport": 360,
+    "header": 360,
+    "footer": 360,
+    "bodyWidth": 360,
+    "badImages": [],
+    "fonts": [
+      [
+        "HS Jandari",
+        "loaded"
+      ]
+    ],
+    "name": "sub3",
+    "width": 360,
+    "errors": [],
+    "missing": [],
+    "menuOpen": true,
+    "menuClosed": true
+  },
+  {
+    "overflow": 0,
+    "viewport": 320,
+    "header": 320,
+    "footer": 320,
+    "bodyWidth": 320,
+    "badImages": [],
+    "fonts": [
+      [
+        "HS Jandari",
+        "loaded"
+      ]
+    ],
+    "name": "sub3",
+    "width": 320,
+    "errors": [],
+    "missing": [],
+    "menuOpen": true,
+    "menuClosed": true
+  },
+  {
+    "overflow": 0,
+    "viewport": 1920,
+    "header": 1920,
+    "footer": 1920,
+    "bodyWidth": 1920,
+    "badImages": [],
+    "fonts": [
+      [
+        "HS Jandari",
+        "loaded"
+      ],
+      [
+        "Brand Dongdong",
+        "loaded"
+      ],
+      [
+        "Brand Mallang",
+        "unloaded"
+      ]
+    ],
+    "name": "sub4",
+    "width": 1920,
+    "errors": [],
+    "missing": []
+  },
+  {
+    "overflow": 0,
+    "viewport": 1280,
+    "header": 1280,
+    "footer": 1280,
+    "bodyWidth": 1280,
+    "badImages": [],
+    "fonts": [
+      [
+        "HS Jandari",
+        "loaded"
+      ],
+      [
+        "Brand Dongdong",
+        "loaded"
+      ],
+      [
+        "Brand Mallang",
+        "unloaded"
+      ]
+    ],
+    "name": "sub4",
+    "width": 1280,
+    "errors": [],
+    "missing": []
+  },
+  {
+    "overflow": 0,
+    "viewport": 1024,
+    "header": 1024,
+    "footer": 1024,
+    "bodyWidth": 1024,
+    "badImages": [],
+    "fonts": [
+      [
+        "HS Jandari",
+        "loaded"
+      ],
+      [
+        "Brand Dongdong",
+        "loaded"
+      ],
+      [
+        "Brand Mallang",
+        "unloaded"
+      ]
+    ],
+    "name": "sub4",
+    "width": 1024,
+    "errors": [],
+    "missing": []
+  },
+  {
+    "overflow": 0,
+    "viewport": 820,
+    "header": 820,
+    "footer": 820,
+    "bodyWidth": 820,
+    "badImages": [],
+    "fonts": [
+      [
+        "HS Jandari",
+        "loaded"
+      ],
+      [
+        "Brand Dongdong",
+        "loaded"
+      ],
+      [
+        "Brand Mallang",
+        "unloaded"
+      ]
+    ],
+    "name": "sub4",
+    "width": 820,
+    "errors": [],
+    "missing": []
+  },
+  {
+    "overflow": 0,
+    "viewport": 769,
+    "header": 769,
+    "footer": 769,
+    "bodyWidth": 769,
+    "badImages": [],
+    "fonts": [
+      [
+        "HS Jandari",
+        "loaded"
+      ],
+      [
+        "Brand Dongdong",
+        "loaded"
+      ],
+      [
+        "Brand Mallang",
+        "unloaded"
+      ]
+    ],
+    "name": "sub4",
+    "width": 769,
+    "errors": [],
+    "missing": []
+  },
+  {
+    "overflow": 0,
+    "viewport": 768,
+    "header": 768,
+    "footer": 768,
+    "bodyWidth": 768,
+    "badImages": [],
+    "fonts": [
+      [
+        "HS Jandari",
+        "loaded"
+      ],
+      [
+        "Brand Dongdong",
+        "loaded"
+      ],
+      [
+        "Brand Mallang",
+        "unloaded"
+      ]
+    ],
+    "name": "sub4",
+    "width": 768,
+    "errors": [],
+    "missing": [],
+    "menuOpen": true,
+    "menuClosed": true
+  },
+  {
+    "overflow": 0,
+    "viewport": 540,
+    "header": 540,
+    "footer": 540,
+    "bodyWidth": 540,
+    "badImages": [],
+    "fonts": [
+      [
+        "HS Jandari",
+        "loaded"
+      ],
+      [
+        "Brand Dongdong",
+        "loaded"
+      ],
+      [
+        "Brand Mallang",
+        "unloaded"
+      ]
+    ],
+    "name": "sub4",
+    "width": 540,
+    "errors": [],
+    "missing": []
+  },
+  {
+    "overflow": 0,
+    "viewport": 480,
+    "header": 480,
+    "footer": 480,
+    "bodyWidth": 480,
+    "badImages": [],
+    "fonts": [
+      [
+        "HS Jandari",
+        "loaded"
+      ],
+      [
+        "Brand Dongdong",
+        "loaded"
+      ],
+      [
+        "Brand Mallang",
+        "unloaded"
+      ]
+    ],
+    "name": "sub4",
+    "width": 480,
+    "errors": [],
+    "missing": []
+  },
+  {
+    "overflow": 0,
+    "viewport": 390,
+    "header": 390,
+    "footer": 390,
+    "bodyWidth": 390,
+    "badImages": [],
+    "fonts": [
+      [
+        "HS Jandari",
+        "loaded"
+      ],
+      [
+        "Brand Dongdong",
+        "loaded"
+      ],
+      [
+        "Brand Mallang",
+        "unloaded"
+      ]
+    ],
+    "name": "sub4",
+    "width": 390,
+    "errors": [],
+    "missing": [],
+    "menuOpen": true,
+    "menuClosed": true
+  },
+  {
+    "overflow": 0,
+    "viewport": 361,
+    "header": 361,
+    "footer": 361,
+    "bodyWidth": 361,
+    "badImages": [],
+    "fonts": [
+      [
+        "HS Jandari",
+        "loaded"
+      ],
+      [
+        "Brand Dongdong",
+        "loaded"
+      ],
+      [
+        "Brand Mallang",
+        "unloaded"
+      ]
+    ],
+    "name": "sub4",
+    "width": 361,
+    "errors": [],
+    "missing": []
+  },
+  {
+    "overflow": 0,
+    "viewport": 360,
+    "header": 360,
+    "footer": 360,
+    "bodyWidth": 360,
+    "badImages": [],
+    "fonts": [
+      [
+        "HS Jandari",
+        "loaded"
+      ],
+      [
+        "Brand Dongdong",
+        "loaded"
+      ],
+      [
+        "Brand Mallang",
+        "unloaded"
+      ]
+    ],
+    "name": "sub4",
+    "width": 360,
+    "errors": [],
+    "missing": [],
+    "menuOpen": true,
+    "menuClosed": true
+  },
+  {
+    "overflow": 0,
+    "viewport": 320,
+    "header": 320,
+    "footer": 320,
+    "bodyWidth": 320,
+    "badImages": [],
+    "fonts": [
+      [
+        "HS Jandari",
+        "loaded"
+      ],
+      [
+        "Brand Dongdong",
+        "loaded"
+      ],
+      [
+        "Brand Mallang",
+        "unloaded"
+      ]
+    ],
+    "name": "sub4",
+    "width": 320,
+    "errors": [],
+    "missing": [],
+    "menuOpen": true,
+    "menuClosed": true
+  },
+  {
+    "overflow": -15,
+    "viewport": 1247,
+    "header": 1232,
+    "footer": 1232,
+    "bodyWidth": 1232,
+    "badImages": [],
+    "fonts": [
+      [
+        "HS Jandari",
+        "loaded"
+      ]
+    ],
+    "name": "sub1",
+    "width": 1247,
+    "errors": [],
+    "missing": [],
+    "desktopMenuOpen": true,
+    "desktopMenuOverflow": 0,
+    "searchOpen": true,
+    "searchOverflow": 0
+  },
+  {
+    "overflow": 0,
+    "viewport": 1247,
+    "header": 1247,
+    "footer": 1247,
+    "bodyWidth": 1247,
+    "badImages": [],
+    "fonts": [
+      [
+        "HS Jandari",
+        "loaded"
+      ]
+    ],
+    "name": "sub2",
+    "width": 1247,
+    "errors": [],
+    "missing": [],
+    "desktopMenuOpen": true,
+    "desktopMenuOverflow": 0,
+    "searchOpen": true,
+    "searchOverflow": 0
+  }
+]

@@ -1,0 +1,76 @@
+[
+  {
+    "name": "sub2",
+    "width": 1920,
+    "overflow": 0,
+    "errors": [],
+    "pcUnchanged": true,
+    "backgroundStable": true,
+    "backgroundRestored": true
+  },
+  {
+    "name": "sub2",
+    "width": 768,
+    "overflow": 0,
+    "errors": [],
+    "menuOpened": true,
+    "menuClosed": true,
+    "posterOpened": true,
+    "posterClosed": true,
+    "backgroundStable": true,
+    "backgroundRestored": true,
+    "motionContentPresent": true
+  },
+  {
+    "name": "sub2",
+    "width": 540,
+    "overflow": 0,
+    "errors": [],
+    "menuOpened": true,
+    "menuClosed": true,
+    "posterOpened": true,
+    "posterClosed": true,
+    "backgroundStable": true,
+    "backgroundRestored": true,
+    "motionContentPresent": true
+  },
+  {
+    "name": "sub2",
+    "width": 390,
+    "overflow": 0,
+    "errors": [],
+    "menuOpened": true,
+    "menuClosed": true,
+    "posterOpened": true,
+    "posterClosed": true,
+    "backgroundStable": true,
+    "backgroundRestored": true,
+    "motionContentPresent": true
+  },
+  {
+    "name": "sub2",
+    "width": 360,
+    "overflow": 0,
+    "errors": [],
+    "menuOpened": true,
+    "menuClosed": true,
+    "posterOpened": true,
+    "posterClosed": true,
+    "backgroundStable": true,
+    "backgroundRestored": true,
+    "motionContentPresent": true
+  },
+  {
+    "name": "sub2",
+    "width": 320,
+    "overflow": 0,
+    "errors": [],
+    "menuOpened": true,
+    "menuClosed": true,
+    "posterOpened": true,
+    "posterClosed": true,
+    "backgroundStable": true,
+    "backgroundRestored": true,
+    "motionContentPresent": true
+  }
+]

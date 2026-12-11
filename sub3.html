@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <!-- 페이지 기본 설정 -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCOOPIE</title>
+    <!-- 공통 및 서브3 스타일 -->
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/common.css?v=20261209-menu-line1">
+    <link rel="stylesheet" href="css/sub3.css?v=20261210-20">
+    <!-- 공통 및 서브3 스크립트 -->
+    <script src="js/common.js" defer></script>
+    <script src="js/sub3.js?v=20261207-6" defer></script>
+</head>
+<body class="store-page" data-store-header data-store-footer>
+    <!-- 헤더 -->
+    <header class="site-header" data-header>
+        <!-- 헤더 가입 안내 -->
+        <a class="header-notice" href="signup.html">
+            첫 만남을 더 달콤하게! 회원가입하고 10% 할인 쿠폰 받기 <span aria-hidden="true">➜</span>
+        </a>
+
+        <!-- 헤더 메인 메뉴 -->
+        <div class="header-main">
+            <!-- 태블릿과 모바일 전체 메뉴 -->
+            <button class="header-icon header-mobile-toggle" type="button" data-header-menu-toggle aria-label="전체 메뉴 열기" aria-controls="header-menu" aria-expanded="false"><svg viewBox="0 0 28 28" aria-hidden="true"><path class="header-toggle-line header-toggle-line-top" d="M4 14h20"/><path class="header-toggle-line header-toggle-line-middle" d="M4 14h20"/><path class="header-toggle-line header-toggle-line-bottom" d="M4 14h20"/></svg></button>
+            <nav class="header-nav" aria-label="주 메뉴">
+                <ul>
+                    <li><a href="sub1.html#menu" data-menu="shop" aria-expanded="false" aria-controls="header-menu">SHOP</a></li>
+                    <li><a href="sub2.html" data-menu="event" aria-expanded="false" aria-controls="header-menu">EVENT</a></li>
+                    <li><a href="sub3.html" data-menu="store" aria-expanded="false" aria-controls="header-menu">STORE</a></li>
+                    <li><a href="sub4.html" data-menu="brand" aria-expanded="false" aria-controls="header-menu">BRAND</a></li>
+                </ul>
+            </nav>
+            <h1 class="header-logo"><a href="index.html" aria-label="SCOOPIE 홈"><img src="img/main/logo.svg" alt="SCOOPIE" width="469" height="87"></a></h1>
+            <div class="header-utilities">
+                <button class="header-icon" type="button" aria-label="검색 열기" aria-expanded="false" aria-controls="header-search" data-search-toggle>
+                    <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="11.5" cy="11.5" r="8.5"/><path d="m18 18 6.5 6.5"/></svg>
+                </button>
+                <a class="header-icon header-account" href="login.html" aria-label="마이페이지"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="8" r="4"/><path d="M8 24v-2a6 6 0 0 1 12 0v2"/></svg></a>
+                <a class="header-icon" href="cart.html" aria-label="장바구니"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 3h3l3.1 14.2a2 2 0 0 0 2 1.6h10.4a2 2 0 0 0 1.9-1.4L25 8H6"/><circle class="header-cart-dot" cx="10" cy="24" r="1.6"/><circle class="header-cart-dot" cx="21" cy="24" r="1.6"/></svg></a>
+            </div>
+        </div>
+
+        <!-- 헤더 펼침 영역 -->
+        <div class="header-dropdown">
+            <!-- 헤더 전체 메뉴 -->
+            <div class="header-menu" id="header-menu" aria-hidden="true" inert>
+                <div class="header-menu-clip">
+                    <div class="header-menu-inner">
+                        <nav class="header-subnav" aria-label="전체 메뉴">
+                            <div class="header-menu-group" data-group="shop">
+                                <h2><a href="sub1.html#menu">SHOP</a></h2>
+                                <ul><li><a href="sub1.html#menu">메뉴</a></li><li><a href="sub1.html#goods">굿즈</a></li></ul>
+                            </div>
+                            <div class="header-menu-group" data-group="event">
+                                <h2><a href="sub2.html">EVENT</a></h2>
+                                <ul><li><a href="sub2.html">진행중인 이벤트</a></li><li><a href="index.html#event-busan" lang="en">SCOOPIE X BUSAN</a></li></ul>
+                            </div>
+                            <div class="header-menu-group" data-group="store">
+                                <h2><a href="sub3.html">STORE</a></h2>
+                                <ul><li><a href="sub3.html">매장 소개</a></li><li><a href="sub3.html#store-guide">매장 찾기</a></li></ul>
+                            </div>
+                            <div class="header-menu-group" data-group="brand">
+                                <h2><a href="sub4.html">BRAND</a></h2>
+                                <ul><li><a href="sub4.html">SCOOPIE 이야기</a></li></ul>
+                            </div>
+                        </nav>
+                        <!-- 작은 화면 계정 메뉴 -->
+                        <div class="header-mobile-account"><a href="login.html">로그인</a><span aria-hidden="true">/</span><a href="signup.html">회원가입</a></div>
+                        <div class="header-promotions">
+                            <a class="header-promotion" href="sub1.html#menu"><div class="header-promotion-image"><img src="img/main/header_new.png" alt="새롭게 출시한 케이크 3종" width="180" height="121"></div><span>신메뉴 3종 출시</span></a>
+                            <a class="header-promotion" href="sub1.html#goods"><div class="header-promotion-image"><img src="img/main/header_goods.png" alt="다양한 색상의 SCOOPIE 캐릭터 인형" width="180" height="121"></div><span>SCOOPIE 굿즈 온라인 선공개!</span></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 헤더 검색 -->
+            <div class="header-search" id="header-search" hidden>
+                <form action="sub1.html" method="get" role="search">
+                    <label for="header-search-input">찾으시는 메뉴가 있나요?</label>
+                    <div class="header-search-field"><input id="header-search-input" name="q" type="search" placeholder="검색어를 입력해 주세요" required><button type="submit">검색</button></div>
+                </form>
+            </div>
+        </div>
+    </header>
+
+    <!-- 서브3 본문 -->
+    <main>
+        <!-- 스토어 비주얼 배너 -->
+        <section class="store-banner" aria-labelledby="store-banner-title">
+            <img class="store-banner-image" src="img/store/store_banner.jpg" alt="분홍색 지붕과 리본 장식이 있는 SCOOPIE 매장 전경" width="1472" height="816" fetchpriority="high">
+            <!-- 스토어 배너 문구 -->
+            <div class="store-banner-copy">
+                <h2 id="store-banner-title" lang="en"><span class="store-banner-welcome">WELCOME TO </span>SCOOPIE HOUSE</h2>
+                <p>달콤한 즐거움이 머무는 곳, SCOOPIE</p>
+            </div>
+        </section>
+        <!-- 섹션1 매장 소개 -->
+        <section class="store-introduction" id="store-introduction" aria-label="SCOOPIE 매장 소개">
+            <div class="store-introduction-inner">
+                <!-- 매장 첫 만남 -->
+                <div class="store-story store-story-hello">
+                    <img class="store-story-photo" src="img/store/polar_01.png" alt="다양한 색상의 SCOOPIE 캐릭터 인형을 담은 폴라로이드 사진" width="894" height="1114">
+                    <div class="store-story-copy">
+                        <img class="store-story-icon store-story-icon-cutlery" src="img/store/icon_01.png" alt="" aria-hidden="true" width="1061" height="1453">
+                        <h2 lang="en">HELLO, <span>SCOOPIE</span>!</h2>
+                        <h3>SCOOPIE의 이야기가 펼쳐지는 곳</h3>
+                        <p>케이크와 캐릭터, 작은 소품들이 함께하는<br>SCOOPI의 첫 번째 오프라인 공간을 만나보세요.</p>
+                    </div>
+                </div>
+                <!-- 매장에서 즐기는 순간 -->
+                <div class="store-story store-story-moments">
+                    <img class="store-story-photo" src="img/store/polar_02.png" alt="딸기와 초콜릿 케이크가 가득한 매장 쇼케이스의 폴라로이드 사진" width="894" height="1114" loading="lazy">
+                    <div class="store-story-copy">
+                        <img class="store-story-icon store-story-icon-cake" src="img/store/icon_02.png" alt="" aria-hidden="true" width="1301" height="1210" loading="lazy">
+                        <h2 lang="en"><span>SCOOPIE</span> MOMENTS</h2>
+                        <h3>오늘의 취향을 골라보세요</h3>
+                        <p>시즌 케이크와 음료를 매장에서 여유롭게 즐기고,<br>SCOOPIE 굿즈와 예약 픽업도 함께 이용해보세요.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- 섹션2 매장 안내 -->
+        <section class="store-guide" id="store-guide" aria-labelledby="store-guide-title">
+            <!-- 화면 크기와 관계없이 두께를 유지하는 매장 안내 곡선 -->
+            <svg class="store-guide-curve" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 100 A500 100 0 0 1 1000 100" vector-effect="non-scaling-stroke"/></svg>
+            <!-- 매장 안내 별 장식 -->
+            <div class="store-guide-stars" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="store-guide-inner">
+                <!-- 매장 안내 제목 -->
+                <div class="store-guide-heading">
+                    <h2 id="store-guide-title" lang="en"><span>SCOOPIE HOUSE</span> BUSAN</h2>
+                    <p><span>달콤한 순간이 머무는 SCOOPIE에서</span> <span>오늘의 케이크를 직접 만나보세요</span></p>
+                </div>
+                <!-- 매장 지도와 주소 -->
+                <div class="store-guide-map">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m5!3m3!1m2!1s0x3568e90af8798c73%3A0x4e3015aa23966ba!2z67aA7IKw64KY656Y65SU7J6Q7J247ZWZ7JuQ!5e0!3m2!1sko!2skr!4v1796009004049!5m2!1sko!2skr" title="SCOOPIE 매장 위치 구글 지도" width="600" height="450" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                </div>
+                <div class="store-guide-location">
+                    <address><span>부산광역시 중구 중앙대로 26</span> <span>다원중앙타워 빌딩 10층</span></address>
+                    <a href="https://map.naver.com/p/search/부산광역시%20중구%20중앙대로%2026" target="_blank" rel="noopener" aria-label="네이버 지도에서 매장 주소 보기 (새 창)">지도 보기</a>
+                </div>
+                <!-- 매장 이용 정보 -->
+                <div class="store-guide-details">
+                    <!-- 매장 영업 시간 -->
+                    <div class="store-guide-detail">
+                        <img src="img/store/icon_03.png" alt="" aria-hidden="true" loading="lazy">
+                        <h3>영업 시간</h3>
+                        <p>매일 11:00 — 20:00<br>마지막 주문 19:30</p>
+                    </div>
+                    <!-- 매장 문의 안내 -->
+                    <div class="store-guide-detail">
+                        <img src="img/store/icon_04.png" alt="" aria-hidden="true" loading="lazy">
+                        <h3>문의 안내</h3>
+                        <p><a href="tel:0510000000">051-000-0000</a><br><a class="store-guide-email" href="mailto:scoopie@example.com">scoopie@example.com</a></p>
+                    </div>
+                    <!-- 매장 이용 안내 -->
+                    <div class="store-guide-detail">
+                        <img src="img/store/icon_05.png" alt="" aria-hidden="true" loading="lazy">
+                        <h3>이용 안내</h3>
+                        <p>포장 및 예약 픽업 가능<br>주차 공간 없음<br>반려동물 동반 가능</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-top">
+                <!-- 푸터 브랜드 -->
+                <div class="footer-brand">
+                    <a href="index.html" aria-label="SCOOPIE 홈"><img src="img/main/logo.svg" alt="SCOOPIE" width="469" height="87"></a>
+                    <p lang="en">Scoop Your Joy, Every Day!</p>
+                </div>
+
+                <!-- 푸터 연락처 -->
+                <div class="footer-contact">
+                    <h2 lang="en">CONTACT</h2>
+                    <p>E. <a class="footer-email" href="mailto:scoopie@example.com">scoopie@example.com</a><br>T. <a href="tel:0510000000">051-000-0000</a></p>
+                </div>
+
+                <!-- 푸터 SNS -->
+                <div class="footer-social">
+                    <h2 lang="en">FOLLOW US</h2>
+                    <div class="footer-social-links">
+                        <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="인스타그램 새 창으로 열기"><img src="img/shop/footer_insta.png" alt="" width="40" height="40" loading="lazy"></a>
+                        <a href="https://pf.kakao.com/" target="_blank" rel="noopener" aria-label="카카오톡 채널 새 창으로 열기"><img src="img/shop/footer_kakao.png" alt="" width="40" height="40" loading="lazy"></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 푸터 하단 -->
+            <div class="footer-bottom">
+                <!-- 푸터 약관과 저작권 -->
+                <div class="footer-legal">
+                    <nav class="footer-policy-links" aria-label="약관 및 사업자 정보">
+                        <a class="footer-terms" href="terms.html">이용약관</a>
+                        <a href="privacy.html">개인정보처리방침</a>
+                        <a href="business-info.html">사업자 정보</a>
+                    </nav>
+                    <p class="footer-copyright" lang="en">© SCOOPIE. All rights reserved.</p>
+                </div>
+                <button class="footer-scroll-top" type="button" data-scroll-top aria-label="페이지 맨 위로 이동"><img src="img/shop/footer_up.png" alt="" width="40" height="40" loading="lazy"></button>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

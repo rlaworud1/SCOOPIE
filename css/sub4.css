@@ -1,0 +1,740 @@
+/* 서브4 헤더 */
+.site-header { top: 0; }
+
+/* 서브4 푸터: 실제 길 이미지 위에 크림색 곡선 배치 */
+body { overflow-x: clip; }
+.brand-footer { position: relative; isolation: isolate; min-height: 40.6875rem; padding-top: 9.4375rem; overflow: clip; border-top: 0; border-radius: 0; background: transparent; }
+.brand-footer::before { position: absolute; inset: 9.4375rem auto 0 50%; z-index: -1; width: max(120rem, 100%); border-radius: 24rem 24rem 0 0; background: var(--color-vanilla); transform: translateX(-50%); content: ''; }
+.brand-footer::after { content: none; }
+
+/* 푸터 곡선 위 캐릭터: 시안과 같은 중앙 위치와 크기 */
+.footer-characters { position: absolute; top: 1.875rem; left: 50%; display: flex; gap: 1rem; width: max-content; overflow: clip; transform: translateX(-50%); }
+.footer-characters img { flex: none; width: 8.625rem; height: auto; }
+
+/* 푸터 브랜드와 연락처 간격 */
+.brand-footer .footer-inner { position: relative; padding-top: 9.375rem; }
+.brand-footer .footer-brand p { font-size: 1.0625rem; }
+.brand-footer .footer-contact h2,
+.brand-footer .footer-social h2 { font-family: "HS Jandari", "Hada Round", sans-serif; font-weight: 400; }
+.brand-footer .footer-contact p { line-height: 1.6875rem; }
+.brand-footer .footer-email { text-decoration: underline; text-underline-offset: .125rem; }
+/* PC 푸터 이메일: 밑줄 없이 표시 */
+@media (min-width: 769px) {
+    .brand-footer .footer-email { text-decoration: none; }
+}
+.brand-footer .footer-social { width: 6.25rem; }
+
+/* 푸터 약관과 저작권 */
+.brand-footer .footer-bottom { margin-top: 3.25rem; }
+
+/* 브랜드 본문 전체 배경 기준 */
+.brand-page { position: relative; isolation: isolate; min-width: 78rem; overflow-x: clip; color: var(--color-text-body); background: #ffe9e6; }
+.brand-page > section { position: relative; z-index: 1; }
+
+/* 산책길 캐릭터와 바닥 그림자: 화면별로 표시와 위치 지정 */
+.brand-scene-mascot { position: absolute; display: none; isolation: isolate; pointer-events: none; }
+.brand-scene-mascot::before { position: absolute; right: 15%; bottom: -.125rem; left: 15%; z-index: -1; height: 1.5rem; background: radial-gradient(ellipse, color-mix(in srgb, var(--color-chocolate-brown) 18%, transparent), transparent 70%); filter: blur(.25rem); content: ''; }
+.brand-scene-mascot img { position: relative; display: block; width: 100%; height: auto; }
+
+/* 섹션1 브랜드 소개 */
+.brand-intro { height: 102.625rem; }
+.brand-intro-content { width: 75rem; margin-inline: auto; padding-top: 18.75rem; text-align: center; }
+.brand-intro-logo { display: grid; place-items: center; width: 23rem; height: 6rem; margin-inline: auto; border: .25rem solid var(--color-chocolate-brown); border-radius: 3rem; background: var(--color-vanilla); }
+.brand-intro-logo img { width: 17.75rem; height: auto; }
+.brand-intro-description { margin-top: 5rem; font-size: 1.375rem; font-weight: 400; line-height: 2.5rem; }
+.brand-intro-description p + p { margin-top: 2.5rem; }
+.brand-intro-description .brand-intro-break-mobile { display: none; }
+
+/* 섹션2 브랜드 시작 이야기 제목 폰트 */
+@font-face { font-family: "Brand Dongdong"; src: url("../fonts/Cafe24DongdongRegular.woff") format("woff"); font-weight: 400; font-style: normal; font-display: swap; }
+
+/* 섹션2 브랜드 시작 이야기: 기존 배경과 같은 1920px 좌표 사용 */
+.brand-story { height: 51.5625rem; }
+.brand-story-inner { position: absolute; inset: 0 auto 0 50%; width: 120rem; transform: translateX(-50%); }
+
+/* 브랜드 시작 이야기 문구와 부드러운 배경 강조 */
+.brand-story-copy { position: relative; isolation: isolate; width: 48rem; margin-inline: auto; padding-top: 4.25rem; text-align: center; }
+.brand-story-copy::before { position: absolute; top: 1.5rem; left: 50%; z-index: -1; width: 38rem; height: 19rem; background: radial-gradient(ellipse, var(--color-vanilla) 15%, color-mix(in srgb, var(--color-vanilla) 80%, transparent) 40%, transparent 72%); filter: blur(1.5rem); transform: translateX(-50%); content: ''; }
+.brand-story-copy h2 { font-family: "Brand Dongdong", "Hada Round", sans-serif; font-size: 1.5rem; font-weight: 400; line-height: 2.25rem; letter-spacing: .125rem; }
+.brand-story-copy p { margin-top: 1rem; font-size: 1.125rem; line-height: 2rem; }
+
+/* 시안 발자국 원본: 각 발의 중심을 시안 좌표에 배치 */
+.brand-paw-pair { display: contents; }
+.brand-paw { position: absolute; width: var(--paw-size); height: auto; transform: translate(-50%, -50%) rotate(var(--paw-turn, 0deg)); }
+.brand-paw-left { --paw-turn: -8deg; }
+.brand-paw-right { --paw-turn: 8deg; }
+
+/* 03 시안 발자국: 작은 두 발에서 큰 두 발로 이어지는 원근과 간격 */
+.brand-story-step-1 .brand-paw-left { --paw-size: .75rem; top: 19.25rem; left: 52.5625rem; }
+.brand-story-step-1 .brand-paw-right { --paw-size: .8125rem; top: 20.8125rem; left: 56.75rem; }
+.brand-story-step-2 .brand-paw-left { --paw-size: .875rem; top: 23.4375rem; left: 55.5625rem; }
+.brand-story-step-2 .brand-paw-right { --paw-size: 1.125rem; top: 24.4375rem; left: 61.75rem; }
+.brand-story-step-3 .brand-paw-left { --paw-size: 1.25rem; top: 28.375rem; left: 60.875rem; }
+.brand-story-step-3 .brand-paw-right { --paw-size: 1.4375rem; top: 29.625rem; left: 67rem; }
+.brand-story-step-4 .brand-paw-left { --paw-size: 1.625rem; top: 34.875rem; left: 63.125rem; }
+.brand-story-step-4 .brand-paw-right { --paw-size: 1.875rem; top: 38.75rem; left: 69.6875rem; }
+
+/* 브랜드 시작 이야기 캐릭터와 바닥 그림자 */
+.brand-story-mascot { position: absolute; top: 32.1875rem; left: 45.6875rem; width: 9.375rem; }
+.brand-story-mascot::before { position: absolute; right: 0; bottom: -.25rem; left: 0; height: 1.5rem; background: radial-gradient(ellipse, color-mix(in srgb, var(--color-chocolate-brown) 18%, transparent), transparent 70%); filter: blur(.25rem); content: ''; }
+.brand-story-mascot img { position: relative; width: 100%; height: auto; }
+
+/* 섹션3 세 가지 즐거움: 기존 배경과 같은 1920px 좌표 사용 */
+.brand-joy { height: 69.6875rem; }
+.brand-joy-inner { position: absolute; inset: 0 auto 0 50%; width: 120rem; transform: translateX(-50%); }
+
+/* 세 가지 즐거움 제목: 캐릭터 다음에 이어지는 시안 위치 */
+.brand-joy-title { position: absolute; top: -.75rem; left: 37.75rem; width: 19.375rem; font-family: "Brand Dongdong", "Hada Round", sans-serif; font-size: 1.5rem; font-weight: 400; line-height: 2.25rem; letter-spacing: .125rem; }
+.brand-joy-title span { display: block; margin-top: .75rem; color: var(--color-strawberry); text-align: right; }
+
+/* 세 가지 즐거움 문구와 이미지 */
+.brand-joy-item { position: absolute; isolation: isolate; width: 31.25rem; text-align: center; }
+.brand-joy-item::before { position: absolute; top: 0; left: 50%; z-index: -1; width: 40rem; height: 25rem; background: radial-gradient(ellipse, color-mix(in srgb, var(--color-coral) 24%, transparent), transparent 68%); transform: translateX(-50%); content: ''; }
+.brand-joy-item h3 { color: var(--color-strawberry); font-family: "Brand Dongdong", "Hada Round", sans-serif; font-size: 1.5rem; font-weight: 400; line-height: 2.25rem; letter-spacing: .125rem; }
+.brand-joy-item img { height: auto; margin-inline: auto; }
+.brand-joy-item p { font-size: 1.25rem; line-height: 2.25rem; }
+.brand-joy-copy-mobile { display: none; }
+
+/* 보는 즐거움: 오른쪽 위 케이크 */
+.brand-joy-visual { top: 14rem; left: 51rem; }
+.brand-joy-visual img { width: 9.375rem; margin-top: 1.25rem; }
+.brand-joy-visual p { margin-top: 1.875rem; }
+
+/* 고르는 즐거움: 왼쪽 가운데 세 가지 케이크 */
+.brand-joy-choice { top: 33.3125rem; left: 26.125rem; }
+.brand-joy-choice img { width: 12.5rem; margin-top: 1rem; }
+.brand-joy-choice p { margin-top: 2rem; }
+
+/* 맛보는 즐거움: 오른쪽 아래 포크 */
+.brand-joy-taste { top: 48.5625rem; left: 55.125rem; }
+.brand-joy-taste img { width: 8.75rem; margin-top: 1rem; }
+.brand-joy-taste p { margin-top: 2.25rem; }
+
+/* 섹션4 고객 메시지 제목과 본문 폰트 */
+@font-face { font-family: "Brand Mallang"; src: url("../fonts/OkMallang-B.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
+
+/* 섹션4 고객 메시지: 05 시안의 간격과 위치 유지 */
+.brand-message { height: 66.25rem; }
+.brand-message-inner { position: absolute; inset: 0 auto 0 50%; width: 120rem; transform: translateX(-50%); }
+
+/* 05 시안 발자국: 시안의 좌우 폭과 두 걸음 간격 유지 */
+.brand-message-paws { position: absolute; inset: 0; transform: translateY(1.875rem); }
+.brand-message-step-1,
+.brand-message-step-2 { --paw-size: 3.5rem; }
+.brand-message-step-1 .brand-paw-left { top: 3.25rem; left: 54.875rem; }
+.brand-message-step-1 .brand-paw-right { top: 6.6875rem; left: 65.75rem; }
+.brand-message-step-2 .brand-paw-left { top: 15.5rem; left: 54.375rem; }
+.brand-message-step-2 .brand-paw-right { top: 18.125rem; left: 65.75rem; }
+
+/* 고객 메시지 문구 */
+.brand-message-copy { position: absolute; top: 28.75rem; left: 50%; width: 75rem; font-family: "Hada Round", sans-serif; font-size: 1.5rem; font-weight: 700; line-height: 2.625rem; text-align: center; transform: translateX(-50%); }
+.brand-message-copy h2 { font: inherit; }
+.brand-message-copy p { margin-top: 3rem; }
+.brand-message-copy p + p { margin-top: 2.75rem; }
+.brand-message-name-tablet { display: none; }
+
+/* 브랜드 손글씨 슬로건: 제공된 SVG 원본의 모양과 기울기 유지 */
+.brand-message-signature { --signature-speed: 1.5; position: absolute; top: 52.5rem; left: 36.625rem; width: 46.75rem; height: 10rem; }
+.signature-caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.signature-mobile-line { display: none; }
+.signature-lettering { display: block; width: 40rem; height: auto; margin-inline: auto; overflow: visible; }
+.signature-underline { position: absolute; top: 5rem; left: 50%; width: 40rem; height: auto; overflow: visible; transform: translateX(-50%); }
+
+/* 글자별 획 마스크: 글자의 실제 윤곽선 안쪽을 순서대로 그린다 */
+.signature-glyph-complete { opacity: 1; }
+.is-writing-ready .signature-glyph-complete { opacity: 0; }
+.is-writing-ready .signature-mask-stroke,
+.is-writing-ready .signature-line-trace { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.is-written .signature-mask-stroke { animation: brand-signature-stroke calc(var(--stroke-duration) / var(--signature-speed)) linear calc(var(--stroke-delay) / var(--signature-speed)) both; }
+.is-written .signature-glyph-complete { animation: brand-signature-complete calc(.07s / var(--signature-speed)) linear calc(var(--glyph-finish) / var(--signature-speed)) both; }
+
+/* 글씨를 다 쓴 뒤 제공된 밑줄 SVG를 왼쪽부터 그린다 */
+.is-written .signature-line-trace { animation: brand-signature-stroke var(--signature-line-duration, .575s) ease-out calc(4.7s / var(--signature-speed) + .15s) both; }
+@keyframes brand-signature-stroke {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+}
+@keyframes brand-signature-complete {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* 모션 최소화 설정에서는 완성된 SVG를 바로 표시 */
+@media (prefers-reduced-motion: reduce) {
+    .is-writing-ready .signature-mask-stroke,
+    .is-writing-ready .signature-line-trace { stroke-dasharray: none; stroke-dashoffset: 0; animation: none; }
+    .is-writing-ready .signature-glyph-complete { opacity: 1; animation: none; }
+}
+/* 브랜드 문구와 케이크: 스크롤할 때 부드럽게 떠오르며 등장 */
+[data-brand-reveal].is-reveal-ready { opacity: 0; translate: 0 1.25rem; }
+[data-brand-reveal].is-reveal-visible { opacity: 1; translate: 0 0; transition: opacity .7s ease var(--brand-reveal-delay, 0s), translate .85s cubic-bezier(.22, 1, .36, 1) var(--brand-reveal-delay, 0s); }
+
+/* 첫 로고와 소개 글은 기존 효과와 시간차를 3배 느리게 표시 */
+[data-brand-reveal="intro"].is-reveal-visible { transition-duration: 2.1s, 2.55s; }
+
+/* 산책길 캐릭터와 그림자: 한 번만 부드럽게 떠오르며 등장 */
+[data-brand-reveal="character"].is-reveal-visible { transition-duration: .85s, 1.1s; }
+
+/* 발자국은 위치를 유지하고 보폭 순서대로 한 개씩 찍힌다 */
+[data-brand-reveal="paw"].is-reveal-ready { translate: none; scale: .82; }
+[data-brand-reveal="paw"].is-reveal-visible { scale: 1; transition: opacity .2s ease var(--brand-reveal-delay, 0s), scale .3s ease-out var(--brand-reveal-delay, 0s); }
+
+/* 푸터 강아지는 투명도 변화 없이 곡선 뒤에서 한 마리씩 올라온다 */
+[data-brand-reveal="peek"].is-reveal-ready { opacity: 1; translate: 0 8.75rem; scale: 1; clip-path: inset(0 0 9.8125rem); transition: none; }
+[data-brand-reveal="peek"].is-reveal-visible { animation: brand-footer-pop .55s ease-out var(--brand-reveal-delay, 0s) both; }
+@keyframes brand-footer-pop {
+    0% { translate: 0 8.75rem; clip-path: inset(0 0 9.8125rem); }
+    75% { translate: 0 -.5rem; clip-path: inset(0 0 .5625rem); }
+    100% { translate: 0 0; clip-path: inset(0); }
+}
+
+/* 모션 최소화 설정에서는 모든 내용을 원래 위치에 바로 표시 */
+@media (prefers-reduced-motion: reduce) {
+    [data-brand-reveal].is-reveal-ready { opacity: 1; translate: none; scale: none; clip-path: none; transition: none; animation: none; }
+}
+
+/* 브랜드 전체 풍경: 실제 길을 푸터 끝까지 표시하고 그 아래는 자르기 */
+.brand-landscape { position: absolute; inset: 0 0 -40.6875rem; overflow: clip; pointer-events: none; }
+.brand-landscape-inner { position: absolute; inset: 0 auto 0 50%; width: 120rem; transform: translateX(-50%); }
+.brand-landscape img { position: absolute; max-width: none; height: auto; }
+
+/* 브랜드 하늘과 매장 뒤 담장 */
+.brand-landscape-sky { position: absolute; top: 0; left: 50%; width: max(120rem, 100vw); height: 100rem; background: linear-gradient(180deg, #ace1fc 0%, #e1f6ff 44%, #e1f6ff 100%); transform: translateX(-50%); }
+.brand-landscape-wall { position: absolute; top: 75.5625rem; left: 50%; width: max(120rem, 100vw); height: 26rem; background: url("../img/brand/wall.png") repeat-x center top / 55.4375rem 27.71875rem; transform: translateX(-50%); }
+
+/* 브랜드 전체 잔디: 화면 전체 폭에 원본 크기로 가로와 세로 반복 */
+.brand-landscape-grass { position: absolute; top: 93.625rem; left: 50%; width: max(156.25rem, 100vw); height: calc(100% - 93.625rem); border-radius: 50% 50% 0 0 / 6rem 6rem 0 0; background: url("../img/brand/bg_grass.png") repeat center top / 120rem 240rem; transform: translateX(-50%); }
+
+/* 브랜드 전체 산책길: 새 이미지의 굴곡을 시안의 가로·세로 좌표에 정렬 */
+.brand-landscape .brand-landscape-road { top: 93.5rem; left: calc(50% + 7.125rem); width: 173.625rem; height: 271rem; transform: translateX(-50%); filter: blur(.25rem); }
+
+/* 브랜드 매장과 양옆 가로등 */
+.brand-landscape-store { top: 57rem; left: 50%; width: 43.75rem; transform: translateX(-50%); }
+.brand-landscape-lamp { top: 73.875rem; width: 10rem; }
+.brand-landscape-lamp-left { left: calc(50% - 29rem); }
+.brand-landscape-lamp-right { right: calc(50% - 29rem); }
+
+/* 브랜드 진입부 나무: 섹션1에서 섹션2로 연결 */
+.brand-landscape-tree-entry-left { top: 67.5rem; left: -1.25rem; width: 31.25rem; filter: blur(.25rem); }
+.brand-landscape-tree-entry-right { top: 66.5625rem; right: -10.625rem; width: 31.25rem; transform: scaleX(-1); filter: blur(.25rem); }
+
+/* 브랜드 산책길 주변 나무: 섹션 경계에서도 전체 형태 유지 */
+.brand-landscape-tree-middle { top: 93.4375rem; left: 81.5625rem; width: 30rem; filter: blur(.3125rem); }
+.brand-landscape-tree-left { top: 130rem; left: -5rem; width: 40.625rem; filter: blur(.1875rem); }
+.brand-landscape-tree-right { top: 156.25rem; right: -25.625rem; width: 60rem; transform: scaleX(-1); filter: blur(.1875rem); }
+
+/* 브랜드 태블릿: 풍경은 배경으로 유지하고 콘텐츠를 세로로 재배치 */
+@media (max-width: 768px) {
+    .brand-page { min-width: 0; }
+    .brand-intro { height: auto; min-height: 62rem; padding: 6rem 1.5rem 25rem; }
+    .brand-intro-content { width: min(100%, 38rem); padding-top: 0; }
+    .brand-intro-logo { width: min(100%, 20rem); height: 5rem; }
+    .brand-intro-logo img { width: 75%; }
+    .brand-intro-description { margin-top: 3rem; font-size: 1.125rem; line-height: 2; word-break: keep-all; }
+    .brand-intro-description br { display: none; }
+    .brand-story, .brand-joy, .brand-message { height: auto; padding: 4rem 1.5rem; }
+    .brand-story-inner, .brand-joy-inner, .brand-message-inner { position: relative; inset: auto; width: min(100%, 38rem); margin-inline: auto; transform: none; }
+    .brand-story-copy { width: 100%; padding-top: 0; }
+    .brand-story-copy::before { width: 100%; }
+    .brand-story-copy p { font-size: 1rem; word-break: keep-all; }
+    .brand-story-copy br { display: none; }
+    .brand-story-paws { position: relative; height: 13rem; width: 100%; }
+    .brand-story .brand-paw-pair { display: flex; justify-content: center; gap: 2rem; padding-top: 1.25rem; }
+    .brand-story .brand-paw { position: static; width: 1.25rem; transform: rotate(var(--paw-turn)); }
+    .brand-story .brand-paw-right { margin-top: .75rem; }
+    .brand-story-mascot { position: relative; inset: auto; width: 7rem; margin: 2rem auto 0; }
+    .brand-joy-inner { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 1rem; }
+    .brand-joy-title { position: static; width: auto; grid-column: 1 / -1; text-align: center; }
+    .brand-joy-title span { text-align: center; }
+    .brand-joy-item { position: relative; inset: auto; width: auto; min-width: 0; }
+    .brand-joy-item:last-child { grid-column: 1 / -1; }
+    .brand-joy-item::before { width: 100%; height: 100%; }
+    .brand-joy-item p { margin-top: 1.25rem; font-size: 1rem; line-height: 1.8; word-break: keep-all; }
+    .brand-joy-item p br { display: none; }
+    .brand-message-paws { position: relative; height: 12rem; transform: none; }
+    .brand-message .brand-paw { width: 2rem; }
+    .brand-message-step-1 .brand-paw-left { top: 1rem; left: 40%; }
+    .brand-message-step-1 .brand-paw-right { top: 3rem; left: 60%; }
+    .brand-message-step-2 .brand-paw-left { top: 7rem; left: 40%; }
+    .brand-message-step-2 .brand-paw-right { top: 9rem; left: 60%; }
+    .brand-message-copy { position: static; width: 100%; transform: none; font-size: 1.25rem; line-height: 1.9; word-break: keep-all; }
+    .brand-message-copy p { margin-top: 2rem; }
+    .brand-message-copy br { display: none; }
+    .brand-message-signature { position: relative; inset: auto; width: min(100%, 32rem); height: auto; aspect-ratio: 4.675; margin: 3rem auto 0; }
+    .signature-lettering, .signature-underline { width: 90%; }
+    .signature-underline { top: 50%; }
+    .brand-landscape { bottom: -30rem; }
+    .brand-landscape-inner { width: 100%; }
+    .brand-landscape-sky { width: 100%; height: 65rem; }
+    .brand-landscape-wall { top: 44rem; width: 100%; height: 20rem; background-size: auto 20rem; }
+    .brand-landscape-grass { top: 56rem; width: 130%; height: calc(100% - 56rem); }
+    .brand-landscape .brand-landscape-road { top: 60rem; width: 150%; height: calc(100% - 60rem); object-fit: fill; left: 50%; }
+    .brand-landscape-store { top: 35rem; width: min(80%, 28rem); }
+    .brand-landscape-lamp { top: 46rem; width: 4rem; }
+    .brand-landscape-lamp-left { left: 3%; }
+    .brand-landscape-lamp-right { right: 3%; }
+    .brand-landscape-tree { display: none; }
+    .brand-landscape-tree-entry-left, .brand-landscape-tree-entry-right { display: block; top: 48rem; width: 25%; }
+    .brand-landscape-tree-entry-left { left: -5%; }
+    .brand-landscape-tree-entry-right { right: -5%; }
+    .responsive-subpage .brand-footer { min-height: 0; padding-top: 5rem; border: 0; background: transparent; }
+    .brand-footer::before { inset: 5rem 0 0; width: 100%; border-radius: 50% 50% 0 0 / 3rem 3rem 0 0; transform: none; }
+    .footer-characters { top: 1.5rem; gap: .25rem; width: 90%; justify-content: center; }
+    .footer-characters img { width: min(15%, 5rem); }
+    .brand-footer .footer-inner { padding-top: 3rem; }
+}
+
+/* 브랜드 휴대폰: 세 가지 즐거움도 한 항목씩 읽는 구성 */
+@media (max-width: 540px) {
+    .brand-joy-inner { grid-template-columns: minmax(0, 1fr); gap: 3.5rem; }
+    .brand-intro-description { font-size: 1rem; }
+    .brand-message-copy { font-size: 1.0625rem; }
+}
+
+/* 브랜드 모바일 여백과 제목 */
+@media (max-width: 360px) {
+    .brand-intro { padding-inline: 1.25rem; }
+    .brand-story, .brand-joy, .brand-message { padding: 3rem 1.25rem; }
+    .brand-story-copy h2, .brand-joy-title, .brand-joy-item h3 { font-size: 1.25rem; letter-spacing: 0; }
+}
+
+/* 섹션1 태블릿 브랜드 소개: 02 시안의 768px 중앙 배치와 연결 풍경 */
+@media (max-width: 768px) {
+    .brand-page { --brand-intro-height: clamp(58rem, 139.974vw, 67.1875rem); }
+    .brand-intro { height: var(--brand-intro-height); min-height: 0; padding: 0 1.25rem; }
+    .brand-intro-content { width: min(100%, 41.25rem); padding-top: clamp(6.25rem, 23.3073vw, 11.1875rem); }
+    .brand-intro-logo { width: 17.5rem; height: 4.5625rem; border-width: .1875rem; border-radius: 2.5rem; }
+    .brand-intro-logo img { width: 12.5rem; }
+    .brand-intro-description { margin-top: 4.375rem; font-size: 1rem; line-height: 1.8125rem; }
+    .brand-intro-description br { display: initial; }
+    .brand-intro-description p + p { margin-top: 1.8125rem; }
+
+    /* 섹션1 태블릿 하늘·담장·잔디: 소개 영역 높이를 기준으로 함께 연결 */
+    .brand-landscape-sky { height: calc(var(--brand-intro-height) - 2rem); }
+    .brand-landscape-wall { top: calc(var(--brand-intro-height) - 15.5rem); height: 18rem; background-size: 32rem 16rem; }
+    .brand-landscape-grass { top: calc(var(--brand-intro-height) - 4.8125rem); width: 100%; height: calc(100% - var(--brand-intro-height) + 4.8125rem); border-radius: 50% 50% 0 0 / 2.75rem 2.75rem 0 0; background-size: 48rem 96rem; }
+
+    /* 섹션1 태블릿 매장과 가로등: 나무 없이 시안의 가게 입구에 길 연결 */
+    .brand-landscape-store { top: calc(var(--brand-intro-height) - min(50.78125vw, 24.375rem) - 1.625rem); width: min(50.78125vw, 24.375rem); }
+    .brand-landscape-lamp { top: calc(var(--brand-intro-height) - min(28.645833vw, 13.75rem) - 2.6875rem); width: min(11.458333vw, 5.5rem); }
+    .brand-landscape-lamp-left { left: calc(50% - min(33.203125vw, 15.9375rem)); }
+    .brand-landscape-lamp-right { right: calc(50% - min(33.203125vw, 15.9375rem)); }
+    .brand-landscape-tree-entry-left, .brand-landscape-tree-entry-right { display: none; }
+    /* 태블릿 길 시작점을 24px 올려 매장 문턱 아래에 겹쳐 연결 */
+    .brand-landscape .brand-landscape-road { top: calc(var(--brand-intro-height) - 4.625rem); left: calc(50% + 18.125rem); width: 165.5rem; height: 333.125rem; object-fit: fill; filter: blur(.125rem); }
+}
+
+/* 섹션2 태블릿 시작 이야기: 03 시안의 문구와 길 위 캐릭터 배치 */
+@media (max-width: 768px) {
+    .brand-story { height: clamp(42rem, 98.307292vw, 47.1875rem); padding: 0; }
+    .brand-story-inner { position: relative; inset: auto; width: 100%; height: 100%; margin: 0; transform: none; }
+    .brand-story-copy { width: min(41.25rem, calc(100% - 2.5rem)); padding-top: 3.375rem; }
+    .brand-story-copy::before { top: 1.5rem; width: min(100%, 30rem); height: 13.75rem; filter: blur(1rem); }
+    .brand-story-copy h2 { font-size: 1.0625rem; line-height: 1.5rem; letter-spacing: .0625rem; }
+    .brand-story-copy p { margin-top: 2.375rem; font-size: .875rem; line-height: 1.5625rem; }
+    .brand-story-copy br { display: initial; }
+
+    /* 섹션2 태블릿 발자국: 시안의 여섯 발을 좌우 보폭과 원근에 맞춰 배치 */
+    .brand-story-paws { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .brand-story .brand-paw-pair { display: contents; }
+    .brand-story .brand-story-step-4 { display: none; }
+    .brand-story .brand-paw { position: absolute; width: var(--paw-size); transform: translate(-50%, -50%) rotate(var(--paw-turn)); }
+    .brand-story .brand-paw-right { margin-top: 0; }
+    .brand-story-step-1 .brand-paw-left { --paw-size: .875rem; top: 45.695364%; left: 49.479167%; }
+    .brand-story-step-1 .brand-paw-right { --paw-size: 1rem; top: 50.066225%; left: 59.765625%; }
+    .brand-story-step-2 .brand-paw-left { --paw-size: 1.125rem; top: 56.953642%; left: 54.6875%; }
+    .brand-story-step-2 .brand-paw-right { --paw-size: 1.25rem; top: 61.986755%; left: 64.84375%; }
+    .brand-story-step-3 .brand-paw-left { --paw-size: 1.375rem; top: 67.682119%; left: 49.21875%; }
+    .brand-story-step-3 .brand-paw-right { --paw-size: 1.625rem; top: 74.701987%; left: 58.59375%; }
+
+    /* 섹션2 태블릿 강아지: 왼쪽 아래 길 위의 시안 위치와 크기 */
+    .brand-story-mascot { position: absolute; top: 66.225166%; left: 21.354167%; width: clamp(5.25rem, 15.625vw, 7.5rem); margin: 0; }
+}
+
+/* 섹션3 태블릿 브랜드 가치: 04 시안의 중앙 한 열 구성 */
+@media (max-width: 768px) {
+    .brand-joy { height: 78rem; padding: 0 1.25rem; }
+    .brand-joy-inner { position: relative; inset: auto; display: block; width: min(100%, 41.25rem); height: 100%; margin-inline: auto; transform: none; }
+    .brand-joy-title { position: absolute; top: 3.25rem; left: 0; width: 100%; font-size: 1.25rem; line-height: 1.875rem; letter-spacing: .0625rem; text-align: center; }
+    .brand-joy-title span { display: inline; margin: 0; text-align: inherit; }
+
+    /* 섹션3 태블릿 즐거움 항목: 이미지와 설명을 같은 중심선에 배치 */
+    .brand-joy-item { position: absolute; right: auto; bottom: auto; left: 50%; width: 100%; transform: translateX(-50%); }
+    .brand-joy-item::before { top: 1.5rem; width: min(100%, 18.75rem); height: 11.875rem; }
+    .brand-joy-item h3 { font-size: 1.25rem; line-height: 1.875rem; letter-spacing: .0625rem; }
+    .brand-joy-item p { font-size: 1rem; line-height: 1.75rem; }
+    .brand-joy-item p br { display: initial; }
+
+    /* 섹션3 태블릿 보는 즐거움: 리본 케이크와 두 줄 설명 */
+    .brand-joy-visual { top: 8.75rem; }
+    .brand-joy-visual img { width: 9.9rem; margin-top: 1rem; }
+    .brand-joy-visual p { margin-top: .75rem; }
+
+    /* 섹션3 태블릿 고르는 즐거움: 세 가지 케이크와 두 줄 설명 */
+    .brand-joy-choice { top: 32.125rem; }
+    .brand-joy-choice img { width: 13.5rem; margin-top: .75rem; }
+    .brand-joy-choice p { margin-top: .625rem; }
+
+    /* 섹션3 태블릿 맛보는 즐거움: 케이크 포크와 두 줄 설명 */
+    .brand-joy-taste { top: 57.375rem; }
+    .brand-joy-taste img { width: 9.75rem; margin-top: .75rem; }
+    .brand-joy-taste p { margin-top: .75rem; }
+}
+
+/* 섹션4 태블릿 고객 메시지: 05 시안의 문구와 슬로건 중앙 배치 */
+@media (max-width: 768px) {
+    .brand-message { height: 37.5rem; padding: 0 1.25rem; }
+    .brand-message-inner { position: relative; inset: auto; width: min(100%, 41.25rem); height: 100%; margin-inline: auto; transform: none; }
+    .brand-message-paws { display: none; }
+
+    /* 섹션4 태블릿 문구: 시안의 세 묶음 간격과 영문 브랜드 표기 */
+    .brand-message-copy { position: absolute; top: 7.1875rem; left: 0; width: 100%; font-size: 1.25rem; line-height: 2.25rem; transform: none; }
+    .brand-message-copy p, .brand-message-copy p + p { margin-top: 2.25rem; }
+    .brand-message-copy br { display: initial; }
+    .brand-message-name-pc { display: none; }
+    .brand-message-name-tablet { display: inline; font: inherit; }
+
+    /* 섹션4 태블릿 손글씨: 기존 SVG 획 쓰기와 밑줄 효과 유지 */
+    .brand-message-signature { position: absolute; top: 26.5625rem; left: 50%; width: min(100%, 30rem); height: 7.5rem; margin: 0; transform: translateX(-50%); }
+    .signature-lettering { width: min(100%, 29.375rem); }
+    .signature-underline { top: min(4.130859rem, calc((100vw - 2.5rem) * .140625)); width: min(100%, 28.5rem); }
+}
+
+/* 태블릿 브랜드 푸터: 06 시안의 크림색 곡선과 네 캐릭터 */
+@media (max-width: 768px) {
+    .responsive-subpage .brand-footer { min-height: 24.5625rem; padding: 0; }
+    .brand-footer::before { inset: 8.9375rem 0 0; width: 100%; border-radius: 8rem 8rem 0 0; transform: none; }
+    .brand-landscape { bottom: -24.5625rem; }
+    .brand-footer .footer-characters { top: 3.875rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; width: min(26.25rem, calc(100% - 2.5rem)); }
+    .brand-footer .footer-characters img { width: 100%; }
+
+    /* 태블릿 푸터 상단: 메인 태블릿과 같은 글씨 크기와 간격 */
+    .brand-footer .footer-inner { width: min(41.25rem, calc(100% - 2.5rem)); padding: 13.875rem 0 2.5rem; }
+    .responsive-subpage .brand-footer .footer-top { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1.75rem 1.25rem; }
+    .responsive-subpage .brand-footer .footer-brand { flex: 0 1 auto; width: 10rem; margin: 0; }
+    .brand-footer .footer-brand p { margin-top: .3125rem; font-size: .8rem; }
+    .responsive-subpage .brand-footer .footer-contact { flex: 0 1 auto; width: auto; min-width: 0; margin: 0 0 0 auto; }
+    .brand-footer .footer-contact h2, .brand-footer .footer-social h2 { font-size: .875rem; line-height: 1.5; white-space: nowrap; }
+    .brand-footer .footer-contact p { margin-top: .5rem; font-size: .8125rem; line-height: 1.8; white-space: normal; overflow-wrap: anywhere; }
+    .brand-footer .footer-email { text-decoration: none; }
+    .responsive-subpage .brand-footer .footer-social { width: auto; margin: 0; align-self: flex-start; }
+    .brand-footer .footer-social-links { gap: .5rem; margin-top: .5rem; }
+    .responsive-subpage .brand-footer .footer-social-links a, .brand-footer .footer-scroll-top { width: 2.75rem; height: 2.75rem; }
+    .brand-footer .footer-social-links img, .brand-footer .footer-scroll-top img { width: 1.5rem; height: 1.5rem; }
+
+    /* 태블릿 푸터 하단: 구분선과 약관·저작권·탑 버튼 */
+    .brand-footer .footer-bottom { margin-top: 2rem; padding-top: 1rem; border-top-width: 1px; gap: 1rem; }
+    .responsive-subpage .brand-footer .footer-policy-links { gap: .5rem 1rem; font-size: .75rem; }
+    .brand-footer .footer-policy-links a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+    .brand-footer .footer-copyright { margin-top: .5rem; font-size: .75rem; line-height: 1.5; }
+}
+
+/* 좁은 태블릿 푸터: 로고 아래에 연락처와 SNS를 나란히 배치 */
+@media (min-width: 361px) and (max-width: 480px) {
+    .responsive-subpage .brand-footer .footer-brand { flex-basis: 100%; }
+    .responsive-subpage .brand-footer .footer-contact { flex: 1; margin-left: 0; }
+    .brand-footer .footer-contact h2, .brand-footer .footer-social h2 { font-size: .75rem; }
+}
+
+/* PC 영어 슬로건: 글씨는 30% 빠르게 쓰고 밑줄은 두 배 빠르게 표시 */
+@media (min-width: 769px) {
+    .brand-message-signature { --signature-speed: 1.95; --signature-line-duration: .2875s; }
+    /* PC 슬로건 영역 상단에서 밑줄을 90px 아래에 배치 */
+    .signature-underline { top: 5.625rem; }
+}
+
+/* 태블릿 영어 슬로건: 글씨와 밑줄을 PC보다 1.5배 빠르게 표시 */
+@media (max-width: 768px) {
+    .brand-message-signature { --signature-speed: 2.925; --signature-line-duration: .1916667s; }
+}
+
+/* 섹션2 PC 발자국: 현재 배열을 유지하며 전체를 오른쪽으로 40px 이동 */
+@media (min-width: 769px) {
+    .brand-story .brand-paw { margin-left: 2.5rem; }
+    .brand-story-step-4 .brand-paw-left { left: 61.25rem; }
+    .brand-story-step-4 .brand-paw-right { left: 67.8125rem; }
+}
+
+/* 섹션4 PC 발자국: 크기와 좌우 폭을 줄여 두 걸음을 중앙에 연결 */
+@media (min-width: 769px) {
+    .brand-message-step-1, .brand-message-step-2 { --paw-size: 2.5rem; }
+    .brand-message-paws .brand-paw-left { --paw-turn: -4deg; }
+    .brand-message-paws .brand-paw-right { --paw-turn: 4deg; }
+    .brand-message-step-1 .brand-paw-left { top: 6.5625rem; left: 57.8125rem; }
+    .brand-message-step-1 .brand-paw-right { top: 9.375rem; left: 62.1875rem; }
+    .brand-message-step-2 .brand-paw-left { top: 14.0625rem; left: 57.0625rem; }
+    .brand-message-step-2 .brand-paw-right { top: 16.875rem; left: 61.4375rem; }
+}
+
+/* PC 산책길 캐릭터: 매장 앞 초코·왼쪽 말차·메시지 위 딸기 */
+@media (min-width: 769px) {
+    .brand-scene-mascot { display: block; }
+    .brand-scene-mascot-chocolate { top: -8.625rem; left: 50%; width: 8.4375rem; transform: translateX(-50%); }
+    .brand-scene-mascot-matcha { top: 57.1875rem; left: 37.1875rem; width: 16.875rem; }
+    .brand-scene-mascot-strawberry { top: 7.5rem; left: 50%; width: 15rem; transform: translateX(-50%); }
+    .brand-message-paws { display: none; }
+}
+
+/* 태블릿 하단 캐릭터: 말차를 왼쪽 위, 딸기를 오른쪽 아래에 배치 */
+@media (max-width: 768px) {
+    .brand-scene-mascot-matcha, .brand-scene-mascot-strawberry { display: block; width: 10rem; }
+    .brand-scene-mascot-matcha { top: calc(100% + 1.5rem); left: calc(50% - 8.25rem); }
+    .brand-scene-mascot-strawberry { top: 10rem; left: calc(50% + 3rem); transform: translateX(-50%); }
+
+    /* 태블릿 고객 메시지와 슬로건: 캐릭터 아래 여백 확보 */
+    .brand-message { height: 58rem; }
+    .brand-message-copy { top: 28rem; }
+    .brand-message-signature { top: 48rem; }
+}
+
+/* 모바일 브랜드 푸터: 360px 시안을 일반 휴대폰 너비까지 자연스럽게 적용 */
+@media (max-width: 480px) {
+    /* 모바일 푸터 곡선과 캐릭터: 360px 시안의 높이와 두 마리 구성 */
+    .brand-landscape { bottom: -23.4375rem; }
+    .responsive-subpage .brand-footer { width: 100%; min-width: 0; min-height: 23.4375rem; padding: 0; background: transparent; zoom: 1; }
+    .brand-footer::before { inset: 4.6875rem 0 0; border-radius: 4.6875rem 4.6875rem 0 0; }
+    .brand-footer .footer-characters { top: .125rem; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; width: 11.5rem; }
+    .brand-footer .footer-characters img:nth-child(n + 3) { display: none; }
+
+    /* 모바일 푸터 상단: 로고 아래 연락처와 SNS를 나란히 배치 */
+    .brand-footer .footer-inner { width: calc(100% - 2.5rem); max-width: 27.5rem; padding: 8.8125rem 0 1.6875rem; }
+    .responsive-subpage .brand-footer .footer-top { display: grid; grid-template-columns: minmax(0, 1fr) 5.8125rem; gap: 1.25rem 1rem; }
+    .responsive-subpage .brand-footer .footer-brand { grid-column: 1 / -1; width: 8rem; margin: 0; }
+    .responsive-subpage .brand-footer .footer-brand p { margin-top: .25rem; font-size: .6375rem; line-height: .95625rem; }
+    .responsive-subpage .brand-footer .footer-contact { grid-column: 1; width: auto; margin: 0; }
+    .brand-footer .footer-contact h2, .brand-footer .footer-social h2 { font-size: .625rem; line-height: .9375rem; }
+    .responsive-subpage .brand-footer .footer-contact p { margin-top: .375rem; font-size: .625rem; line-height: 1rem; white-space: nowrap; }
+    .brand-footer .footer-email { text-decoration: underline; text-underline-offset: .125rem; }
+    .responsive-subpage .brand-footer .footer-social { grid-column: 2; width: 5.8125rem; margin: 0; }
+    .brand-footer .footer-social-links { gap: .8125rem; margin-top: .4375rem; }
+    .responsive-subpage .brand-footer .footer-social-links a { width: 2.5rem; height: 2.5rem; }
+
+    /* 모바일 푸터 하단: 구분선·약관·저작권·탑 버튼 */
+    .brand-footer .footer-bottom { margin-top: 1.1875rem; padding-top: 1.25rem; gap: .5rem; }
+    .responsive-subpage .brand-footer .footer-policy-links { gap: .5rem 1rem; font-size: .625rem; line-height: .9375rem; }
+    .brand-footer .footer-policy-links a { min-height: 0; }
+    .brand-footer .footer-copyright { margin-top: .75rem; font-size: .625rem; line-height: .9375rem; }
+    .brand-footer .footer-scroll-top { width: 2.5rem; height: 2.5rem; min-width: 2.5rem; min-height: 2.5rem; }
+}
+
+/* 모바일 브랜드 헤더: 안내띠와 물결을 제외한 메뉴 높이 40px */
+@media (max-width: 480px) {
+    .responsive-subpage[data-store-header] .header-main { height: 2.5rem; grid-template-rows: 2.5rem; }
+    .responsive-subpage[data-store-header] .header-utilities { height: 2.5rem; }
+    .responsive-subpage[data-store-header] .header-icon,
+    .responsive-subpage[data-store-header] .header-utilities .header-icon { height: 2.5rem; min-height: 2.5rem; }
+}
+
+/* 모바일 등장 속도: 축소된 화면에서 앞 묶음 다음으로 자연스럽게 연결 */
+@media (max-width: 480px) and (prefers-reduced-motion: no-preference) {
+    [data-brand-reveal="rise"].is-reveal-visible { transition-duration: .5s, .65s; }
+    [data-brand-reveal="intro"].is-reveal-visible { transition-duration: .7s, .85s; }
+    [data-brand-reveal="character"].is-reveal-visible { transition-duration: .55s, .75s; }
+    .brand-joy-item { --brand-joy-glow-duration: .5s; }
+}
+
+/* 모든 화면의 즐거움 항목: 배경 그라데이션도 제목과 함께 등장 */
+@media (prefers-reduced-motion: no-preference) {
+    .brand-joy-item.is-joy-reveal-ready::before { opacity: 0; }
+    .brand-joy-item.is-joy-reveal-visible::before { opacity: 1; transition: opacity var(--brand-joy-glow-duration, .7s) ease; }
+}
+
+/* 좁은 PC 화면: 중앙 풍경은 유지하고 헤더·본문·푸터의 최소 너비 해제 */
+@media (min-width: 769px) and (max-width: 1247px) {
+    .site-header, .brand-page, .brand-footer { min-width: 0; }
+    .header-main, .header-menu-inner, .header-search, .brand-footer .footer-inner { width: min(75rem, calc(100% - 3rem)); }
+    .header-main { --header-item-gap: clamp(1rem, calc((100vw - 40rem) / 6), 4.5rem); }
+    .header-logo img { width: clamp(7.5rem, 12.1vw, 9.4375rem); }
+    .header-utilities { gap: clamp(.75rem, 2.4vw, 1.875rem); }
+    .brand-intro-content { width: min(75rem, calc(100% - 3rem)); }
+    .brand-joy-choice { left: max(26.125rem, calc(59.375rem - 50vw)); }
+    .brand-footer::before { width: 100%; border-radius: 20vw 20vw 0 0; }
+}
+
+/* 좁은 PC 펼침 메뉴: 네 메뉴를 충분한 너비로 표시 */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .header-promotions { display: none; }
+    .header-subnav { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* 태블릿부터 모바일까지: 전체 축소 없이 글자와 그림을 연속적으로 조절 */
+@media (max-width: 768px) {
+    .brand-page { --brand-intro-height: clamp(42rem, calc(27.775rem + 82.108vw), 67.1875rem); --brand-store-width: clamp(15rem, 50.78125vw, 24.375rem); --brand-lamp-width: clamp(2.5rem, 11.458333vw, 5.5rem); }
+    .brand-intro-content { padding-top: clamp(5rem, 23.3073vw, 11.1875rem); }
+    .brand-intro-logo { width: clamp(9.375rem, 36.458333vw, 17.5rem); height: clamp(2.5rem, 9.505208vw, 4.5625rem); }
+    .brand-intro-logo img { width: 71.428571%; }
+    .brand-intro-description { margin-top: clamp(2rem, 9.114583vw, 4.375rem); font-size: clamp(.875rem, 2.083333vw, 1rem); line-height: 1.8125; }
+    .brand-intro-description p + p { margin-top: clamp(1.5rem, 3.776042vw, 1.8125rem); }
+
+    /* 반응형 풍경: 매장 문과 길 시작점의 연결을 함께 유지 */
+    .brand-landscape-store { top: calc(var(--brand-intro-height) - var(--brand-store-width) - 1.625rem); width: var(--brand-store-width); }
+    .brand-landscape-wall { top: calc(var(--brand-intro-height) - var(--brand-store-width) * .57 - 1.625rem); }
+    .brand-landscape-lamp { top: calc(var(--brand-intro-height) - var(--brand-lamp-width) * 2.5 - 2.6875rem); width: var(--brand-lamp-width); }
+    .brand-landscape-lamp-left { left: calc(50% - var(--brand-store-width) * .54 - var(--brand-lamp-width) * .5); }
+    .brand-landscape-lamp-right { right: calc(50% - var(--brand-store-width) * .54 - var(--brand-lamp-width) * .5); }
+    .brand-landscape-grass { border-radius: 50% 50% 0 0 / clamp(1.25rem, 5.729167vw, 2.75rem) clamp(1.25rem, 5.729167vw, 2.75rem) 0 0; }
+    .brand-landscape .brand-landscape-road { top: calc(var(--brand-intro-height) - 2.6625rem - var(--brand-store-width) * .047); left: calc(50% + 37.760417vw + var(--brand-store-width) * .018); width: 344.791667vw; height: clamp(282.375rem, 693.99vw, 333.125rem); }
+
+    /* 반응형 시작 이야기: 설명은 14px 이상으로 유지 */
+    .brand-story { height: clamp(40rem, 98.307292vw, 47.1875rem); }
+    .brand-story-copy h2 { font-size: clamp(1rem, 2.213542vw, 1.0625rem); }
+    .brand-story-mascot { width: clamp(5.25rem, 15.625vw, 7.5rem); }
+
+    /* 반응형 즐거움 항목: 읽을 수 있는 글자 크기에 맞춰 세로 간격 조절 */
+    .brand-joy { height: clamp(61.25rem, 162.5vw, 78rem); }
+    .brand-joy-item h3 { font-size: clamp(1.125rem, 2.604167vw, 1.25rem); }
+    .brand-joy-item p { font-size: clamp(.875rem, 2.083333vw, 1rem); line-height: 1.75; }
+    .brand-joy-visual { top: clamp(7.1875rem, 18.229167vw, 8.75rem); }
+    .brand-joy-visual img { width: clamp(8.25rem, 20.625vw, 9.9rem); }
+    .brand-joy-choice { top: clamp(24.375rem, 66.927083vw, 32.125rem); }
+    .brand-joy-choice img { width: clamp(11.25rem, 28.125vw, 13.5rem); }
+    .brand-joy-taste { top: clamp(43.75rem, 119.53125vw, 57.375rem); }
+    .brand-joy-taste img { width: clamp(8.125rem, 20.3125vw, 9.75rem); }
+
+    /* 반응형 고객 메시지: 캐릭터와 문구가 서로 겹치지 않는 간격 유지 */
+    .brand-message { height: clamp(53.125rem, 120.833333vw, 58rem); }
+    .brand-scene-mascot-matcha, .brand-scene-mascot-strawberry { width: clamp(7.5rem, 20.833333vw, 10rem); }
+    .brand-scene-mascot-matcha { left: calc(50% - clamp(7.5rem, 17.1875vw, 8.25rem)); }
+    .brand-scene-mascot-strawberry { top: clamp(8.5rem, 20.833333vw, 10rem); left: calc(50% + clamp(0rem, (100vw - 30rem) / 6, 3rem)); }
+    .brand-message-copy { top: clamp(23.75rem, 58.333333vw, 28rem); font-size: clamp(1rem, 2.604167vw, 1.25rem); line-height: 1.8; }
+    .brand-message-copy p, .brand-message-copy p + p { margin-top: clamp(1.5rem, 4.6875vw, 2.25rem); }
+    .brand-message-signature { top: clamp(43.75rem, 100vw, 48rem); }
+
+    /* 반응형 헤더: 휴대폰과 태블릿 사이의 높이를 부드럽게 연결 */
+    .responsive-subpage[data-store-header] .header-notice { min-height: clamp(1.5rem, 4.947917vw, 2.375rem); padding-block: clamp(.25rem, 1.041667vw, .5rem); font-size: clamp(.5625rem, 1.823vw, .875rem); }
+    .responsive-subpage[data-store-header] .header-main { --brand-header-height: clamp(2.5rem, 7.291667vw, 3.5rem); height: var(--brand-header-height); grid-template-rows: var(--brand-header-height); }
+    .responsive-subpage[data-store-header] .header-utilities { height: auto; }
+}
+
+/* 태블릿 시작 이야기: 제목과 설명 사이 간격을 38px에서 19px로 축소 */
+@media (min-width: 481px) and (max-width: 768px) {
+    .brand-story-copy p { margin-top: 1.1875rem; }
+}
+
+/* 휴대폰 소개 문구: 강제 줄바꿈을 풀어 320~480px에서도 자연스럽게 읽기 */
+@media (max-width: 540px) {
+    .brand-intro-description br { display: none; }
+}
+
+/* 01 모바일 헤더 시안: 안내띠 36px·메뉴 36px·물결 12px */
+@media (max-width: 480px) {
+    .responsive-subpage[data-store-header] .header-notice { height: 2.25rem; min-height: 2.25rem; padding: .5rem 1rem; gap: .25rem; font-size: .75rem; line-height: 1.5; white-space: nowrap; }
+    .responsive-subpage[data-store-header] .header-main { --brand-header-height: 2.25rem; width: calc(100% - 2.5rem); height: 2.25rem; grid-template-rows: 2.25rem; }
+    .responsive-subpage[data-store-header] .header-logo img { width: 5.25rem; }
+    .responsive-subpage[data-store-header] .header-mobile-toggle { position: absolute; top: -.125rem; left: -1rem; width: 2.75rem; height: 2.25rem; min-height: 2.25rem; }
+    .responsive-subpage[data-store-header] .header-mobile-toggle svg { width: .9375rem; height: .9375rem; }
+    .responsive-subpage[data-store-header] .header-utilities { position: absolute; top: -.0625rem; right: 0; display: flex; height: 2.25rem; gap: .375rem; }
+    .responsive-subpage[data-store-header] .header-utilities .header-icon { width: 1.25rem; height: 2.25rem; min-height: 2.25rem; }
+    .responsive-subpage[data-store-header] .header-utilities .header-icon svg { width: 1rem; height: 1rem; }
+}
+
+/* 태블릿 매장 앞 초코 캐릭터: PC에서만 보이던 캐릭터를 함께 표시 */
+@media (max-width: 768px) {
+    .brand-scene-mascot-chocolate { display: block; top: -5.375rem; left: calc(50% + 14.322917vw); width: 5.9375rem; transform: translateX(-50%); }
+    .brand-scene-mascot-chocolate::before { height: .875rem; }
+}
+
+/* 모바일 시안 배경: 02 소개 696px·03 이야기 540px 기준으로 풍경 연결 */
+@media (max-width: 480px) {
+    .brand-page { --brand-intro-height: clamp(42rem, calc(17rem + 117.777778vw), 58rem); --brand-mobile-story-height: clamp(32.5rem, 150vw, 40rem); --brand-store-width: 58.333333vw; --brand-lamp-width: 12.777778vw; }
+    .brand-story { height: var(--brand-mobile-story-height); }
+
+    /* 모바일 하늘·담장·잔디: 매장 뒤 높이와 잔디 반복 크기를 시안에 맞춤 */
+    .brand-landscape-sky { height: calc(var(--brand-intro-height) - 2rem); }
+    .brand-landscape-wall { top: calc(var(--brand-intro-height) - 8.875rem); height: 11.25rem; background-size: 18rem 9rem; }
+    .brand-landscape-grass { top: calc(var(--brand-intro-height) - 3.5rem); height: calc(var(--brand-mobile-story-height) + 11.5rem); border-radius: 50% 50% 0 0 / 1.25rem 1.25rem 0 0; mask-image: none; }
+    .brand-landscape-inner { background: linear-gradient(to bottom, transparent calc(var(--brand-intro-height) + var(--brand-mobile-story-height)), #ffe9e6 0); }
+
+    /* 모바일 길: 모바일 시안의 굴곡을 맞추고 넓어진 끝부분을 푸터까지 연결 */
+    .brand-landscape .brand-landscape-road { top: calc(var(--brand-intro-height) - 2rem - var(--brand-store-width) * .047); left: calc(50% + 32.083333vw); width: 283.055556vw; height: clamp(138.75rem, 640.277778vw, 170.75rem); }
+
+    /* 모바일 매장과 가로등: 360px 시안의 가게 문과 길 시작점 정렬 */
+    .brand-landscape-store { top: calc(var(--brand-intro-height) - var(--brand-store-width) - 1.5625rem); width: var(--brand-store-width); }
+    .brand-landscape-lamp { top: calc(var(--brand-intro-height) - var(--brand-lamp-width) * 2.5 - 2.125rem); width: var(--brand-lamp-width); }
+    .brand-landscape-lamp-left { left: calc(50% - 38.888889vw); }
+    .brand-landscape-lamp-right { right: calc(50% - 38.888889vw); }
+    .brand-scene-mascot-chocolate { top: -5.25rem; left: calc(50% + 2.25rem); width: 3.75rem; }
+    .brand-scene-mascot-chocolate::before { height: .625rem; }
+}
+
+/* 섹션1 모바일 브랜드 소개: 02 시안의 로고·줄바꿈·문단 간격 */
+@media (max-width: 480px) {
+    .brand-intro-content { width: min(100%, 20rem); padding-top: 4.4375rem; }
+    .brand-intro-logo { width: 10.625rem; height: 2.75rem; border-width: .125rem; }
+    .brand-intro-logo img { width: 7.75rem; }
+    .brand-intro-description { margin-top: 1.8125rem; font-size: .8125rem; line-height: 1.4375rem; }
+    .brand-intro-description p + p { margin-top: 1.4375rem; }
+    .brand-intro-description br, .brand-intro-description .brand-intro-break-mobile { display: initial; }
+}
+
+/* 섹션2 모바일 시작 이야기: 03 시안의 제목·설명·여섯 발자국 */
+@media (max-width: 480px) {
+    .brand-story-copy { padding-top: 1.5625rem; }
+    .brand-story-copy::before { top: 0; height: 10rem; }
+    .brand-story-copy h2 { font-size: .8125rem; line-height: 1.25rem; letter-spacing: .03125rem; }
+    .brand-story-copy p { margin-top: .625rem; font-size: .8125rem; line-height: 1.4375rem; }
+
+    /* 모바일 발자국: 작은 두 발에서 큰 두 발로 이어지는 시안 좌표 */
+    .brand-story-step-1 .brand-paw-left { --paw-size: .625rem; top: 47.222222%; left: 32.777778%; }
+    .brand-story-step-1 .brand-paw-right { --paw-size: .75rem; top: 48.888889%; left: 49.722222%; }
+    .brand-story-step-2 .brand-paw-left { --paw-size: .875rem; top: 57.037037%; left: 44.444444%; }
+    .brand-story-step-2 .brand-paw-right { --paw-size: 1rem; top: 59.259259%; left: 61.388889%; }
+    .brand-story-step-3 .brand-paw-left { --paw-size: 1rem; top: 68.703704%; left: 40%; }
+    .brand-story-step-3 .brand-paw-right { --paw-size: 1.25rem; top: 73.148148%; left: 56.944444%; }
+
+    /* 모바일 뒷모습 강아지: 길 왼쪽 아래 시안 위치와 크기 */
+    .brand-story-mascot { top: 70%; left: 18.055556%; width: 5.25rem; }
+}
+
+/* 섹션3 모바일 브랜드 가치: 04 시안의 두 줄 제목과 항목 순서 */
+@media (max-width: 480px) {
+    .brand-joy { height: 62.5rem; }
+    .brand-joy-title { top: 2.25rem; font-size: 1.25rem; line-height: 1.875rem; }
+    .brand-joy-title span { display: block; margin-top: .5rem; }
+    .brand-joy-copy-standard { display: none; }
+    .brand-joy-copy-mobile { display: inline; }
+    .brand-joy-item h3 { font-size: 1rem; line-height: 1.5rem; }
+    .brand-joy-item p { font-size: .875rem; line-height: 1.5625rem; }
+
+    /* 모바일 보는 즐거움: 리본 케이크 */
+    .brand-joy-visual { top: 10.625rem; }
+    .brand-joy-visual img { width: 6.25rem; margin-top: 1.125rem; }
+    .brand-joy-visual p { margin-top: .6875rem; }
+
+    /* 모바일 맛보는 즐거움: 시안의 세 가지 케이크와 설명 */
+    .brand-joy-choice { top: 28.4375rem; }
+    .brand-joy-choice img { width: 7.5rem; margin-top: 1rem; }
+    .brand-joy-choice p { margin-top: .75rem; }
+
+    /* 모바일 고르는 즐거움: 시안의 포크와 네 줄 설명 */
+    .brand-joy-taste { top: 45.625rem; }
+    .brand-joy-taste::before { height: 15rem; }
+    .brand-joy-taste img { width: 5.625rem; margin-top: 1.1875rem; }
+    .brand-joy-taste p { margin-top: .75rem; }
+}
+
+/* 태블릿 헤더 로고: 중앙 정렬을 유지하며 기존보다 12% 확대 */
+@media (min-width: 481px) and (max-width: 768px) {
+    .responsive-subpage[data-store-header] .header-logo img { width: 7rem; }
+}
+
+/* 섹션4 모바일 고객 메시지: 05 시안의 캐릭터·문구·두 줄 슬로건 */
+@media (max-width: 480px) {
+    .brand-message { height: 46.875rem; }
+    .brand-scene-mascot-matcha { top: calc(100% + 4.4375rem); left: calc(50% - 6.0625rem); width: 7.25rem; }
+    .brand-scene-mascot-strawberry { top: 10.75rem; left: calc(50% + 2.5rem); width: 7rem; }
+
+    /* 모바일 고객 메시지: 14px 볼드와 세 묶음의 여백 */
+    .brand-message-copy { top: 23.5625rem; font-size: .875rem; font-weight: 700; line-height: 1.625rem; }
+    .brand-message-copy p { margin-top: 1.375rem; }
+    .brand-message-copy p + p { margin-top: 1.5rem; }
+
+    /* 모바일 손글씨: 원본 SVG를 두 줄로 보여주고 기존 획 쓰기 유지 */
+    .brand-message-signature { top: 36.5rem; width: min(100%, 20rem); height: 7.5rem; }
+    .brand-message-signature .signature-lettering { position: absolute; width: 0; height: 0; overflow: hidden; }
+    .signature-mobile-line { position: absolute; display: block; height: auto; overflow: hidden; transform: translateX(-50%); }
+    .signature-mobile-line-first { top: 0; left: calc(50% - .5625rem); width: 14.0625rem; }
+    .signature-mobile-line-second { top: 3.875rem; left: calc(50% + .375rem); width: 10.3125rem; }
+    .brand-message-signature .signature-underline { display: none; }
+}
+

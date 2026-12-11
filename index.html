@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCOOPIE</title>
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/common.css?v=20261209-menu-line1">
+    <link rel="stylesheet" href="css/main.css">
+    <!-- 딸기 3D 라이브러리 -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "./js/vendor/three/build/three.module.min.js",
+                "three/addons/": "./js/vendor/three/examples/jsm/"
+            }
+        }
+    </script>
+    <script src="js/common.js" defer></script>
+    <script src="js/main.js" defer></script>
+</head>
+<body class="main-page" data-store-header data-store-footer>
+    <!-- 헤더 -->
+    <header class="site-header" data-header>
+        <!-- 헤더 가입 안내 -->
+        <a class="header-notice" href="signup.html">
+            첫 만남을 더 달콤하게! 회원가입하고 10% 할인 쿠폰 받기 <span aria-hidden="true">➜</span>
+        </a>
+
+        <!-- 헤더 메인 메뉴 -->
+        <div class="header-main">
+            <!-- 태블릿과 모바일 왼쪽 전체 메뉴 버튼 -->
+            <button class="header-icon header-mobile-toggle" type="button" data-header-menu-toggle aria-label="전체 메뉴 열기" aria-controls="header-menu" aria-expanded="false"><svg viewBox="0 0 28 28" aria-hidden="true"><path class="header-toggle-line header-toggle-line-top" d="M4 14h20"/><path class="header-toggle-line header-toggle-line-middle" d="M4 14h20"/><path class="header-toggle-line header-toggle-line-bottom" d="M4 14h20"/></svg></button>
+            <nav class="header-nav" aria-label="주 메뉴">
+                <ul>
+                    <li><a href="sub1.html#menu" data-menu="shop" aria-expanded="false" aria-controls="header-menu">SHOP</a></li>
+                    <li><a href="sub2.html" data-menu="event" aria-expanded="false" aria-controls="header-menu">EVENT</a></li>
+                    <li><a href="sub3.html" data-menu="store" aria-expanded="false" aria-controls="header-menu">STORE</a></li>
+                    <li><a href="sub4.html" data-menu="brand" aria-expanded="false" aria-controls="header-menu">BRAND</a></li>
+                </ul>
+            </nav>
+            <h1 class="header-logo"><a href="index.html" aria-label="SCOOPIE 홈"><img src="img/main/logo.svg" alt="SCOOPIE" width="469" height="87"></a></h1>
+            <div class="header-utilities">
+                <button class="header-icon" type="button" aria-label="검색 열기" aria-expanded="false" aria-controls="header-search" data-search-toggle>
+                    <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="11.5" cy="11.5" r="8.5"/><path d="m18 18 6.5 6.5"/></svg>
+                </button>
+                <a class="header-icon header-account" href="login.html" aria-label="마이페이지"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="8" r="4"/><path d="M8 24v-2a6 6 0 0 1 12 0v2"/></svg></a>
+                <a class="header-icon" href="cart.html" aria-label="장바구니"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 3h3l3.1 14.2a2 2 0 0 0 2 1.6h10.4a2 2 0 0 0 1.9-1.4L25 8H6"/><circle class="header-cart-dot" cx="10" cy="24" r="1.6"/><circle class="header-cart-dot" cx="21" cy="24" r="1.6"/></svg></a>
+            </div>
+        </div>
+
+        <!-- 헤더 펼침 영역 -->
+        <div class="header-dropdown">
+            <!-- 헤더 전체 메뉴 -->
+            <div class="header-menu" id="header-menu" aria-hidden="true" inert>
+                <div class="header-menu-clip">
+                    <div class="header-menu-inner">
+                        <nav class="header-subnav" aria-label="전체 메뉴">
+                            <div class="header-menu-group" data-group="shop">
+                                <h2><a href="sub1.html#menu">SHOP</a></h2>
+                                <ul><li><a href="sub1.html#menu">메뉴</a></li><li><a href="sub1.html#goods">굿즈</a></li></ul>
+                            </div>
+                            <div class="header-menu-group" data-group="event">
+                                <h2><a href="sub2.html">EVENT</a></h2>
+                                <ul><li><a href="sub2.html">진행중인 이벤트</a></li><li><a href="index.html#event-busan" lang="en">SCOOPIE X BUSAN</a></li></ul>
+                            </div>
+                            <div class="header-menu-group" data-group="store">
+                                <h2><a href="sub3.html">STORE</a></h2>
+                                <ul><li><a href="sub3.html">매장 소개</a></li><li><a href="sub3.html#store-guide">매장 찾기</a></li></ul>
+                            </div>
+                            <div class="header-menu-group" data-group="brand">
+                                <h2><a href="sub4.html">BRAND</a></h2>
+                                <ul><li><a href="sub4.html">SCOOPIE 이야기</a></li></ul>
+                            </div>
+                        </nav>
+                        <div class="header-promotions">
+                            <a class="header-promotion" href="sub1.html#menu"><div class="header-promotion-image"><img src="img/main/header_new.png" alt="새롭게 출시한 케이크 3종" width="180" height="121"></div><span>신메뉴 3종 출시</span></a>
+                            <a class="header-promotion" href="sub1.html#goods"><div class="header-promotion-image"><img src="img/main/header_goods.png" alt="다양한 색상의 SCOOPIE 캐릭터 인형" width="180" height="121"></div><span>SCOOPIE 굿즈 온라인 선공개!</span></a>
+                        </div>
+                        <!-- 태블릿과 모바일 전체 메뉴 계정 링크 -->
+                        <div class="header-mobile-account"><a href="login.html">로그인</a><span aria-hidden="true">/</span><a href="signup.html">회원가입</a></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 헤더 검색 -->
+            <div class="header-search" id="header-search" hidden>
+                <form action="sub1.html" method="get" role="search">
+                    <label for="header-search-input">찾으시는 메뉴가 있나요?</label>
+                    <div class="header-search-field"><input id="header-search-input" name="q" type="search" placeholder="검색어를 입력해 주세요" required><button type="submit">검색</button></div>
+                </form>
+            </div>
+        </div>
+    </header>
+
+    <!-- 메인 배너 -->
+    <main>
+        <section class="main-banner" data-banner aria-label="SCOOPIE 메인 프로모션" aria-roledescription="캐러셀">
+            <div class="main-banner-viewport">
+                <div class="main-banner-track">
+                    <!-- 메인 배너 픽업 이벤트 -->
+                    <article class="main-banner-slide" role="group" aria-roledescription="슬라이드" aria-label="1 / 4: 온라인 픽업 이벤트">
+                        <img class="main-banner-image" src="img/main/banner_01.jpg" alt="픽업 상자와 다양한 딸기 케이크" width="3840" height="1840" fetchpriority="high">
+                        <div class="main-banner-content">
+                            <p class="main-banner-eyebrow">ONLINE PICK - UP EVENT</p>
+                            <h2 class="main-banner-title">PICK UP YOUR SCOOPIE</h2>
+                            <p class="main-banner-subtitle">오늘의 즐거움, 미리 골라 두세요</p>
+                            <p class="main-banner-description">좋아하는 케이크를 온라인으로 간편하게 예약해보세요.<br>원하는 날짜에 매장에서 픽업하고, 소중한 순간을 함께하세요.</p>
+                            <a class="main-banner-link" href="menu.html#pickup">픽업 예약하기 <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+
+                    <!-- 메인 배너 케이크 컬렉션 -->
+                    <article class="main-banner-slide" role="group" aria-roledescription="슬라이드" aria-label="2 / 4: 케이크 컬렉션" aria-hidden="true" inert>
+                        <img class="main-banner-image" src="img/main/banner_02.jpg" alt="다양한 케이크가 진열된 분홍색 쇼케이스" width="1920" height="920">
+                        <div class="main-banner-content">
+                            <p class="main-banner-eyebrow">SCOOPIE CAKE COLLECTION</p>
+                            <h2 class="main-banner-title">FIND YOUR FAVORITE</h2>
+                            <p class="main-banner-subtitle">오늘의 취향을 골라보세요</p>
+                            <p class="main-banner-description">한입 가득 퍼지는 달콤함부터 기분 좋은 설렘까지.<br>SCOOPIE의 다양한 케이크 속에서 나만의 취향을 찾아보세요.</p>
+                            <a class="main-banner-link" href="menu.html">메뉴 보러가기 <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+
+                    <!-- 메인 배너 매장 소개 -->
+                    <article class="main-banner-slide" role="group" aria-roledescription="슬라이드" aria-label="3 / 4: SCOOPIE 매장 소개" aria-hidden="true" inert>
+                        <img class="main-banner-image" src="img/main/banner_03.jpg" alt="크림색과 분홍색으로 꾸며진 SCOOPIE 하우스" width="1920" height="920">
+                        <div class="main-banner-content">
+                            <p class="main-banner-eyebrow">SCOOPIE HOUSE</p>
+                            <h2 class="main-banner-title">WELCOME TO SCOOPIE HOUSE</h2>
+                            <p class="main-banner-subtitle">달콤한 하루를 만나는 곳</p>
+                            <p class="main-banner-description">좋아하는 케이크와 편안한 휴식 한 조각.<br>SCOOPIE에서 기분 좋은 순간을 만나보세요.</p>
+                            <a class="main-banner-link" href="sub3.html#store-guide">가까운 매장 찾기 <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+
+                    <!-- 메인 배너 신메뉴 -->
+                    <article class="main-banner-slide" role="group" aria-roledescription="슬라이드" aria-label="4 / 4: 신메뉴 컬렉션" aria-hidden="true" inert>
+                        <img class="main-banner-image" src="img/main/banner_04.jpg" alt="초콜릿 체리, 딸기 말차, 무화과 케이크로 구성한 신메뉴 3종" width="1920" height="920">
+                        <div class="main-banner-content">
+                            <p class="main-banner-eyebrow">SCOOPIE NEW COLLECTION</p>
+                            <h2 class="main-banner-title">A NEW LAYER OF JOY</h2>
+                            <p class="main-banner-subtitle">새로운 맛으로 쌓아올린 설렘</p>
+                            <p class="main-banner-description">진한 초콜릿과 향긋한 말차, 달콤한 무화과까지.<br>서로 다른 매력을 담은 세 가지 케이크를 만나보세요.</p>
+                            <a class="main-banner-link" href="menu.html#new">신메뉴 보러가기 <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <!-- 메인 배너 페이지 표시 -->
+            <div class="main-banner-pagination" role="group" aria-label="배너 선택">
+                <button class="main-banner-dot" type="button" data-banner-dot aria-label="1번째 배너로 이동" aria-current="true"></button>
+                <button class="main-banner-dot" type="button" data-banner-dot aria-label="2번째 배너로 이동" aria-current="false"></button>
+                <button class="main-banner-dot" type="button" data-banner-dot aria-label="3번째 배너로 이동" aria-current="false"></button>
+                <button class="main-banner-dot" type="button" data-banner-dot aria-label="4번째 배너로 이동" aria-current="false"></button>
+            </div>
+        </section>
+
+        <div class="main-sections">
+            <!-- 섹션1 브랜드 소개 -->
+            <section class="brand-story" id="brand-story" aria-labelledby="brand-story-title">
+                <!-- 브랜드 소개 스크롤 3D -->
+                <div class="brand-story-3d" aria-hidden="true">
+                    <canvas class="brand-story-canvas"></canvas>
+                </div>
+                <div class="brand-story-inner">
+                    <!-- 브랜드 소개 문구 -->
+                    <div class="brand-story-messages">
+                        <p class="brand-story-message brand-story-message-first"><span class="brand-story-message-text">평범한 하루에 달콤한 즐거움을 더하고</span></p>
+                        <p class="brand-story-message brand-story-message-second"><span class="brand-story-message-text">보는 순간부터 설레는 특별한 디저트</span></p>
+                        <p class="brand-story-message brand-story-message-third"><span class="brand-story-message-text">작은 한 입에 기분 좋은 행복을 담아</span></p>
+                    </div>
+
+                    <!-- 브랜드 소개 딸기 장식 -->
+                    <div class="brand-story-decorations" aria-hidden="true">
+                        <img class="brand-story-strawberry brand-story-strawberry-first" src="img/main/brand_strawberry_01.png" alt="" width="184" height="205" loading="lazy">
+                        <img class="brand-story-strawberry brand-story-strawberry-second" src="img/main/brand_strawberry_02.png" alt="" width="180" height="210" loading="lazy">
+                        <img class="brand-story-strawberry brand-story-strawberry-third" src="img/main/brand_strawberry_03.png" alt="" width="180" height="212" loading="lazy">
+                        <img class="brand-story-strawberry brand-story-strawberry-fourth" src="img/main/brand_strawberry_02.png" alt="" width="180" height="210" loading="lazy">
+                    </div>
+
+                    <!-- 브랜드 소개 레터링과 케이크 고정 구도 -->
+                    <div class="brand-story-cake-stage">
+                        <div class="brand-story-scene">
+                            <div class="brand-story-composition">
+                            <!-- 브랜드 소개 레터링 -->
+                            <h2 class="brand-story-title" id="brand-story-title" lang="en">Scoop Your Joy, Every Day!</h2>
+                            <p class="brand-story-wordmark" lang="en"><span class="brand-story-wordmark-text">SCOOPIE</span>
+                            <!-- 모바일 브랜드 로고: 제공된 PNG 원본 사용 -->
+                            <img class="brand-story-wordmark-mobile" src="img/main/story_logo.png" alt="" width="370" height="98" loading="lazy"></p>
+                            <!-- 브랜드 소개 케이크 -->
+                            <img class="brand-story-cake" src="img/main/main_cake.png" alt="딸기와 생크림, 빨간 리본으로 장식한 SCOOPIE 케이크" width="800" height="800" loading="lazy">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- 섹션2 신메뉴 소개 -->
+            <div class="new-menu-scroll">
+            <section class="new-menu" id="new-menu" aria-labelledby="new-menu-title">
+                <!-- 신메뉴 곡선 테두리 -->
+                <div class="new-menu-edge new-menu-edge-top" aria-hidden="true"></div>
+                <div class="new-menu-edge new-menu-edge-bottom" aria-hidden="true"></div>
+
+                <div class="new-menu-inner">
+                    <!-- 신메뉴 섹션 제목 -->
+                    <div class="new-menu-heading">
+                        <h2 class="new-menu-title" id="new-menu-title" lang="en">Meet <span>SCOOPIE</span>’s New Sweets</h2>
+                        <p class="new-menu-subtitle">이달의 새로운 맛을 만나보세요</p>
+                    </div>
+
+                    <!-- 신메뉴 왼쪽 정보 묶음 -->
+                    <div class="new-menu-info">
+                    <!-- 신메뉴 순서 선택 -->
+                    <nav class="new-menu-pagination" aria-label="신메뉴 선택">
+                        <button type="button" data-new-menu-go="0" aria-controls="new-menu-cherry" aria-current="true" aria-label="1번 체리 초코 케이크 보기"><span class="new-menu-number" aria-hidden="true">①</span><span class="new-menu-number-hover" aria-hidden="true">❶</span></button>
+                        <button type="button" data-new-menu-go="1" aria-controls="new-menu-fig" aria-current="false" aria-label="2번 무화과 생크림 케이크 보기"><span class="new-menu-number" aria-hidden="true">②</span><span class="new-menu-number-hover" aria-hidden="true">❷</span></button>
+                        <button type="button" data-new-menu-go="2" aria-controls="new-menu-matcha" aria-current="false" aria-label="3번 딸기 말차 밀푀유 보기"><span class="new-menu-number" aria-hidden="true">③</span><span class="new-menu-number-hover" aria-hidden="true">❸</span></button>
+                    </nav>
+
+                    <!-- 신메뉴 상품 소개 -->
+                    <article class="new-menu-product" id="new-menu-cherry" aria-labelledby="new-menu-product-name">
+                        <h3 class="new-menu-product-name" id="new-menu-product-name">체리 초코 케이크</h3>
+                        <p class="new-menu-product-english" lang="en">Cherry Chocolate Cake</p>
+                        <div class="new-menu-divider" aria-hidden="true"></div>
+                        <p class="new-menu-description">
+                            진한 초콜릿 시트에 상큼한 체리를 더해 깊고 풍성한 맛을 담았어요.<br>
+                            부드러운 크림이 초콜릿의 달콤함과 체리의 새콤함을 포근하게 감싸요.<br>
+                            기분 전환이 필요한 순간, 체리 초코 케이크 한 조각으로<br>
+                            달콤한 여유를 즐겨보세요.
+                        </p>
+
+                        <!-- 신메뉴 상세 사진 -->
+                        <div class="new-menu-thumbnails">
+                            <img src="img/main/new_ch_cake_01.jpg" alt="체리와 크림을 올린 체리 초코 케이크 한입" width="200" height="200" loading="lazy">
+                            <img src="img/main/new_ch_cake_02.jpg" alt="초콜릿 시트 사이에 체리와 크림이 가득한 케이크 단면" width="200" height="200" loading="lazy">
+                        </div>
+                        <a class="new-menu-more" href="menu.html#new">메뉴 더보기</a>
+                    </article>
+
+                    <!-- 신메뉴 무화과 생크림 케이크 -->
+                    <article class="new-menu-product" id="new-menu-fig" aria-labelledby="new-menu-fig-name" aria-hidden="true" inert>
+                        <h3 class="new-menu-product-name" id="new-menu-fig-name">무화과 생크림 케이크</h3>
+                        <p class="new-menu-product-english" lang="en">Fig Cream Cake</p>
+                        <div class="new-menu-divider" aria-hidden="true"></div>
+                        <p class="new-menu-description">
+                            잘 익은 무화과의 은은한 단맛과 톡톡 씹히는 씨앗의 식감이 매력적이에요.<br>
+                            담백한 생크림을 곁들여 무화과 본연의 향과 맛을 살렸어요.<br>
+                            케이크 옆면을 장식한 무화과 단면부터 위에 소복이 올린 과육까지,<br>
+                            눈과 입으로 함께 즐기는 무화과 생크림 케이크를 만나보세요.
+                        </p>
+                        <!-- 무화과 생크림 케이크 상세 사진 -->
+                        <div class="new-menu-thumbnails">
+                            <img src="img/main/new_fig_cake_01.jpg" alt="포크 위의 무화과 생크림 케이크 한입" width="200" height="200" loading="lazy">
+                            <img src="img/main/new_fig_cake_02.jpg" alt="무화과와 생크림이 층층이 들어간 케이크 단면" width="200" height="200" loading="lazy">
+                        </div>
+                        <a class="new-menu-more" href="menu.html#new">메뉴 더보기</a>
+                    </article>
+
+                    <!-- 신메뉴 딸기 말차 밀푀유 -->
+                    <article class="new-menu-product" id="new-menu-matcha" aria-labelledby="new-menu-matcha-name" aria-hidden="true" inert>
+                        <h3 class="new-menu-product-name" id="new-menu-matcha-name">딸기 말차 밀푀유</h3>
+                        <p class="new-menu-product-english" lang="en">Strawberry Matcha Mille-Feuille</p>
+                        <div class="new-menu-divider" aria-hidden="true"></div>
+                        <p class="new-menu-description">
+                            얇게 구운 파이 사이에 진한 말차 크림과 신선한 딸기를 차곡차곡 쌓았어요.<br>
+                            쌉싸름한 말차 뒤로 딸기의 상큼함이 이어져 끝맛까지 산뜻해요.<br>
+                            한입 베어 물면 바삭하게 부서지는 파이와 매끄러운 크림이 어우러지는,<br>
+                            겹겹이 먹는 재미가 있는 딸기 말차 밀푀유를 즐겨보세요.
+                        </p>
+                        <!-- 딸기 말차 밀푀유 상세 사진 -->
+                        <div class="new-menu-thumbnails">
+                            <img src="img/main/new_st_cake_01.jpg" alt="딸기를 올린 딸기 말차 밀푀유 한입" width="200" height="200" loading="lazy">
+                            <img src="img/main/new_st_cake_02.jpg" alt="말차 크림과 딸기, 파이가 겹겹이 쌓인 밀푀유 단면" width="200" height="200" loading="lazy">
+                        </div>
+                        <a class="new-menu-more" href="menu.html#new">메뉴 더보기</a>
+                    </article>
+
+                    </div>
+
+                    <!-- 신메뉴 케이크 연출 -->
+                    <figure class="new-menu-visual">
+                        <img class="new-menu-cloth" src="img/main/new_background.png" alt="" width="1022" height="826" loading="lazy">
+                        <div class="new-menu-dish">
+                            <img class="new-menu-plate" src="img/main/new_plate.png" alt="" width="600" height="600" loading="lazy">
+                            <img class="new-menu-cake" src="img/main/new_ch_cake_03.png" alt="리본 무늬 접시에 담긴 체리 초코 케이크" width="292" height="290" loading="lazy">
+                            <img class="new-menu-cake" src="img/main/new_fig_cake_03.png" alt="리본 무늬 접시에 담긴 무화과 생크림 케이크" width="292" height="290" loading="lazy" aria-hidden="true" style="opacity: 0">
+                            <img class="new-menu-cake" src="img/main/new_st_cake_03.png" alt="리본 무늬 접시에 담긴 딸기 말차 밀푀유" width="292" height="290" loading="lazy" aria-hidden="true" style="opacity: 0">
+                        </div>
+                    </figure>
+                </div>
+            </section>
+            </div>
+            <!-- 섹션3 메뉴 소개 -->
+            <section class="menu-catalog" aria-labelledby="menu-catalog-title">
+                <div class="menu-catalog-inner">
+                    <!-- 메뉴 소개 제목 -->
+                    <div class="menu-catalog-heading">
+                        <h2 id="menu-catalog-title" lang="en"><span>SCOOPIE</span>’S MENU</h2>
+                        <p><span class="menu-catalog-intro-line">취향에 따라 골라 즐기는 SCOOPIE의</span> <span class="menu-catalog-intro-line">다채로운 케이크를 만나보세요</span></p>
+                    </div>
+
+                    <!-- 메뉴 케이크 목록 -->
+                    <ul class="menu-catalog-grid">
+                        <li><a class="menu-catalog-card" href="menu.html#cake-01"><span class="menu-catalog-image"><img src="img/main/cake_01.jpg" alt="" width="250" height="250" loading="lazy"></span><span class="menu-catalog-name">딸기 생크림 케이크</span></a></li>
+                        <li><a class="menu-catalog-card" href="menu.html#cake-02"><span class="menu-catalog-image"><img src="img/main/cake_02.jpg" alt="" width="250" height="250" loading="lazy"></span><span class="menu-catalog-name">딸기 초코 케이크</span></a></li>
+                        <li><a class="menu-catalog-card" href="menu.html#cake-03"><span class="menu-catalog-image"><img src="img/main/cake_03.jpg" alt="" width="250" height="250" loading="lazy"></span><span class="menu-catalog-name">딸기 바스크 치즈 케이크</span></a></li>
+                        <li><a class="menu-catalog-card" href="menu.html#cake-04"><span class="menu-catalog-image"><img src="img/main/cake_04.jpg" alt="" width="250" height="250" loading="lazy"></span><span class="menu-catalog-name">딸기 크레이프 케이크</span></a></li>
+                        <li><a class="menu-catalog-card" href="menu.html#cake-05"><span class="menu-catalog-image"><img src="img/main/cake_05.jpg" alt="" width="250" height="250" loading="lazy"></span><span class="menu-catalog-name">딸기 갸또 쇼콜라</span></a></li>
+                        <li><a class="menu-catalog-card" href="menu.html#cake-06"><span class="menu-catalog-image"><img src="img/main/cake_06.jpg" alt="" width="250" height="250" loading="lazy"></span><span class="menu-catalog-name">자몽 타르트</span></a></li>
+                        <li><a class="menu-catalog-card" href="menu.html#cake-07"><span class="menu-catalog-image"><img src="img/main/cake_07.jpg" alt="" width="250" height="250" loading="lazy"></span><span class="menu-catalog-name">라즈베리 치즈 케이크</span></a></li>
+                        <li><a class="menu-catalog-card" href="menu.html#cake-08"><span class="menu-catalog-image"><img src="img/main/cake_08.jpg" alt="" width="250" height="250" loading="lazy"></span><span class="menu-catalog-name">라즈베리 피스타치오 케이크</span></a></li>
+                        <!-- 태블릿 와이어프레임 마지막 칸의 메뉴 더보기 -->
+                        <li class="menu-catalog-more-item"><a class="menu-catalog-more" href="sub1.html#menu">메뉴 더보기 <span aria-hidden="true">→</span></a></li>
+                    </ul>
+
+                    <!-- 메뉴 소개 더보기 -->
+                    <a class="menu-catalog-more" href="sub1.html#menu">메뉴 더보기</a>
+                </div>
+            </section>
+        </div>
+        <!-- 섹션4 이벤트 소개 -->
+        <section class="events" aria-labelledby="events-title">
+            <div class="new-menu-edge new-menu-edge-top" aria-hidden="true"></div>
+            <!-- 이벤트 별 장식 -->
+            <div class="section-stars events-stars" aria-hidden="true">
+                <img src="img/main/star.svg" alt=""><img src="img/main/star.svg" alt=""><img src="img/main/star.svg" alt=""><img src="img/main/star.svg" alt=""><img src="img/main/star.svg" alt=""><img src="img/main/star.svg" alt=""><img src="img/main/star.svg" alt=""><img src="img/main/star.svg" alt=""><img src="img/main/star.svg" alt=""><img src="img/main/star.svg" alt=""><img src="img/main/star.svg" alt="">
+            </div>
+            <div class="events-inner">
+                <!-- 이벤트 소개 제목 -->
+                <div class="events-heading">
+                    <h2 id="events-title" lang="en"><span>SCOOPIE</span> EVENTS</h2>
+                    <p>지금 함께할 수 있는 이벤트를 확인해 보세요</p>
+                </div>
+
+                <!-- 팝업 스토어 이벤트 -->
+                <article class="events-card events-card-popup" aria-labelledby="events-popup-title">
+                    <img class="events-photo" src="img/main/event_01.jpg" alt="분홍색 쇼케이스에 케이크가 진열된 SCOOPIE 팝업 스토어" width="436" height="398" loading="lazy">
+                    <img class="events-clip" src="img/main/event_clip_01.png" alt="" width="32" height="58" loading="lazy">
+                    <div class="events-copy">
+                        <h3 id="events-popup-title" lang="en">HELLO, <span>SCOOPIE</span> !</h3>
+                        <p class="events-tagline"><strong>SCOOPIE POP-UP에 놀러 오세요!</strong></p>
+                        <p class="events-description">먹어보고 싶던 케이크를 고르는 설렘부터<br>귀여운 공간에서 사진을 남기는 재미까지.<br>한 입 먹고, 한 컷 찍고!<br>오늘은 SCOOPIE와 달콤하게 놀다 가세요.</p>
+                        <a class="events-more" href="event.html#popup">자세히 알아보기</a>
+                    </div>
+                </article>
+
+                <!-- 부산 협업 이벤트 -->
+                <article class="events-card events-card-busan" id="event-busan" aria-labelledby="events-busan-title">
+                    <img class="events-photo" src="img/main/event_02.jpg" alt="부산의 동백꽃을 닮은 붉은 케이크" width="429" height="391" loading="lazy">
+                    <img class="events-clip" src="img/main/event_clip_02.png" alt="" width="59" height="75" loading="lazy">
+                    <div class="events-copy">
+                        <h3 id="events-busan-title" lang="en"><span>SCOOPIE</span> X <span>BUSAN</span></h3>
+                        <p class="events-tagline"><strong>부산과 SCOOPIE의 달콤한 만남!</strong></p>
+                        <p class="events-description">부산의 매력을 케이크 한 조각에 쏙!<br>한 입 먹고, 부산에 한 번 더 반하고!<br>SCOOPIE와 달콤한 부산 여행을 떠나보세요.</p>
+                        <a class="events-more" href="event.html#busan">자세히 알아보기</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+        <!-- 섹션5 매장 안내 -->
+        <section class="store-guide" id="store-guide" aria-labelledby="store-guide-title">
+            <div class="store-guide-inner">
+                <!-- 매장 안내 노트 -->
+                <div class="store-guide-note">
+                    <div class="store-guide-copy">
+                        <h2 id="store-guide-title" lang="en">FIND A <span>SCOOPIE</span></h2>
+                        <p class="store-guide-intro">SCOOPIE에서 <span>오늘의 디저트</span>와<br><span>작은 즐거움</span>을 만나보세요.</p>
+
+                        <!-- 매장 운영 정보 -->
+                        <dl class="store-guide-details">
+                            <dt>영업 시간</dt><dd><span>매일 09:00 — 20:00</span></dd>
+                            <dt>문의</dt><dd><a href="tel:0510000000">051-000-0000</a></dd>
+                            <dt>주소</dt><dd><span>부산광역시 중구 중앙대로 26</span><br><span>다원중앙타워 빌딩 10층</span></dd>
+                        </dl>
+                        <a class="store-guide-more" href="sub3.html#store-guide"><span class="store-guide-more-default">가까운 매장 찾기</span><span class="store-guide-more-tablet">매장 찾기</span></a>
+                    </div>
+
+                    <!-- 매장 안내 폴라로이드 -->
+                    <img class="store-guide-photo store-guide-photo-first" src="img/main/store_polaroid_01.png" alt="분홍색 쇼케이스와 벽면이 있는 SCOOPIE 매장 내부" width="281" height="337" loading="lazy">
+                    <img class="store-guide-photo store-guide-photo-second" src="img/main/store_polaroid_02.png" alt="케이크 진열대와 계산대가 보이는 SCOOPIE 매장" width="228" height="275" loading="lazy">
+
+                    <!-- 매장 안내 손그림 장식 -->
+                    <svg class="store-guide-spark" viewBox="0 0 50 46" aria-hidden="true"><path d="m6 25 4-19 8 3-7 17Z M17 27 20 24 35 3 42 11Z M22 33 42 25 45 34 23 36Z" fill="var(--color-coral)" stroke="var(--color-border)" stroke-width="2"/></svg>
+                    <svg class="store-guide-arrow" viewBox="0 0 90 40" aria-hidden="true"><path d="M80 15C65 34 41 32 43 22S61 25 48 29C32 33 13 23 7 13M7 13l2 10M7 13l11-1" fill="none" stroke="var(--color-strawberry)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+            </div>
+        </section>
+        <!-- 섹션6 SNS 소개 -->
+        <section class="sns-moments" aria-labelledby="sns-moments-title">
+            <!-- SNS 별 장식 -->
+            <div class="section-stars sns-stars" aria-hidden="true">
+                <img src="img/main/star.svg" alt=""><img src="img/main/star.svg" alt=""><img src="img/main/star.svg" alt=""><img src="img/main/star.svg" alt=""><img src="img/main/star.svg" alt=""><img src="img/main/star.svg" alt=""><img src="img/main/star.svg" alt=""><img src="img/main/star.svg" alt="">
+            </div>
+            <div class="sns-moments-inner">
+                <!-- SNS 사진 모음 -->
+                <div class="sns-moments-gallery" aria-label="SCOOPIE의 달콤한 순간들">
+                    <div class="sns-moments-column sns-moments-column-first">
+                        <a class="sns-moments-photo sns-moments-photo-tall" href="img/main/sns_01.jpg" target="_blank" rel="noopener" aria-label="커피와 딸기 케이크 사진 크게 보기"><img src="img/main/sns_01.jpg" alt="아이스커피와 딸기 바스크 치즈 케이크" width="270" height="480" loading="lazy"></a>
+                        <a class="sns-moments-photo" href="img/main/sns_04.jpg" target="_blank" rel="noopener" aria-label="SCOOPIE 인형 사진 크게 보기"><img src="img/main/sns_04.jpg" alt="다양한 색상의 SCOOPIE 캐릭터 인형" width="270" height="300" loading="lazy"></a>
+                    </div>
+                    <div class="sns-moments-column sns-moments-column-second">
+                        <a class="sns-moments-photo" href="img/main/sns_02.jpg" target="_blank" rel="noopener" aria-label="무화과 케이크 사진 크게 보기"><img src="img/main/sns_02.jpg" alt="크림 사이에 무화과가 가득한 케이크 단면" width="270" height="300" loading="lazy"></a>
+                        <a class="sns-moments-photo" href="img/main/sns_03.jpg" target="_blank" rel="noopener" aria-label="케이크와 음료 사진 크게 보기"><img src="img/main/sns_03.jpg" alt="딸기 케이크와 라즈베리 치즈 케이크, 커피가 놓인 테이블" width="270" height="300" loading="lazy"></a>
+                        <a class="sns-moments-photo sns-moments-photo-tall" href="img/main/sns_05.jpg" target="_blank" rel="noopener" aria-label="SCOOPIE 매장 사진 크게 보기"><img src="img/main/sns_05.jpg" alt="SCOOPIE 간판 아래 케이크가 진열된 매장" width="270" height="480" loading="lazy"></a>
+                    </div>
+                </div>
+
+                <!-- SNS 공유 문구 -->
+                <img class="sns-moments-strawberry" src="img/main/sns_st.png" alt="" width="81" height="81" loading="lazy">
+                <div class="sns-moments-copy">
+                    <h2 id="sns-moments-title" lang="en"><span class="sns-moments-first-line">Share Your</span><span class="sns-moments-second-line"><em>SCOOPIE</em> Moments</span></h2>
+                    <p class="sns-moments-subtitle">친구와 나눈 케이크 한 조각, 나를 위한 작은 선물!</p>
+                    <p class="sns-moments-description">SCOOPIE와 함께한 여러분의 달콤한 순간을 모았어요.<br>오늘의 행복을 <strong>#SCOOPIE</strong>로 함께 나눠요.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-top">
+                <!-- 푸터 브랜드 -->
+                <div class="footer-brand">
+                    <a href="index.html" aria-label="SCOOPIE 홈"><img src="img/main/logo.svg" alt="SCOOPIE" width="469" height="87"></a>
+                    <p lang="en">Scoop Your Joy, Every Day!</p>
+                </div>
+
+                <!-- 푸터 연락처 -->
+                <div class="footer-contact">
+                    <h2 lang="en">CONTACT</h2>
+                    <p>E. <a class="footer-email" href="mailto:scoopie@example.com">scoopie@example.com</a><br>T. <a href="tel:0510000000">051-000-0000</a></p>
+                </div>
+
+                <!-- 푸터 SNS -->
+                <div class="footer-social">
+                    <h2 lang="en">FOLLOW US</h2>
+                    <div class="footer-social-links">
+                        <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="인스타그램 새 창으로 열기"><img src="img/main/footer_insta.png" alt="" width="40" height="40" loading="lazy"></a>
+                        <a href="https://pf.kakao.com/" target="_blank" rel="noopener" aria-label="카카오톡 채널 새 창으로 열기"><img src="img/main/footer_kakao.png" alt="" width="40" height="40" loading="lazy"></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 푸터 하단 -->
+            <div class="footer-bottom">
+                <!-- 푸터 약관과 저작권 -->
+                <div class="footer-legal">
+                    <nav class="footer-policy-links" aria-label="약관 및 사업자 정보">
+                        <a class="footer-terms" href="terms.html">이용약관</a>
+                        <a href="privacy.html">개인정보처리방침</a>
+                        <a href="business-info.html">사업자 정보</a>
+                    </nav>
+                    <p class="footer-copyright" lang="en">© SCOOPIE. All rights reserved.</p>
+                </div>
+                <button class="footer-scroll-top" type="button" data-scroll-top aria-label="페이지 맨 위로 이동"><img src="img/main/footer_up.png" alt="" width="40" height="40" loading="lazy"></button>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
