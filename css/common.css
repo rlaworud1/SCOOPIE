@@ -816,8 +816,8 @@ a[aria-disabled="true"]:not(.header-icon, .footer-social-links a):hover {
     aspect-ratio: 1;
     border: 2px solid var(--color-border);
     border-radius: 50%;
-    color: var(--color-chocolate-brown);
-    background: var(--color-vanilla);
+    color: var(--color-vanilla);
+    background: var(--color-chocolate-brown);
     box-shadow: 0 3px 10px color-mix(in srgb, var(--color-border) 16%, transparent);
     cursor: pointer;
 }

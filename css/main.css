@@ -332,6 +332,11 @@
     height: auto;
 }
 
+/* PC 고정 구도의 축소 비율을 보정해 케이크만 화면에서 100px 아래로 이동 */
+@media (min-width: 769px) {
+    .brand-story-cake { top: calc(20.5rem + 100px / var(--brand-scene-scale, 1)); }
+}
+
 /* 브랜드 소개 상자와 레터링 및 케이크 스크롤 등장 */
 .brand-scroll-reveal { opacity: 0; transition: opacity .9s ease; }
 .brand-scroll-reveal.is-revealed { opacity: 1; }
