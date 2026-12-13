@@ -3,56 +3,62 @@
 (() => {
     const section = document.querySelector('.brand-story');
     if (!section) return;
-    let logoFrame = 0;
-    let logoPinStart = 0;
-    let logoExitDistance = 0;
-    let logoScale = 1;
+    let letteringFrame = 0;
+    let letteringPinStart = 0;
+    let letteringExitDistance = 0;
+    let letteringPinDelay = 0;
+    let letteringScale = 1;
 
     // 위아래 여백을 남기며 기존 글자와 케이크의 상대 배치를 같은 비율로 조절한다.
     function fitBrandComposition() {
         const rootSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
         const tablet = matchMedia('(width > 480px) and (max-width: 768px)').matches;
         const mobile = matchMedia('(max-width: 480px)').matches;
-        const baseHeight = (mobile ? 42.8125 : tablet ? 37.75 : 70.5) * rootSize;
+        const composition = section.querySelector('.brand-story-composition');
+        const baseHeight = composition.offsetHeight;
         const innerWidth = section.querySelector('.brand-story-inner').clientWidth;
         const widthScale = matchMedia('(max-width: 768px)').matches ? Math.min(1, innerWidth / ((mobile ? 20 : tablet ? 41.25 : 75) * rootSize)) : 1;
         const height = mobile ? baseHeight * widthScale : Math.min(baseHeight * widthScale, Math.max(1, innerHeight - 8 * rootSize));
         section.style.setProperty('--brand-tablet-scale', tablet ? widthScale : 1);
         section.style.setProperty('--brand-mobile-scale', mobile ? widthScale : 1);
-        // 모바일에서는 케이크를 중앙에 두고 로고가 위로 완전히 지나갈 여유를 확보한다.
+        // 모바일에서는 케이크를 중앙에 두고 슬로건과 로고가 함께 지나갈 여유를 확보한다.
         const cake = section.querySelector('.brand-story-cake');
-        const sceneTop = mobile ? innerHeight / 2 - (cake.offsetTop + cake.offsetHeight / 2) * height / baseHeight : (innerHeight - height) / 2;
+        const sceneTop = mobile
+            ? Math.max(rootSize, innerHeight / 2 - (cake.offsetTop + cake.offsetHeight / 2) * height / baseHeight)
+            : Math.max(rootSize, (innerHeight - height) / 2 - (tablet ? 0 : 2 * rootSize));
         if (mobile) {
-            logoScale = height / baseHeight;
+            letteringScale = height / baseHeight;
             const logo = section.querySelector('.brand-story-wordmark');
             const stageTop = section.querySelector('.brand-story-cake-stage').offsetTop;
-            logoExitDistance = Math.max(0, sceneTop + (logo.offsetTop + logo.offsetHeight) * logoScale + rootSize);
-            logoPinStart = section.getBoundingClientRect().top + scrollY + stageTop - sceneTop;
-            section.style.setProperty('--brand-mobile-height', `${Math.max(1740 * widthScale, stageTop - sceneTop + innerHeight + logoExitDistance)}px`);
+            letteringExitDistance = Math.max(0, sceneTop + (logo.offsetTop + logo.offsetHeight) * letteringScale + rootSize);
+            letteringPinStart = section.getBoundingClientRect().top + scrollY + stageTop - sceneTop;
+            letteringPinDelay = Math.max(0, sceneTop) + 2 * rootSize;
+            const stageHeight = stageTop - sceneTop + innerHeight + letteringPinDelay + letteringExitDistance;
+            section.style.setProperty('--brand-mobile-height', `${Math.max(1740 * widthScale, stageHeight)}px`);
         } else {
             section.style.removeProperty('--brand-mobile-height');
-            section.style.removeProperty('--brand-mobile-logo-offset');
+            section.style.removeProperty('--brand-mobile-lettering-offset');
         }
         section.style.setProperty('--brand-scene-height', `${height}px`);
         section.style.setProperty('--brand-scene-top', `${sceneTop}px`);
         section.style.setProperty('--brand-scene-scale', height / baseHeight);
-        updateMobileLogoPosition();
+        updateMobileLetteringPosition();
     }
 
-    // 케이크가 고정된 뒤에도 로고는 스크롤을 따라 화면 위로 자연스럽게 지나간다.
-    function updateMobileLogoPosition() {
-        logoFrame = 0;
+    // 케이크가 고정된 뒤 슬로건과 로고를 함께 위로 이동한다.
+    function updateMobileLetteringPosition() {
+        letteringFrame = 0;
         if (!matchMedia('(max-width: 480px)').matches) return;
-        const offset = Math.min(Math.max(0, scrollY - logoPinStart), logoExitDistance);
-        section.style.setProperty('--brand-mobile-logo-offset', `${-offset / logoScale}px`);
+        const offset = Math.min(Math.max(0, scrollY - letteringPinStart - letteringPinDelay), letteringExitDistance);
+        section.style.setProperty('--brand-mobile-lettering-offset', `${-offset / letteringScale}px`);
     }
 
-    // 모바일 로고의 스크롤 위치 갱신을 프레임당 한 번으로 묶는다.
-    function requestMobileLogoPosition() {
-        if (matchMedia('(max-width: 480px)').matches && !logoFrame) logoFrame = requestAnimationFrame(updateMobileLogoPosition);
+    // 모바일 레터링 위치는 프레임당 한 번 갱신한다.
+    function requestMobileLetteringPosition() {
+        if (matchMedia('(max-width: 480px)').matches && !letteringFrame) letteringFrame = requestAnimationFrame(updateMobileLetteringPosition);
     }
     addEventListener('resize', fitBrandComposition);
-    addEventListener('scroll', requestMobileLogoPosition, { passive: true });
+    addEventListener('scroll', requestMobileLetteringPosition, { passive: true });
     document.fonts.ready.then(fitBrandComposition);
     fitBrandComposition();
 })();
