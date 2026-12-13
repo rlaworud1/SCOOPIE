@@ -26,6 +26,7 @@
 /* 이벤트 진행 상태 */
 .event-card-status { display: flex; align-items: center; min-height: 2.5rem; padding: .5rem 1.25rem; color: var(--color-vanilla); background: var(--color-strawberry); font-size: 1rem; font-weight: 700; line-height: 1.5; }
 .event-card-status-upcoming { background: var(--color-chocolate-brown); }
+.event-card-status-ended { background: color-mix(in srgb, var(--color-chocolate-brown) 70%, var(--color-vanilla)); }
 
 /* 이벤트 포스터 */
 .event-card-image { display: block; height: clamp(15rem, 42svh, 25rem); overflow: hidden; border-bottom: 2px solid var(--color-border); }
@@ -50,8 +51,15 @@
 /* 이벤트 카드 정보 */
 .event-card-info { min-height: 7.25rem; padding: 1rem 1.5rem; }
 .event-card-info h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.5; overflow-wrap: anywhere; }
-.event-card-date { font-size: .875rem; line-height: 1.5; }
-.event-card-description { margin-top: .625rem; font-size: .8125rem; line-height: 1.5; }
+/* 이벤트 기간과 설명 구분 */
+.event-card-date {
+    margin-top: .25rem;
+    color: color-mix(in srgb, var(--color-strawberry) 68%, var(--color-chocolate-brown));
+    font-size: .875rem;
+    font-weight: 700;
+    line-height: 1.5;
+}
+.event-card-description { margin-top: 1rem; font-size: .8125rem; line-height: 1.5; }
 
 /* 이벤트 원본 포스터 팝업 */
 html.has-event-poster { overflow: hidden; padding-right: var(--event-scrollbar-width, 0px); }
@@ -130,7 +138,7 @@ html.has-event-poster { overflow: hidden; padding-right: var(--event-scrollbar-w
     .event-card-info { min-height: 13.6792cqw; padding: 1.8868cqw 2.8302cqw; }
     .event-card-info h3 { font-size: clamp(.6875rem, 2.3585cqw, 1.25rem); line-height: 1.5; overflow-wrap: anywhere; }
     .event-card-date { font-size: clamp(.625rem, 1.6509cqw, .875rem); }
-    .event-card-description { margin-top: 1.1792cqw; font-size: clamp(.625rem, 1.533cqw, .8125rem); }
+    .event-card-description { margin-top: .875rem; font-size: clamp(.625rem, 1.533cqw, .8125rem); }
 }
 
 /* 이벤트 모바일: PC 카드 비율을 유지한 1열 배치와 1px 외곽선 */
@@ -146,7 +154,7 @@ html.has-event-poster { overflow: hidden; padding-right: var(--event-scrollbar-w
     .event-card-info { min-height: 29cqw; padding: 4cqw 6cqw; }
     .event-card-info h3 { font-size: clamp(.875rem, 5cqw, 1.25rem); line-height: 1.5; }
     .event-card-date { font-size: clamp(.75rem, 3.5cqw, .875rem); }
-    .event-card-description { margin-top: 2.5cqw; font-size: clamp(.6875rem, 3.25cqw, .8125rem); }
+    .event-card-description { margin-top: .875rem; font-size: clamp(.6875rem, 3.25cqw, .8125rem); }
 }
 
 /* 좁은 PC 화면에서 헤더·푸터의 고정 폭으로 인한 가로 넘침 방지 */
@@ -171,7 +179,7 @@ html.has-event-poster { overflow: hidden; padding-right: var(--event-scrollbar-w
 @media (max-width: 768px) {
     .event-list-heading h2 { width: min(100%, 14rem); font-size: 1rem; }
     .event-list-heading > p, .event-card-description { font-size: .875rem; line-height: 1.6; word-break: keep-all; text-wrap: pretty; }
-    .event-card-info h3 { font-size: clamp(1rem, 5cqw, 1.125rem); word-break: keep-all; }
+    .event-card-info h3 { font-size: clamp(1rem, 5cqw, 1.125rem); word-break: keep-all; text-wrap: balance; }
     .event-card-date, .event-card-status { font-size: .8125rem; }
 }
 @media (480px < width <= 620px) {

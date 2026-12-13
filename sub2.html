@@ -5,6 +5,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SCOOPIE │ EVENT</title>
+    <!-- 페이지 소개와 공유 미리보기 -->
+    <meta name="description" content="서울 팝업 스토어부터 굿즈 출시, 생일과 픽업 이벤트까지 스쿠피의 소식과 행사 일정을 확인하세요.">
+    <link rel="canonical" href="https://rlaworud1.github.io/SCOOPIE/sub2.html">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ko_KR">
+    <meta property="og:site_name" content="SCOOPIE">
+    <meta property="og:title" content="SCOOPIE │ EVENT">
+    <meta property="og:description" content="서울 팝업 스토어부터 굿즈 출시, 생일과 픽업 이벤트까지 스쿠피의 소식과 행사 일정을 확인하세요.">
+    <meta property="og:url" content="https://rlaworud1.github.io/SCOOPIE/sub2.html">
+    <meta property="og:image" content="https://rlaworud1.github.io/SCOOPIE/img/main/banner_01.jpg">
+    <meta property="og:image:width" content="3840">
+    <meta property="og:image:height" content="1840">
+    <meta property="og:image:alt" content="스쿠피 픽업 상자와 딸기 케이크">
     <!-- 공통 및 서브2 스타일 -->
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/common.css?v=20261209-menu-line1">
@@ -80,8 +93,8 @@
             <!-- 헤더 검색 -->
             <div class="header-search" id="header-search" hidden>
                 <form action="sub1.html" method="get" role="search">
-                    <label for="header-search-input">찾으시는 메뉴가 있나요?</label>
-                    <div class="header-search-field"><input id="header-search-input" name="q" type="search" placeholder="검색어를 입력해 주세요" required><button type="submit">검색</button></div>
+                    <label for="header-search-input">메뉴와 굿즈를 검색해 보세요</label>
+                    <div class="header-search-field"><input id="header-search-input" name="q" type="search" placeholder="예: 딸기, 라떼, 키링" maxlength="80" required><button type="submit">검색</button></div>
                 </form>
             </div>
         </div>
@@ -101,14 +114,14 @@
                 <!-- 이벤트 카드 목록 -->
                 <ul class="event-list-grid">
                     <li>
-                        <!-- 온라인 픽업 예약 이벤트 -->
-                        <article class="event-card" aria-labelledby="event-pickup-title">
-                            <p class="event-card-status">진행 중</p>
-                            <a class="event-card-image event-card-image-pickup" href="img/event/event_01.png" aria-label="온라인 픽업 예약 이벤트 원본 포스터 보기" aria-haspopup="dialog" aria-controls="event-poster-dialog"><img src="img/event/event_01.png" alt="온라인 픽업 예약 시 케이크 20% 할인 이벤트 포스터" width="881" height="1250"></a>
+                        <!-- 서울 팝업 스토어 이벤트 -->
+                        <article class="event-card" aria-labelledby="event-popup-title">
+                            <p class="event-card-status event-card-status-upcoming">진행 예정</p>
+                            <a class="event-card-image event-card-image-popup" href="img/event/event_03.jpg" aria-label="서울 팝업 스토어 이벤트 원본 포스터 보기" aria-haspopup="dialog" aria-controls="event-poster-dialog"><img src="img/event/event_03.jpg" alt="11월 달력 위에 표시한 SCOOPIE 서울 팝업 스토어 오픈 예고 포스터" width="881" height="1250" loading="lazy"></a>
                             <div class="event-card-info">
-                                <h3 id="event-pickup-title">SCOOPIE 온라인 픽업 예약 이벤트</h3>
-                                <p class="event-card-date"><time datetime="2026-11-01">2026.11.01</time> — <time datetime="2026-11-30">11.30</time></p>
-                                <p class="event-card-description">11월엔 온라인으로 케이크를 예약해 보세요. <br>케이크를  20% 할인해 드립니다.</p>
+                                <h3 id="event-popup-title">SCOOPIE 팝업 스토어 인 서울</h3>
+                                <p class="event-card-date"><time datetime="2026-11-23">2026.11.23</time> — <time datetime="2026-11-29">11.29</time></p>
+                                <p class="event-card-description">서울에 SCOOPIE 팝업이 열려요! <br>작은 케이크에 담긴 행복을 만나보세요.</p>
                             </div>
                         </article>
                     </li>
@@ -131,20 +144,20 @@
                             <a class="event-card-image event-card-image-birthday" href="img/event/event_03.png" aria-label="생일 이벤트 원본 포스터 보기" aria-haspopup="dialog" aria-controls="event-poster-dialog"><img src="img/event/event_03.png" alt="생일 케이크를 든 인물과 달콤한 생일 선물 안내가 담긴 포스터" width="881" height="1250" loading="lazy"></a>
                             <div class="event-card-info">
                                 <h3 id="event-birthday-title">SCOOPIE 생일 이벤트</h3>
-                                <p class="event-card-date"><time datetime="2026-10-01">2026.10.1</time>~</p>
+                                <p class="event-card-date"><time datetime="2026-10-01">2026.10.01</time> ~</p>
                                 <p class="event-card-description">오늘의 주인공은 바로 당신이에요! <br>SCOOPIE가 달콤한 생일 선물을 준비했어요.</p>
                             </div>
                         </article>
                     </li>
                     <li>
-                        <!-- 서울 팝업 스토어 이벤트 -->
-                        <article class="event-card" aria-labelledby="event-popup-title">
-                            <p class="event-card-status event-card-status-upcoming">진행 예정</p>
-                            <a class="event-card-image event-card-image-popup" href="img/event/event_03.jpg" aria-label="서울 팝업 스토어 이벤트 원본 포스터 보기" aria-haspopup="dialog" aria-controls="event-poster-dialog"><img src="img/event/event_03.jpg" alt="11월 달력 위에 표시한 SCOOPIE 서울 팝업 스토어 오픈 예고 포스터" width="881" height="1250" loading="lazy"></a>
+                        <!-- 온라인 픽업 예약 이벤트 -->
+                        <article class="event-card" aria-labelledby="event-pickup-title">
+                            <p class="event-card-status event-card-status-ended">종료</p>
+                            <a class="event-card-image event-card-image-pickup" href="img/event/event_01.png" aria-label="온라인 픽업 예약 이벤트 원본 포스터 보기" aria-haspopup="dialog" aria-controls="event-poster-dialog"><img src="img/event/event_01.png" alt="온라인 픽업 예약 시 케이크 20% 할인 이벤트 포스터" width="881" height="1250"></a>
                             <div class="event-card-info">
-                                <h3 id="event-popup-title">SCOOPIE 팝업 스토어 인 서울</h3>
-                                <p class="event-card-date"><time datetime="2026-11-20">2026.11.20</time> — <time datetime="2026-11-30">11.30</time></p>
-                                <p class="event-card-description">서울에 SCOOPIE 팝업이 열려요! <br>작은 케이크에 담긴 행복을 만나보세요.</p>
+                                <h3 id="event-pickup-title">SCOOPIE 온라인 픽업 예약 이벤트</h3>
+                                <p class="event-card-date"><time datetime="2026-11-01">2026.11.01</time> — <time datetime="2026-11-30">11.30</time></p>
+                                <p class="event-card-description">11월엔 온라인으로 케이크를 예약해 보세요. <br>케이크를  20% 할인해 드립니다.</p>
                             </div>
                         </article>
                     </li>

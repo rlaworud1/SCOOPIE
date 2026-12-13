@@ -7,9 +7,26 @@
     const products = [...section.querySelectorAll('.shop-product')];
     const status = section.querySelector('.shop-products-status');
     const isGoods = section.classList.contains('goods-products');
-    // 헤더에서 입력한 검색어로 메뉴 이름을 찾고 굿즈 목록은 기존대로 표시한다.
-    const searchQuery = isGoods ? '' : (new URLSearchParams(window.location.search).get('q') || '').trim();
-    const normalizedQuery = searchQuery.replace(/\s+/g, '').toLocaleLowerCase();
+    // 한글과 영문 상품명에서 띄어쓰기와 구분 기호 차이를 무시한다.
+    function normalizeName(value) {
+        return value.normalize('NFKC').toLowerCase().replace(/[\s_–-]+/g, '');
+    }
+    const searchQuery = (new URLSearchParams(location.search).get('q') || '').trim().slice(0, 80);
+    const query = normalizeName(searchQuery) || searchQuery;
+    const actions = section.querySelector('.shop-search-actions');
+    // 상품명만 검색하고 가격, 배지, 버튼은 제외한다.
+    const matches = products.filter(product => {
+        const names = product.querySelectorAll('.shop-product-info h3, .shop-product-info p, .goods-info h4, .goods-info [lang="en"]');
+        return !query || [...names].some(name => normalizeName(name.textContent).includes(query));
+    });
+    const matched = new Set(matches);
+    if (searchQuery) {
+        const tab = document.getElementById(section.getAttribute('aria-labelledby'));
+        tab.textContent += ' (' + matched.size + ')';
+        section.dataset.matches = matched.size;
+        actions.hidden = false;
+        status.classList.add('is-searching');
+    }
     const labels = { all: isGoods ? '전체 굿즈' : '전체 메뉴', cake: '케이크', drink: '음료' };
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let activeCategory = null;
@@ -70,11 +87,18 @@
         let count = 0;
         products.forEach((product) => {
             const matchesCategory = category === 'all' || product.dataset.category === category;
-            const matchesQuery = !normalizedQuery || product.textContent.replace(/\s+/g, '').toLocaleLowerCase().includes(normalizedQuery);
-            const visible = matchesCategory && matchesQuery;
+            const visible = matchesCategory && matched.has(product);
             product.hidden = !visible;
             if (visible) count += 1;
         });
+        section.querySelectorAll('.goods-collection').forEach(group => {
+            group.hidden = !group.querySelector('.shop-product:not([hidden])');
+        });
+        const hint = actions.querySelector('p');
+        hint.hidden = count > 0;
+        if (!count) {
+            hint.textContent = matched.size ? '다른 분류를 선택하거나 ALL을 눌러 보세요.' : '철자를 확인하거나 다른 검색어로 찾아보세요.';
+        }
         status.textContent = searchQuery ? `“${searchQuery}” 검색 결과 ${count}개` : `${labels[category]} ${count}개`;
         prepareProductReveal();
     }
@@ -199,7 +223,9 @@
 
     // 새로고침하거나 주소의 탭 값이 바뀌면 해당 탭을 복원한다.
     function restoreTab() {
-        const category = window.location.hash === '#goods' ? 'goods' : 'menu';
+        const onlyGoods = document.querySelector('#shop-menu-panel').dataset.matches === '0'
+            && Number(document.querySelector('#shop-goods-panel').dataset.matches) > 0;
+        const category = location.hash === '#goods' || (!location.hash && onlyGoods) ? 'goods' : 'menu';
         selectTab(tabs.find((tab) => tab.dataset.shopTab === category), false);
     }
 

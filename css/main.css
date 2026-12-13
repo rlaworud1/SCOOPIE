@@ -1108,6 +1108,8 @@
     /* 모바일 브랜드 소개 시안: 상자 세 개와 두 줄 문구 및 중앙 케이크 */
     .brand-story { height: var(--brand-mobile-height, calc(108.75rem * var(--brand-mobile-scale, 1))); }
     .brand-story-inner { container-type: normal; }
+    /* 모바일 소개 문구가 움직이는 딸기보다 앞에 오도록 배치 */
+    .brand-story-message { z-index: 5; }
     .brand-story-message { right: auto; height: auto; min-height: calc(2.375rem * var(--brand-mobile-scale, 1)); padding: .375rem; border-width: 1px; font-size: clamp(.75rem, calc(.9375rem * var(--brand-mobile-scale, 1)), .9375rem); letter-spacing: .03em; line-height: 1.5; }
     .brand-story-message-first { top: calc(9.125rem * var(--brand-mobile-scale, 1)); left: 7.5%; width: 85%; }
     .brand-story-message-second { top: calc(30.25rem * var(--brand-mobile-scale, 1)); left: 10.3125%; width: 79.6875%; }

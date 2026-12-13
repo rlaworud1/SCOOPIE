@@ -761,7 +761,7 @@
     body:is(.main-page, .shop-page, .store-page, .responsive-subpage)[data-store-footer] .footer-contact h2,
     body:is(.main-page, .shop-page, .store-page, .responsive-subpage)[data-store-footer] .footer-social h2 { font-size: .75rem; line-height: 1.5; }
     body:is(.main-page, .shop-page, .store-page, .responsive-subpage)[data-store-footer] .footer-contact p { margin-top: .375rem; font-size: .75rem; line-height: 1.75; overflow-wrap: anywhere; white-space: normal; }
-    body:is(.main-page, .shop-page, .store-page, .responsive-subpage)[data-store-footer] .footer-email { text-decoration: underline; text-underline-offset: .125rem; }
+    body:is(.main-page, .shop-page, .store-page, .responsive-subpage)[data-store-footer] .footer-email { text-decoration: none; }
     body:is(.main-page, .shop-page, .store-page, .responsive-subpage)[data-store-footer] .footer-social { grid-column: 2; width: 5.8125rem; margin: 0; }
     body:is(.main-page, .shop-page, .store-page, .responsive-subpage)[data-store-footer] .footer-social-links { gap: .8125rem; margin-top: .4375rem; }
     body:is(.main-page, .shop-page, .store-page, .responsive-subpage)[data-store-footer] .footer-social-links a,
@@ -802,4 +802,47 @@ a[aria-disabled="true"]:not(.header-icon, .footer-social-links a):hover {
 /* 마우스로 연락처를 가리킬 때 공통 강조색 적용 */
 @media (hover: hover) and (pointer: fine) {
     .footer-contact a:hover, .store-guide-detail a:hover, .store-guide-details a:hover { color: var(--color-strawberry); }
+}
+
+/* 공통 고정 맨 위로 이동 버튼 */
+.floating-scroll-top {
+    position: fixed;
+    right: calc(clamp(14px, 2.5vw, 36px) + env(safe-area-inset-right, 0px));
+    bottom: calc(clamp(16px, 3vw, 36px) + env(safe-area-inset-bottom, 0px));
+    z-index: 90;
+    display: grid;
+    place-items: center;
+    width: clamp(44px, 4vw, 52px);
+    aspect-ratio: 1;
+    border: 2px solid var(--color-border);
+    border-radius: 50%;
+    color: var(--color-chocolate-brown);
+    background: var(--color-vanilla);
+    box-shadow: 0 3px 10px color-mix(in srgb, var(--color-border) 16%, transparent);
+    cursor: pointer;
+}
+.floating-scroll-top::before, .floating-scroll-top::after {
+    content: "";
+    grid-area: 1 / 1;
+}
+.floating-scroll-top::before {
+    width: 12px;
+    height: 12px;
+    border-top: 2px solid currentColor;
+    border-left: 2px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+}
+.floating-scroll-top::after { width: 2px; height: 18px; background: currentColor; }
+.floating-scroll-top[inert], .is-mobile-menu-open .floating-scroll-top {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(8px);
+}
+.floating-scroll-top:focus-visible { outline: 3px solid var(--color-strawberry); outline-offset: 3px; }
+@media (hover: hover) {
+    .floating-scroll-top:hover { background: var(--color-strawberry); color: var(--color-vanilla); }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .floating-scroll-top { transition: opacity .2s, visibility .2s, transform .2s, background-color .2s, color .2s; }
 }

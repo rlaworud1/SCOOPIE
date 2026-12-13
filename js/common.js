@@ -8,6 +8,15 @@
     const search = header.querySelector('.header-search');
     const searchToggle = header.querySelector('[data-search-toggle]');
     const searchInput = header.querySelector('#header-search-input');
+    // 결과 화면에서 기존 검색어를 바로 고쳐 검색할 수 있게 한다.
+    searchInput.value = (new URLSearchParams(location.search).get('q') || '').trim().slice(0, 80);
+    searchInput.form.addEventListener('submit', event => {
+        searchInput.value = searchInput.value.trim();
+        if (!searchInput.value) {
+            event.preventDefault();
+            searchInput.reportValidity();
+        }
+    });
     const mobileMenuToggle = header.querySelector('[data-header-menu-toggle]');
     const mobileLayout = window.matchMedia('(max-width: 768px)');
     let menuBackdrop = null;
@@ -179,11 +188,28 @@
     });
 })();
 
-/* 푸터 맨 위로 이동 */
+/* 공통 고정 맨 위로 이동 */
 // 맨 위로 버튼을 누르면 모션 설정에 맞춰 페이지 상단으로 이동한다.
 (() => {
     const button = document.querySelector('[data-scroll-top]');
     if (!button) return;
+
+    // 푸터의 변형 및 잘림 효과를 피하고 기존 버튼 하나만 사용한다.
+    button.classList.replace('footer-scroll-top', 'floating-scroll-top');
+    button.replaceChildren();
+    document.body.append(button);
+
+    // 첫 화면을 어느 정도 지나면 버튼을 표시한다.
+    function updateTopButton() {
+        const hidden = window.scrollY < Math.min(400, window.innerHeight * .6);
+        if (button.inert === hidden) return;
+        button.inert = hidden;
+    }
+
+    updateTopButton();
+    window.addEventListener('scroll', updateTopButton, { passive: true });
+    window.addEventListener('resize', updateTopButton);
+    window.addEventListener('pageshow', updateTopButton);
 
     // 상단으로 스크롤하고 홈 링크에 키보드 포커스를 돌려준다.
     function scrollToTop() {

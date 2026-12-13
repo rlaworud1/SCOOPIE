@@ -17,7 +17,7 @@ body { overflow-x: clip; }
 .brand-footer .footer-contact h2,
 .brand-footer .footer-social h2 { font-family: "HS Jandari", "Hada Round", sans-serif; font-weight: 400; }
 .brand-footer .footer-contact p { line-height: 1.6875rem; }
-.brand-footer .footer-email { text-decoration: underline; text-underline-offset: .125rem; }
+.brand-footer .footer-email { text-decoration: none; }
 /* PC 푸터 이메일: 밑줄 없이 표시 */
 @media (min-width: 769px) {
     .brand-footer .footer-email { text-decoration: none; }
@@ -504,7 +504,7 @@ body { overflow-x: clip; }
     .responsive-subpage .brand-footer .footer-contact { grid-column: 1; width: auto; margin: 0; }
     .brand-footer .footer-contact h2, .brand-footer .footer-social h2 { font-size: .75rem; line-height: 1.5; }
     .responsive-subpage .brand-footer .footer-contact p { margin-top: .375rem; font-size: .75rem; line-height: 1.75; white-space: normal; overflow-wrap: anywhere; }
-    .brand-footer .footer-email { text-decoration: underline; text-underline-offset: .125rem; }
+    .brand-footer .footer-email { text-decoration: none; }
     .responsive-subpage .brand-footer .footer-social { grid-column: 2; width: 5.8125rem; margin: 0; }
     .brand-footer .footer-social-links { gap: .8125rem; margin-top: .4375rem; }
     .responsive-subpage .brand-footer .footer-social-links a { width: 2.5rem; height: 2.5rem; }
@@ -662,7 +662,7 @@ body { overflow-x: clip; }
     .brand-intro-content { width: min(100%, 20rem); padding-top: 4.4375rem; }
     .brand-intro-logo { width: 10.625rem; height: 2.75rem; border-width: .125rem; }
     .brand-intro-logo img { width: 7.75rem; }
-    .brand-intro-description { margin-top: 1.8125rem; font-size: .8125rem; line-height: 1.4375rem; }
+    .brand-intro-description { margin-top: 1.8125rem; font-size: .875rem; line-height: 1.5rem; }
     .brand-intro-description p + p { margin-top: 1.4375rem; }
     .brand-intro-description br, .brand-intro-description .brand-intro-break-mobile { display: initial; }
 }
@@ -671,8 +671,8 @@ body { overflow-x: clip; }
 @media (max-width: 480px) {
     .brand-story-copy { padding-top: 1.5625rem; }
     .brand-story-copy::before { top: 0; height: 10rem; }
-    .brand-story-copy h2 { font-size: .8125rem; line-height: 1.25rem; letter-spacing: .03125rem; }
-    .brand-story-copy p { margin-top: .625rem; font-size: .8125rem; line-height: 1.4375rem; }
+    .brand-story-copy h2 { font-size: 1rem; line-height: 1.5rem; letter-spacing: .03125rem; }
+    .brand-story-copy p { margin-top: .625rem; font-size: .875rem; line-height: 1.5rem; }
 
     /* 모바일 발자국: 작은 두 발에서 큰 두 발로 이어지는 시안 좌표 */
     .brand-story-step-1 .brand-paw-left { --paw-size: .625rem; top: 47.222222%; left: 32.777778%; }

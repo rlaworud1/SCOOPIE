@@ -5,6 +5,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SCOOPIE │ SHOP</title>
+    <!-- 페이지 소개와 공유 미리보기 -->
+    <meta name="description" content="오늘은 어떤 디저트가 좋을까요? 스쿠피의 케이크와 음료를 고르고, 인형 키링과 테이블웨어도 구경해 보세요.">
+    <link rel="canonical" href="https://rlaworud1.github.io/SCOOPIE/sub1.html">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ko_KR">
+    <meta property="og:site_name" content="SCOOPIE">
+    <meta property="og:title" content="SCOOPIE │ SHOP">
+    <meta property="og:description" content="오늘은 어떤 디저트가 좋을까요? 스쿠피의 케이크와 음료를 고르고, 인형 키링과 테이블웨어도 구경해 보세요.">
+    <meta property="og:url" content="https://rlaworud1.github.io/SCOOPIE/sub1.html">
+    <meta property="og:image" content="https://rlaworud1.github.io/SCOOPIE/img/main/banner_02.jpg">
+    <meta property="og:image:width" content="1920">
+    <meta property="og:image:height" content="920">
+    <meta property="og:image:alt" content="다양한 케이크가 진열된 스쿠피 쇼케이스">
     <!-- 공통 및 서브1 스타일 -->
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/common.css?v=20261209-menu-line1">
@@ -80,8 +93,8 @@
             <!-- 헤더 검색 -->
             <div class="header-search" id="header-search" hidden>
                 <form action="sub1.html" method="get" role="search">
-                    <label for="header-search-input">찾으시는 메뉴가 있나요?</label>
-                    <div class="header-search-field"><input id="header-search-input" name="q" type="search" placeholder="검색어를 입력해 주세요" required><button type="submit">검색</button></div>
+                    <label for="header-search-input">메뉴와 굿즈를 검색해 보세요</label>
+                    <div class="header-search-field"><input id="header-search-input" name="q" type="search" placeholder="예: 딸기, 라떼, 키링" maxlength="80" required><button type="submit">검색</button></div>
                 </form>
             </div>
         </div>
@@ -113,6 +126,10 @@
                     <button type="button" data-filter="drink" aria-pressed="false" aria-controls="shop-product-list">음료</button>
                 </div>
                 <p class="shop-products-status" role="status" aria-live="polite" aria-atomic="true">전체 메뉴 36개</p>
+                <div class="shop-search-actions" hidden>
+                    <p hidden>철자를 확인하거나 다른 검색어로 찾아보세요.</p>
+                    <a href="sub1.html#menu">검색 초기화</a>
+                </div>
                 <!-- 샵 상품 카드 -->
                 <ul class="shop-product-list" id="shop-product-list">
                 <li class="shop-product" data-category="cake">
@@ -482,6 +499,10 @@
         <section class="shop-products goods-products" id="shop-goods-panel" role="tabpanel" aria-labelledby="shop-tab-goods" data-shop-products data-filter="all" hidden>
             <div class="shop-products-inner">
                 <p class="shop-products-status" role="status" aria-live="polite" aria-atomic="true">전체 굿즈 20개</p>
+                <div class="shop-search-actions" hidden>
+                    <p hidden>철자를 확인하거나 다른 검색어로 찾아보세요.</p>
+                    <a href="sub1.html#goods">검색 초기화</a>
+                </div>
                 <!-- SCOOPIE FRIENDS 굿즈 -->
                 <section class="goods-collection" aria-labelledby="goods-friends-title">
                     <div class="goods-heading">

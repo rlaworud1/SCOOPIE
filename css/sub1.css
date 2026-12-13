@@ -532,7 +532,7 @@ html.has-shop-dialog { overflow: hidden; }
 
 /* 태블릿·모바일 메뉴 팝업 공통: 이미지 위·정보 아래, 접이식 영양정보 */
 @media (max-width: 768px) {
-    .shop-product-dialog { width: min(21.875rem, calc(100% - 2rem)); }
+    .shop-product-dialog { width: min(23.5rem, calc(100% - 2rem)); }
     .shop-detail-layout { position: relative; min-height: 0; }
     .shop-detail-image img { display: block; height: 17.375rem; max-height: none; object-fit: cover; }
     .shop-detail-content { position: static; justify-content: flex-start; padding: 1.75rem 2.125rem 2rem; }
@@ -540,14 +540,14 @@ html.has-shop-dialog { overflow: hidden; }
     .shop-detail-english { font-size: 1rem; line-height: 1.5; }
     .shop-detail-description { margin-top: .5rem; font-size: .8125rem; line-height: 1.5; word-break: keep-all; }
     .shop-detail-description br { display: none; }
-    .shop-detail-meta { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; margin-top: 1rem; }
+    .shop-detail-meta { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-top: 1rem; }
     .shop-detail-meta .shop-detail-price { font-size: 1.25rem; line-height: 1.5; }
-    .shop-detail-nutrition-toggle { display: block; padding: 0; color: #999; font-size: .625rem; line-height: 1.5; text-decoration: underline; text-underline-offset: 2px; }
+    .shop-detail-nutrition-toggle { display: block; min-height: 2.75rem; padding: 0 .375rem; color: var(--color-text-body); font-size: .875rem; line-height: 1.5; text-decoration: underline; text-underline-offset: 2px; }
     .shop-detail-nutrition-toggle:focus-visible { outline: 2px solid var(--color-strawberry); outline-offset: 2px; }
     .shop-detail-pickup { flex-shrink: 0; min-height: 2.875rem; margin-top: .375rem; font-size: 1rem; }
-    .shop-detail-close { top: 1rem; right: 1.25rem; width: 1.375rem; height: 1.375rem; }
+    .shop-detail-close { top: .375rem; right: .375rem; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--color-vanilla); }
     .shop-detail-close::before,
-    .shop-detail-close::after { height: 1.5px; }
+    .shop-detail-close::after { left: 25%; width: 50%; height: 2px; }
     /* 태블릿 영양정보 펼침 영역 */
     .shop-detail-nutrition-reveal { display: grid; grid-template-rows: 0fr; margin-top: 0; opacity: 0; visibility: hidden; transition: grid-template-rows .35s ease, margin-top .35s ease, opacity .25s ease, visibility 0s linear .35s; }
     .shop-detail-nutrition-clip { min-height: 0; overflow: hidden; }
@@ -610,24 +610,22 @@ html.has-shop-dialog { overflow: hidden; }
     .goods-cart { flex-shrink: 0; min-height: 1.875rem; padding: .25rem; border-top-width: 1px; font-size: .6875rem; }
 }
 
-/* 모바일 메뉴 팝업: 태블릿 디자인을 280px 너비에 맞춰 축소 */
+/* 모바일 메뉴 팝업: 화면 폭에 맞춰 양쪽 여백과 사진 비율 유지 */
 @media (max-width: 480px) {
-    .shop-product-dialog { width: min(17.5rem, calc(100% - 2.5rem)); max-height: calc(100dvh - 2rem); }
+    .shop-product-dialog { width: min(23.5rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); }
     .shop-detail-image img { height: auto; aspect-ratio: 350 / 278; object-fit: cover; }
-    .shop-detail-content { padding: 1.25rem; }
-    .shop-detail-content h2 { padding-bottom: .375rem; font-size: 1.125rem; line-height: 1.5; }
-    .shop-detail-english { margin-top: .375rem; font-size: .75rem; line-height: 1.5; }
-    .shop-detail-description { margin-top: .5rem; font-size: .6875rem; line-height: 1.6; overflow-wrap: break-word; }
-    .shop-detail-meta { margin-top: .75rem; gap: .5rem; }
-    .shop-detail-meta .shop-detail-price { font-size: 1rem; line-height: 1.5; }
-    .shop-detail-nutrition-toggle { font-size: .625rem; }
-    .shop-detail-pickup { min-height: 2.25rem; margin-top: .375rem; font-size: .75rem; }
-    .shop-detail-close { top: .625rem; right: .625rem; width: 1.5rem; height: 1.5rem; }
+    .shop-detail-content { padding: clamp(1rem, 5vw, 1.375rem); }
+    .shop-detail-content h2 { padding-bottom: .375rem; font-size: 1.25rem; line-height: 1.4; }
+    .shop-detail-english { margin-top: .375rem; font-size: .8125rem; line-height: 1.5; }
+    .shop-detail-description { margin-top: .5rem; font-size: .875rem; line-height: 1.6; text-wrap: pretty; }
+    .shop-detail-meta { margin-top: .5rem; gap: .5rem; }
+    .shop-detail-meta .shop-detail-price { font-size: 1.125rem; line-height: 1.5; }
+    .shop-detail-pickup { min-height: 2.75rem; margin-top: .25rem; font-size: .875rem; }
     .shop-detail-nutrition { padding: .75rem; }
-    .shop-detail-nutrition h3 { font-size: .75rem; }
-    .shop-detail-nutrition h3 span { margin-left: .25rem; font-size: .625rem; }
+    .shop-detail-nutrition h3 { font-size: .875rem; }
+    .shop-detail-nutrition h3 span { margin-left: .25rem; font-size: .75rem; }
     .shop-detail-nutrition dl { gap: .5rem .375rem; }
-    .shop-detail-nutrition dl div { gap: .25rem; font-size: .625rem; }
+    .shop-detail-nutrition dl div { gap: .25rem; font-size: .75rem; }
 }
 
 /* 좁은 PC 화면에서 헤더·푸터의 고정 폭으로 인한 가로 넘침 방지 */
@@ -660,3 +658,32 @@ html.has-shop-dialog { overflow: hidden; }
     .shop-products-inner { max-width: 27.5rem; }
     .shop-filters button { font-size: .875rem; }
 }
+
+/* 메뉴와 굿즈 검색 결과 안내 */
+.shop-products-status.is-searching {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 1.5rem auto .5rem;
+    clip-path: none;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+    font-size: 1rem;
+    font-weight: 700;
+}
+.shop-search-actions { text-align: center; font-size: .875rem; line-height: 1.6; word-break: keep-all; }
+.shop-search-actions a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: .5rem 1.25rem;
+    margin-top: .5rem;
+    border: 1px solid var(--color-border);
+    border-radius: 2rem;
+    background: var(--color-vanilla);
+}
+.shop-search-actions a:is(:hover, :focus-visible) { color: var(--color-vanilla); background: var(--color-strawberry); }
+.shop-search-actions:not([hidden]) ~ .shop-product-list,
+.shop-search-actions:not([hidden]) ~ .goods-collection { margin-top: 2rem; }
+.shop-product-list:not(:has(.shop-product:not([hidden]))) { display: none; }
