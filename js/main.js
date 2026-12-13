@@ -32,8 +32,10 @@
             const stageTop = section.querySelector('.brand-story-cake-stage').offsetTop;
             letteringExitDistance = Math.max(0, sceneTop + (logo.offsetTop + logo.offsetHeight) * letteringScale + rootSize);
             letteringPinStart = section.getBoundingClientRect().top + scrollY + stageTop - sceneTop;
-            letteringPinDelay = Math.max(0, sceneTop) + 2 * rootSize;
-            const stageHeight = stageTop - sceneTop + innerHeight + letteringPinDelay + letteringExitDistance;
+            const basePinDelay = Math.max(0, sceneTop) + 2 * rootSize;
+            const closingHold = parseFloat(getComputedStyle(section).getPropertyValue('--brand-story-hold')) || 0;
+            letteringPinDelay = basePinDelay + closingHold;
+            const stageHeight = stageTop - sceneTop + innerHeight + basePinDelay + letteringExitDistance;
             section.style.setProperty('--brand-mobile-height', `${Math.max(1740 * widthScale, stageHeight)}px`);
         } else {
             section.style.removeProperty('--brand-mobile-height');
@@ -174,6 +176,7 @@
     });
     const brand = document.querySelector('.brand-story');
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const smallScreen = matchMedia('(max-width: 768px)');
     let distance = 1;
     let holdDistance = 1;
     let transitionDistance = 1;
@@ -203,12 +206,14 @@
         const stageTop = stage.getBoundingClientRect().top;
         // 신메뉴가 고정된 뒤에는 뒤쪽 케이크가 물결 틈으로 다시 보이지 않게 한다.
         brand?.classList.toggle('is-covered-by-new-menu', stageTop <= 0);
-        const progress = Math.max(0, Math.min(1, (pinTop - stageTop) / distance));
-        // 각 메뉴를 읽을 수 있는 고정 구간 뒤에만 다음 메뉴로 회전한다.
-        const traveled = progress * distance;
-        const from = Math.min(Math.floor(traveled / (holdDistance + transitionDistance)), products.length - 1);
+        // 작은 화면에서 동작을 줄일 때는 번호로 선택한 메뉴를 유지한다.
+        const menuDistance = holdDistance + transitionDistance;
+        const traveled = reducedMotion.matches && smallScreen.matches
+            ? Math.max(0, currentIndex) * menuDistance
+            : Math.max(0, Math.min(distance, pinTop - stageTop));
+        const from = Math.min(Math.floor(traveled / menuDistance), products.length - 1);
         const to = Math.min(from + 1, products.length - 1);
-        const transition = from === to ? 0 : Math.max(0, Math.min(1, (traveled - from * (holdDistance + transitionDistance) - holdDistance) / transitionDistance));
+        const transition = from === to ? 0 : Math.max(0, Math.min(1, (traveled - from * menuDistance - holdDistance) / transitionDistance));
         const fraction = transition * transition * (3 - 2 * transition);
         const position = from + fraction;
         const index = Math.round(position);
@@ -243,14 +248,22 @@
         // 화면 높이에 따른 축소를 보정해 왼쪽 정보 배치의 기준선을 일정하게 유지한다.
         const infoLeft = (contentScale - 1) * 37.5 * rootSize / Math.max(contentScale, .001);
         stage.style.setProperty('--new-menu-info-left', `${infoLeft}px`);
-        // 문구와 버튼을 먼저 확보하고 남는 공간 안에서 사진 전체를 같은 비율로 조절한다.
+        // 추가 여백을 빼고 문구와 사진이 기본 상태에서 차지하는 높이를 측정한다.
+        stage.style.removeProperty('--new-menu-mobile-gap');
         if (isTablet || isMobile) {
             const inner = section.querySelector('.new-menu-inner');
             const visual = section.querySelector('.new-menu-visual');
             const available = innerHeight - (inner.offsetHeight - visual.offsetHeight);
             stage.style.setProperty('--new-menu-wave', (isTablet ? 1.6875 : 1) * rootSize + 'px');
             stage.style.setProperty('--new-menu-visual-limit', Math.max(8 * rootSize, available) + 'px');
-            const sectionHeight = Math.max(innerHeight, inner.offsetHeight);
+            const contentHeight = inner.offsetHeight;
+            if (isMobile) {
+                // 제목·사진·상품 정보 사이 두 곳과 버튼 위에 남는 높이를 나눈다.
+                const spareHeight = Math.max(0, innerHeight - contentHeight - 2.5 * rootSize);
+                const gap = Math.min(2 * rootSize, spareHeight / 3);
+                if (gap > 0) stage.style.setProperty('--new-menu-mobile-gap', `${gap}px`);
+            }
+            const sectionHeight = Math.max(innerHeight, contentHeight);
             stage.style.setProperty('--new-menu-height', sectionHeight + 'px');
             pinTop = innerHeight - sectionHeight;
         } else {
@@ -265,9 +278,14 @@
         stage.style.setProperty('--new-menu-pin-top', `${pinTop}px`);
         requestMenuRender();
     }
-    // 선택한 메뉴가 선명하게 유지되는 구간의 가운데로 스크롤한다.
+    // 고정 구간이 있을 때는 선택한 메뉴까지 스크롤하고, 없을 때는 바로 바꾼다.
     function moveToMenu(event) {
         const index = Number(event.currentTarget.dataset.newMenuGo);
+        if (reducedMotion.matches && smallScreen.matches) {
+            selectMenu(index);
+            requestMenuRender();
+            return;
+        }
         const start = stage.getBoundingClientRect().top + scrollY - pinTop;
         const offset = index * (holdDistance + transitionDistance) + holdDistance / 2;
         window.scrollTo({ top: start + offset, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
@@ -701,6 +719,7 @@
     let viewportHeight = 0;
     let rootSize = 16;
     let layoutScale = 1;
+    let closingHold = 0;
     let centeredTabletPath = false;
     let mobilePath = false;
 
@@ -708,6 +727,7 @@
     function resizeScene() {
         viewportWidth = section.clientWidth;
         viewportHeight = Math.min(window.innerHeight, section.clientHeight);
+        closingHold = parseFloat(getComputedStyle(section).getPropertyValue('--brand-story-hold')) || 0;
         rootSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
         mobilePath = matchMedia('(max-width: 480px)').matches;
         layoutScale = matchMedia('(max-width: 768px)').matches ? Math.min(1, inner.clientWidth / (75 * rootSize)) : 1;
@@ -764,7 +784,7 @@
         // 메인 배너의 위쪽 1/3이 사라질 때 시작하고 케이크 뒤에 도착하면 완료한다.
         const bannerRect = banner?.getBoundingClientRect();
         const entryOffset = bannerRect ? sectionRect.top - bannerRect.top - bannerRect.height / 3 : 0;
-        const distance = Math.max(section.clientHeight - viewportHeight + entryOffset, 1);
+        const distance = Math.max(section.clientHeight - closingHold - viewportHeight + entryOffset, 1);
         const targetProgress = THREE.MathUtils.clamp((entryOffset - sectionRect.top) / distance, 0, 1);
         const delta = THREE.MathUtils.clamp((time - previousTime) / 1000, 0, .05);
         previousTime = time;
