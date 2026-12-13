@@ -237,36 +237,20 @@
         // 화면 높이에 따른 축소를 보정해 왼쪽 정보 배치의 기준선을 일정하게 유지한다.
         const infoLeft = (contentScale - 1) * 37.5 * rootSize / Math.max(contentScale, .001);
         stage.style.setProperty('--new-menu-info-left', `${infoLeft}px`);
-        if (isTablet) {
-            stage.style.removeProperty('--new-menu-mobile-height');
-            stage.style.removeProperty('--new-menu-mobile-visual-limit');
-            const waveHeight = 1.6875 * rootSize;
+        // 문구와 버튼을 먼저 확보하고 남는 공간 안에서 사진 전체를 같은 비율로 조절한다.
+        if (isTablet || isMobile) {
             const inner = section.querySelector('.new-menu-inner');
             const visual = section.querySelector('.new-menu-visual');
-            // 글자와 번호 간격을 유지하고 남은 높이에 사진을 맞춰 상단 물결을 화면 안에 둔다.
-            const visualLimit = Math.max(8 * rootSize, innerHeight - (inner.offsetHeight - visual.offsetHeight) - rootSize);
-            stage.style.setProperty('--new-menu-tablet-visual-limit', `${visualLimit}px`);
-            const contentHeight = inner.offsetHeight;
-            const sectionHeight = Math.max(innerHeight, contentHeight) + waveHeight;
-            stage.style.setProperty('--new-menu-tablet-height', `${sectionHeight}px`);
-            pinTop = Math.min(0, innerHeight + waveHeight - sectionHeight);
-        } else if (isMobile) {
-            stage.style.removeProperty('--new-menu-tablet-height');
-            stage.style.removeProperty('--new-menu-tablet-visual-limit');
-            const waveHeight = rootSize;
-            const inner = section.querySelector('.new-menu-inner');
-            // 모바일 사진은 화면 높이로 축소하지 않고 시안 비율을 유지한다.
-            stage.style.removeProperty('--new-menu-mobile-visual-limit');
-            // 내용과 바닐라 배경의 높이를 같게 맞춰 위아래 여백이 동일하도록 한다.
-            const sectionHeight = Math.max(innerHeight + waveHeight, inner.offsetHeight);
-            stage.style.setProperty('--new-menu-mobile-height', `${sectionHeight}px`);
-            // 모바일에서는 위쪽 배경과 물결 및 제목이 잘리지 않도록 여백을 두고 고정한다.
-            pinTop = rootSize;
+            const available = innerHeight - (inner.offsetHeight - visual.offsetHeight);
+            stage.style.setProperty('--new-menu-wave', (isTablet ? 1.6875 : 1) * rootSize + 'px');
+            stage.style.setProperty('--new-menu-visual-limit', Math.max(8 * rootSize, available) + 'px');
+            const sectionHeight = Math.max(innerHeight, inner.offsetHeight);
+            stage.style.setProperty('--new-menu-height', sectionHeight + 'px');
+            pinTop = innerHeight - sectionHeight;
         } else {
-            stage.style.removeProperty('--new-menu-tablet-height');
-            stage.style.removeProperty('--new-menu-tablet-visual-limit');
-            stage.style.removeProperty('--new-menu-mobile-height');
-            stage.style.removeProperty('--new-menu-mobile-visual-limit');
+            stage.style.removeProperty('--new-menu-wave');
+            stage.style.removeProperty('--new-menu-height');
+            stage.style.removeProperty('--new-menu-visual-limit');
         }
         holdDistance = Math.max(innerHeight * .65, 480);
         transitionDistance = Math.max(innerHeight * .9, 640);
