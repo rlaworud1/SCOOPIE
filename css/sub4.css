@@ -292,7 +292,7 @@ body { overflow-x: clip; }
 }
 
 /* 브랜드 모바일 여백과 제목 */
-@media (max-width: 360px) {
+@media (max-width: 480px) {
     .brand-intro { padding-inline: 1.25rem; }
     .brand-story, .brand-joy, .brand-message { padding: 3rem 1.25rem; }
     .brand-story-copy h2, .brand-joy-title, .brand-joy-item h3 { font-size: 1.25rem; letter-spacing: 0; }
@@ -502,8 +502,8 @@ body { overflow-x: clip; }
     .responsive-subpage .brand-footer .footer-brand { grid-column: 1 / -1; width: 8rem; margin: 0; }
     .responsive-subpage .brand-footer .footer-brand p { margin-top: .25rem; font-size: .6375rem; line-height: .95625rem; }
     .responsive-subpage .brand-footer .footer-contact { grid-column: 1; width: auto; margin: 0; }
-    .brand-footer .footer-contact h2, .brand-footer .footer-social h2 { font-size: .625rem; line-height: .9375rem; }
-    .responsive-subpage .brand-footer .footer-contact p { margin-top: .375rem; font-size: .625rem; line-height: 1rem; white-space: nowrap; }
+    .brand-footer .footer-contact h2, .brand-footer .footer-social h2 { font-size: .75rem; line-height: 1.5; }
+    .responsive-subpage .brand-footer .footer-contact p { margin-top: .375rem; font-size: .75rem; line-height: 1.75; white-space: normal; overflow-wrap: anywhere; }
     .brand-footer .footer-email { text-decoration: underline; text-underline-offset: .125rem; }
     .responsive-subpage .brand-footer .footer-social { grid-column: 2; width: 5.8125rem; margin: 0; }
     .brand-footer .footer-social-links { gap: .8125rem; margin-top: .4375rem; }
@@ -511,9 +511,9 @@ body { overflow-x: clip; }
 
     /* 모바일 푸터 하단: 구분선·약관·저작권·탑 버튼 */
     .brand-footer .footer-bottom { margin-top: 1.1875rem; padding-top: 1.25rem; gap: .5rem; }
-    .responsive-subpage .brand-footer .footer-policy-links { gap: .5rem 1rem; font-size: .625rem; line-height: .9375rem; }
+    .responsive-subpage .brand-footer .footer-policy-links { gap: .5rem 1rem; font-size: .75rem; line-height: 1.5; }
     .brand-footer .footer-policy-links a { min-height: 0; }
-    .brand-footer .footer-copyright { margin-top: .75rem; font-size: .625rem; line-height: .9375rem; }
+    .brand-footer .footer-copyright { margin-top: .75rem; font-size: .75rem; line-height: 1.5; }
     .brand-footer .footer-scroll-top { width: 2.5rem; height: 2.5rem; min-width: 2.5rem; min-height: 2.5rem; }
 }
 

@@ -76,7 +76,7 @@ html.has-event-poster { overflow: hidden; padding-right: var(--event-scrollbar-w
 }
 
 /* 이벤트 목록 모바일 */
-@media (max-width: 360px) {
+@media (max-width: 480px) {
     .event-list { --event-stripe-width: 1rem; padding-inline: 1rem; }
     .event-list-heading h2 { font-size: 1.25rem; }
     .event-list-heading > p { font-size: .875rem; word-break: keep-all; }
@@ -111,13 +111,13 @@ html.has-event-poster { overflow: hidden; padding-right: var(--event-scrollbar-w
 }
 
 /* 이벤트 모바일 여백 */
-@media (max-width: 360px) {
+@media (max-width: 480px) {
     .event-list { padding: 3.5rem 1.25rem; }
     .event-list-grid { margin-top: 2.5rem; }
 }
 
 /* 이벤트 태블릿: PC 카드 비율과 2열 구성을 유지해 화면 폭에 맞춤 */
-@media (min-width: 361px) and (max-width: 768px) {
+@media (width > 480px) and (max-width: 768px) {
     .event-list-inner { width: min(100%, 41.25rem); max-width: none; container-type: inline-size; }
     .event-list-heading h2 { width: 33.9623cqw; min-width: 12rem; min-height: 5.6604cqw; padding: .9434cqw 1.8868cqw; font-size: clamp(.875rem, 2.5943cqw, 1.375rem); }
     .event-list-heading > p { margin-top: 1.4151cqw; font-size: clamp(.6875rem, 1.8868cqw, 1rem); }
@@ -134,7 +134,7 @@ html.has-event-poster { overflow: hidden; padding-right: var(--event-scrollbar-w
 }
 
 /* 이벤트 모바일: PC 카드 비율을 유지한 1열 배치와 1px 외곽선 */
-@media (max-width: 360px) {
+@media (max-width: 480px) {
     .event-list-inner { container-type: inline-size; }
     .event-list-heading h2 { width: min(100%, 10rem); min-height: 1.875rem; padding: .25rem .75rem; border-width: 1px; font-size: .8125rem; }
     .event-list-heading > p { max-width: 18rem; margin: .625rem auto 0; font-size: .625rem; line-height: 1.6; word-break: keep-all; text-wrap: balance; }
@@ -165,4 +165,15 @@ html.has-event-poster { overflow: hidden; padding-right: var(--event-scrollbar-w
 /* 좁은 PC 펼침 메뉴에서는 네 메뉴에 충분한 공간 확보 */
 @media (min-width: 769px) and (max-width: 1024px) {
     .header-promotions { display: none; }
+}
+
+/* 작은 화면의 이벤트 제목과 날짜, 설명 */
+@media (max-width: 768px) {
+    .event-list-heading h2 { width: min(100%, 14rem); font-size: 1rem; }
+    .event-list-heading > p, .event-card-description { font-size: .875rem; line-height: 1.6; word-break: keep-all; text-wrap: pretty; }
+    .event-card-info h3 { font-size: clamp(1rem, 5cqw, 1.125rem); word-break: keep-all; }
+    .event-card-date, .event-card-status { font-size: .8125rem; }
+}
+@media (480px < width <= 620px) {
+    .event-card-description br { display: none; }
 }

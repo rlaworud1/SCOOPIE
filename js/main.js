@@ -11,8 +11,8 @@
     // 위아래 여백을 남기며 기존 글자와 케이크의 상대 배치를 같은 비율로 조절한다.
     function fitBrandComposition() {
         const rootSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
-        const tablet = matchMedia('(min-width: 361px) and (max-width: 768px)').matches;
-        const mobile = matchMedia('(max-width: 360px)').matches;
+        const tablet = matchMedia('(width > 480px) and (max-width: 768px)').matches;
+        const mobile = matchMedia('(max-width: 480px)').matches;
         const baseHeight = (mobile ? 42.8125 : tablet ? 37.75 : 70.5) * rootSize;
         const innerWidth = section.querySelector('.brand-story-inner').clientWidth;
         const widthScale = matchMedia('(max-width: 768px)').matches ? Math.min(1, innerWidth / ((mobile ? 20 : tablet ? 41.25 : 75) * rootSize)) : 1;
@@ -42,14 +42,14 @@
     // 케이크가 고정된 뒤에도 로고는 스크롤을 따라 화면 위로 자연스럽게 지나간다.
     function updateMobileLogoPosition() {
         logoFrame = 0;
-        if (!matchMedia('(max-width: 360px)').matches) return;
+        if (!matchMedia('(max-width: 480px)').matches) return;
         const offset = Math.min(Math.max(0, scrollY - logoPinStart), logoExitDistance);
         section.style.setProperty('--brand-mobile-logo-offset', `${-offset / logoScale}px`);
     }
 
     // 모바일 로고의 스크롤 위치 갱신을 프레임당 한 번으로 묶는다.
     function requestMobileLogoPosition() {
-        if (matchMedia('(max-width: 360px)').matches && !logoFrame) logoFrame = requestAnimationFrame(updateMobileLogoPosition);
+        if (matchMedia('(max-width: 480px)').matches && !logoFrame) logoFrame = requestAnimationFrame(updateMobileLogoPosition);
     }
     addEventListener('resize', fitBrandComposition);
     addEventListener('scroll', requestMobileLogoPosition, { passive: true });
@@ -65,7 +65,7 @@
 
     // 각 상자의 실제 위치를 측정해 딸기 장식을 상자 위에 배치한다.
     function fitBrandMessageBoxes() {
-        if (!matchMedia('(min-width: 361px) and (max-width: 768px)').matches) return;
+        if (!matchMedia('(width > 480px) and (max-width: 768px)').matches) return;
         const berrySelectors = ['.brand-story-strawberry-first', '.brand-story-strawberry-second', '.brand-story-strawberry-third'];
         messages.forEach((message, index) => {
             const berry = document.querySelector(berrySelectors[index]);
@@ -117,8 +117,8 @@
 
     // 현재 섹션 크기에 맞춰 위아래 곡선과 가운데 면을 연결한다.
     function drawBackground() {
-        const mobile = matchMedia('(max-width: 360px)').matches;
-        const shapeScale = matchMedia('(min-width: 361px) and (max-width: 768px)').matches ? .6 : 1;
+        const mobile = matchMedia('(max-width: 480px)').matches;
+        const shapeScale = matchMedia('(width > 480px) and (max-width: 768px)').matches ? .6 : 1;
         const unit = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16 * shapeScale;
         const width = section.clientWidth;
         const height = section.clientHeight;
@@ -227,8 +227,8 @@
     function resizeMenu() {
         pinTop = 0;
         const rootSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
-        const isTablet = matchMedia('(min-width: 361px) and (max-width: 768px)').matches;
-        const isMobile = matchMedia('(max-width: 360px)').matches;
+        const isTablet = matchMedia('(width > 480px) and (max-width: 768px)').matches;
+        const isMobile = matchMedia('(max-width: 480px)').matches;
         const visibleHeight = Math.min(section.clientHeight, innerHeight);
         const contentScale = isTablet || isMobile
                 ? 1
@@ -397,7 +397,7 @@
     const gallery = document.querySelector('.sns-moments-gallery');
     if (!gallery) return;
     const tabletLayout = matchMedia('(max-width: 768px)');
-    const mobileLayout = matchMedia('(max-width: 360px)');
+    const mobileLayout = matchMedia('(max-width: 480px)');
     const columns = [...gallery.querySelectorAll('.sns-moments-column')];
     const originals = columns.map((column) => [...column.children]);
 
@@ -719,7 +719,7 @@
         viewportWidth = section.clientWidth;
         viewportHeight = Math.min(window.innerHeight, section.clientHeight);
         rootSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
-        mobilePath = matchMedia('(max-width: 360px)').matches;
+        mobilePath = matchMedia('(max-width: 480px)').matches;
         layoutScale = matchMedia('(max-width: 768px)').matches ? Math.min(1, inner.clientWidth / (75 * rootSize)) : 1;
         if (mobilePath) layoutScale = inner.clientWidth / (20 * rootSize) * .36;
         const pathUnit = rootSize * layoutScale;
@@ -732,7 +732,7 @@
         camera.updateProjectionMatrix();
 
         // 화면별 상자 배치에 맞춘 경로를 만든 뒤 케이크 뒤쪽으로 연결한다.
-        centeredTabletPath = matchMedia('(min-width: 361px) and (max-width: 768px)').matches;
+        centeredTabletPath = matchMedia('(width > 480px) and (max-width: 768px)').matches;
         if (mobilePath) {
             // 모바일 시안의 딸기 표식 중심을 따라 중앙·오른쪽·왼쪽·케이크 위로 이동한다.
             const unit = inner.clientWidth / 320;

@@ -33,7 +33,7 @@
         observer?.disconnect();
         revealRows.clear();
         const isTablet = window.matchMedia('(max-width: 768px)').matches;
-        const isMobile = window.matchMedia('(max-width: 360px)').matches;
+        const isMobile = window.matchMedia('(max-width: 480px)').matches;
         const columns = isGoods ? (isMobile ? 2 : 3) : (isMobile ? 2 : (isTablet ? 3 : 4));
         const indexes = new Map();
         const gridRows = new Map();
@@ -85,14 +85,14 @@
     });
     reducedMotion.addEventListener('change', prepareProductReveal);
     window.matchMedia('(max-width: 768px)').addEventListener('change', prepareProductReveal);
-    window.matchMedia('(max-width: 360px)').addEventListener('change', prepareProductReveal);
+    window.matchMedia('(max-width: 480px)').addEventListener('change', prepareProductReveal);
     section.addEventListener('shop:panel-show', prepareProductReveal);
     selectCategory('all');
     });
 })();
 
 /* 샵 상품 상세 팝업 */
-// 모든 상품 이미지와 픽업 버튼에 딸기 생크림 케이크 팝업을 연결한다.
+// 모든 메뉴 상품 이미지에 딸기 생크림 케이크 팝업을 연결한다.
 (() => {
     const dialog = document.querySelector('#shop-product-dialog');
     const list = document.querySelector('#shop-product-list');
@@ -111,9 +111,9 @@
         document.documentElement.classList.add('has-shop-dialog');
     }
 
-    // 이미지 또는 목록의 픽업 버튼을 클릭하면 공통 팝업을 연다.
+    // 메뉴 상품 이미지를 클릭하면 공통 팝업을 연다.
     function handleProductClick(event) {
-        const trigger = event.target.closest('.shop-product-image, .shop-product-pickup');
+        const trigger = event.target.closest('.shop-product-image');
         if (!trigger || !list.contains(trigger)) return;
         openProduct(trigger);
     }
@@ -219,7 +219,7 @@
     if (!panel) return;
     const titles = [...panel.querySelectorAll('.goods-heading h3')];
     const compact = window.matchMedia('(max-width: 768px)');
-    const mobile = window.matchMedia('(max-width: 360px)');
+    const mobile = window.matchMedia('(max-width: 480px)');
 
     // 폰트가 적용된 문장 폭을 기준으로 각 상자의 너비를 갱신한다.
     function updateTitleWidths() {

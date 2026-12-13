@@ -4,7 +4,7 @@
     <!-- 페이지 기본 설정 -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SCOOPIE</title>
+    <title>SCOOPIE │ SHOP</title>
     <!-- 공통 및 서브1 스타일 -->
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/common.css?v=20261209-menu-line1">
@@ -17,7 +17,7 @@
     <!-- 헤더 -->
     <header class="site-header" data-header>
         <!-- 헤더 가입 안내 -->
-        <a class="header-notice" href="signup.html">
+        <a class="header-notice" role="link" aria-disabled="true">
             첫 만남을 더 달콤하게! 회원가입하고 10% 할인 쿠폰 받기 <span aria-hidden="true">➜</span>
         </a>
 
@@ -38,8 +38,8 @@
                 <button class="header-icon" type="button" aria-label="검색 열기" aria-expanded="false" aria-controls="header-search" data-search-toggle>
                     <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="11.5" cy="11.5" r="8.5"/><path d="m18 18 6.5 6.5"/></svg>
                 </button>
-                <a class="header-icon header-account" href="login.html" aria-label="마이페이지"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="8" r="4"/><path d="M8 24v-2a6 6 0 0 1 12 0v2"/></svg></a>
-                <a class="header-icon" href="cart.html" aria-label="장바구니"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 3h3l3.1 14.2a2 2 0 0 0 2 1.6h10.4a2 2 0 0 0 1.9-1.4L25 8H6"/><circle class="header-cart-dot" cx="10" cy="24" r="1.6"/><circle class="header-cart-dot" cx="21" cy="24" r="1.6"/></svg></a>
+                <a class="header-icon header-account" role="link" aria-disabled="true" aria-label="마이페이지"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="8" r="4"/><path d="M8 24v-2a6 6 0 0 1 12 0v2"/></svg></a>
+                <a class="header-icon" role="link" aria-disabled="true" aria-label="장바구니"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 3h3l3.1 14.2a2 2 0 0 0 2 1.6h10.4a2 2 0 0 0 1.9-1.4L25 8H6"/><circle class="header-cart-dot" cx="10" cy="24" r="1.6"/><circle class="header-cart-dot" cx="21" cy="24" r="1.6"/></svg></a>
             </div>
         </div>
 
@@ -68,11 +68,11 @@
                             </div>
                         </nav>
                         <div class="header-promotions">
-                            <a class="header-promotion" href="sub1.html#menu"><div class="header-promotion-image"><img src="img/main/header_new.png" alt="새롭게 출시한 케이크 3종" width="180" height="121"></div><span>신메뉴 3종 출시</span></a>
-                            <a class="header-promotion" href="sub1.html#goods"><div class="header-promotion-image"><img src="img/main/header_goods.png" alt="다양한 색상의 SCOOPIE 캐릭터 인형" width="180" height="121"></div><span>SCOOPIE 굿즈 온라인 선공개!</span></a>
+                            <a class="header-promotion" href="sub1.html#menu"><div class="header-promotion-image"><img loading="lazy" src="img/main/header_new.png" alt="새롭게 출시한 케이크 3종" width="180" height="121"></div><span>신메뉴 3종 출시</span></a>
+                            <a class="header-promotion" href="sub1.html#goods"><div class="header-promotion-image"><img loading="lazy" src="img/main/header_goods.png" alt="다양한 색상의 SCOOPIE 캐릭터 인형" width="180" height="121"></div><span>SCOOPIE 굿즈 온라인 선공개!</span></a>
                         </div>
                         <!-- 태블릿과 모바일 전체 메뉴 계정 링크 -->
-                        <div class="header-mobile-account"><a href="login.html">로그인</a><span aria-hidden="true">/</span><a href="signup.html">회원가입</a></div>
+                        <div class="header-mobile-account"><a role="link" aria-disabled="true">로그인</a><span aria-hidden="true">/</span><a role="link" aria-disabled="true">회원가입</a></div>
                     </div>
                 </div>
             </div>
@@ -122,7 +122,7 @@
                             <h3 id="product-CH_Choco">체리 초코 케이크</h3>
                             <p lang="en">Cherry Chocolate Cake</p>
                         </div>
-                        <button class="shop-product-pickup" type="button" data-product="CH_Choco" aria-label="체리 초코 케이크 픽업">PICK UP</button>
+                        <button class="shop-product-pickup" type="button" aria-disabled="true" tabindex="-1" data-product="CH_Choco" aria-label="체리 초코 케이크 픽업">PICK UP</button>
                     </article>
                 </li>
                 <li class="shop-product" data-category="cake">
@@ -132,7 +132,7 @@
                             <h3 id="product-SB_Matcha">딸기 말차 밀푀유</h3>
                             <p lang="en">Strawberry Matcha Mille-Feuille</p>
                         </div>
-                        <button class="shop-product-pickup" type="button" data-product="SB_Matcha" aria-label="딸기 말차 밀푀유 픽업">PICK UP</button>
+                        <button class="shop-product-pickup" type="button" aria-disabled="true" tabindex="-1" data-product="SB_Matcha" aria-label="딸기 말차 밀푀유 픽업">PICK UP</button>
                     </article>
                 </li>
                 <li class="shop-product" data-category="cake">
@@ -142,7 +142,7 @@
                             <h3 id="product-Fig_Cream">무화과 생크림 케이크</h3>
                             <p lang="en">Fig Cream Cake</p>
                         </div>
-                        <button class="shop-product-pickup" type="button" data-product="Fig_Cream" aria-label="무화과 생크림 케이크 픽업">PICK UP</button>
+                        <button class="shop-product-pickup" type="button" aria-disabled="true" tabindex="-1" data-product="Fig_Cream" aria-label="무화과 생크림 케이크 픽업">PICK UP</button>
                     </article>
                 </li>
                 <li class="shop-product" data-category="cake">
@@ -152,7 +152,7 @@
                             <h3 id="product-SB_Cream">딸기 생크림 케이크</h3>
                             <p lang="en">Strawberry Cream Cake</p>
                         </div>
-                        <button class="shop-product-pickup" type="button" data-product="SB_Cream" aria-label="딸기 생크림 케이크 픽업">PICK UP</button>
+                        <button class="shop-product-pickup" type="button" aria-disabled="true" tabindex="-1" data-product="SB_Cream" aria-label="딸기 생크림 케이크 픽업">PICK UP</button>
                     </article>
                 </li>
                 <li class="shop-product" data-category="cake">
@@ -162,7 +162,7 @@
                             <h3 id="product-SB_Choco">딸기 초코 케이크</h3>
                             <p lang="en">Strawberry Chocolate Cake</p>
                         </div>
-                        <button class="shop-product-pickup" type="button" data-product="SB_Choco" aria-label="딸기 초코 케이크 픽업">PICK UP</button>
+                        <button class="shop-product-pickup" type="button" aria-disabled="true" tabindex="-1" data-product="SB_Choco" aria-label="딸기 초코 케이크 픽업">PICK UP</button>
                     </article>
                 </li>
                 <li class="shop-product" data-category="cake">
@@ -172,7 +172,7 @@
                             <h3 id="product-SB_Gateau">딸기 가토 쇼콜라</h3>
                             <p lang="en">Strawberry Gâteau au Chocolat</p>
                         </div>
-                        <button class="shop-product-pickup" type="button" data-product="SB_Gateau" aria-label="딸기 가토 쇼콜라 픽업">PICK UP</button>
+                        <button class="shop-product-pickup" type="button" aria-disabled="true" tabindex="-1" data-product="SB_Gateau" aria-label="딸기 가토 쇼콜라 픽업">PICK UP</button>
                     </article>
                 </li>
                 <li class="shop-product" data-category="cake">
@@ -182,7 +182,7 @@
                             <h3 id="product-SB_Basque">딸기 바스크 치즈케이크</h3>
                             <p lang="en">Strawberry Basque Cheesecake</p>
                         </div>
-                        <button class="shop-product-pickup" type="button" data-product="SB_Basque" aria-label="딸기 바스크 치즈케이크 픽업">PICK UP</button>
+                        <button class="shop-product-pickup" type="button" aria-disabled="true" tabindex="-1" data-product="SB_Basque" aria-label="딸기 바스크 치즈케이크 픽업">PICK UP</button>
                     </article>
                 </li>
                 <li class="shop-product" data-category="cake">
@@ -192,7 +192,7 @@
                             <h3 id="product-SB_Crepe">딸기 크레이프</h3>
                             <p lang="en">Strawberry Crepe</p>
                         </div>
-                        <button class="shop-product-pickup" type="button" data-product="SB_Crepe" aria-label="딸기 크레이프 픽업">PICK UP</button>
+                        <button class="shop-product-pickup" type="button" aria-disabled="true" tabindex="-1" data-product="SB_Crepe" aria-label="딸기 크레이프 픽업">PICK UP</button>
                     </article>
                 </li>
                 <li class="shop-product" data-category="cake">
@@ -202,7 +202,7 @@
                             <h3 id="product-SB_Tiramisu">딸기 티라미수</h3>
                             <p lang="en">Strawberry Tiramisu</p>
                         </div>
-                        <button class="shop-product-pickup" type="button" data-product="SB_Tiramisu" aria-label="딸기 티라미수 픽업">PICK UP</button>
+                        <button class="shop-product-pickup" type="button" aria-disabled="true" tabindex="-1" data-product="SB_Tiramisu" aria-label="딸기 티라미수 픽업">PICK UP</button>
                     </article>
                 </li>
                 <li class="shop-product" data-category="cake">
@@ -212,7 +212,7 @@
                             <h3 id="product-RB_Cheese">라즈베리 치즈케이크</h3>
                             <p lang="en">Raspberry Cheesecake</p>
                         </div>
-                        <button class="shop-product-pickup" type="button" data-product="RB_Cheese" aria-label="라즈베리 치즈케이크 픽업">PICK UP</button>
+                        <button class="shop-product-pickup" type="button" aria-disabled="true" tabindex="-1" data-product="RB_Cheese" aria-label="라즈베리 치즈케이크 픽업">PICK UP</button>
                     </article>
                 </li>
                 <li class="shop-product" data-category="cake">
@@ -222,7 +222,7 @@
                             <h3 id="product-RB_Pistachio">라즈베리 피스타치오 케이크</h3>
                             <p lang="en">Raspberry Pistachio Cake</p>
                         </div>
-                        <button class="shop-product-pickup" type="button" data-product="RB_Pistachio" aria-label="라즈베리 피스타치오 케이크 픽업">PICK UP</button>
+                        <button class="shop-product-pickup" type="button" aria-disabled="true" tabindex="-1" data-product="RB_Pistachio" aria-label="라즈베리 피스타치오 케이크 픽업">PICK UP</button>
                     </article>
                 </li>
                 <li class="shop-product" data-category="cake">
@@ -232,7 +232,7 @@
                             <h3 id="product-RV">레드벨벳 케이크</h3>
                             <p lang="en">Red Velvet Cake</p>
                         </div>
-                        <button class="shop-product-pickup" type="button" data-product="RV" aria-label="레드벨벳 케이크 픽업">PICK UP</button>
+                        <button class="shop-product-pickup" type="button" aria-disabled="true" tabindex="-1" data-product="RV" aria-label="레드벨벳 케이크 픽업">PICK UP</button>
                     </article>
                 </li>
                 <li class="shop-product" data-category="cake">
@@ -242,7 +242,7 @@
                             <h3 id="product-BB_Cream">블루베리 생크림 케이크</h3>
                             <p lang="en">Blueberry Cream Cake</p>
                         </div>
-                        <button class="shop-product-pickup" type="button" data-product="BB_Cream" aria-label="블루베리 생크림 케이크 픽업">PICK UP</button>
+                        <button class="shop-product-pickup" type="button" aria-disabled="true" tabindex="-1" data-product="BB_Cream" aria-label="블루베리 생크림 케이크 픽업">PICK UP</button>
                     </article>
                 </li>
                 <li class="shop-product" data-category="cake">
@@ -252,7 +252,7 @@
                             <h3 id="product-CH_Cream">체리 생크림 케이크</h3>
                             <p lang="en">Cherry Cream Cake</p>
                         </div>
-                        <button class="shop-product-pickup" type="button" data-product="CH_Cream" aria-label="체리 생크림 케이크 픽업">PICK UP</button>
+                        <button class="shop-product-pickup" type="button" aria-disabled="true" tabindex="-1" data-product="CH_Cream" aria-label="체리 생크림 케이크 픽업">PICK UP</button>
                     </article>
                 </li>
                 <li class="shop-product" data-category="cake">
@@ -262,7 +262,7 @@
                             <h3 id="product-GF_Tart">자몽 타르트</h3>
                             <p lang="en">Grapefruit Tart</p>
                         </div>
-                        <button class="shop-product-pickup" type="button" data-product="GF_Tart" aria-label="자몽 타르트 픽업">PICK UP</button>
+                        <button class="shop-product-pickup" type="button" aria-disabled="true" tabindex="-1" data-product="GF_Tart" aria-label="자몽 타르트 픽업">PICK UP</button>
                     </article>
                 </li>
                 <li class="shop-product" data-category="cake">
@@ -272,7 +272,7 @@
                             <h3 id="product-PC_Tart">복숭아 요거트 타르트</h3>
                             <p lang="en">Peach Yogurt Tart</p>
                         </div>
-                        <button class="shop-product-pickup" type="button" data-product="PC_Tart" aria-label="복숭아 요거트 타르트 픽업">PICK UP</button>
+                        <button class="shop-product-pickup" type="button" aria-disabled="true" tabindex="-1" data-product="PC_Tart" aria-label="복숭아 요거트 타르트 픽업">PICK UP</button>
                     </article>
                 </li>
                 <li class="shop-product" data-category="drink">
@@ -282,7 +282,7 @@
                             <h3 id="product-americano">아메리카노</h3>
                             <p lang="en">Americano</p>
                         </div>
-                        <button class="shop-product-pickup" type="button" data-product="americano" aria-label="아메리카노 픽업">PICK UP</button>
+                        <button class="shop-product-pickup" type="button" aria-disabled="true" tabindex="-1" data-product="americano" aria-label="아메리카노 픽업">PICK UP</button>
                     </article>
                 </li>
                 <li class="shop-product" data-category="drink">
@@ -292,7 +292,7 @@
                             <h3 id="product-latte">카페라떼</h3>
                             <p lang="en">Caffè Latte</p>
                         </div>
-                        <button class="shop-product-pickup" type="button" data-product="latte" aria-label="카페라떼 픽업">PICK UP</button>
+                        <button class="shop-product-pickup" type="button" aria-disabled="true" tabindex="-1" data-product="latte" aria-label="카페라떼 픽업">PICK UP</button>
                     </article>
                 </li>
                 <li class="shop-product" data-category="drink">
@@ -302,7 +302,7 @@
                             <h3 id="product-vanilla">바닐라라떼</h3>
                             <p lang="en">Vanilla Latte</p>
                         </div>
-                        <button class="shop-product-pickup" type="button" data-product="vanilla" aria-label="바닐라라떼 픽업">PICK UP</button>
+                        <button class="shop-product-pickup" type="button" aria-disabled="true" tabindex="-1" data-product="vanilla" aria-label="바닐라라떼 픽업">PICK UP</button>
                     </article>
                 </li>
                 <li class="shop-product" data-category="drink">
@@ -312,7 +312,7 @@
                             <h3 id="product-caramel">카라멜 마끼아또</h3>
                             <p lang="en">Caramel Macchiato</p>
                         </div>
-                        <button class="shop-product-pickup" type="button" data-product="caramel" aria-label="카라멜 마끼아또 픽업">PICK UP</button>
+                        <button class="shop-product-pickup" type="button" aria-disabled="true" tabindex="-1" data-product="caramel" aria-label="카라멜 마끼아또 픽업">PICK UP</button>
                     </article>
                 </li>
                 <li class="shop-product" data-category="drink">
@@ -322,7 +322,7 @@
                             <h3 id="product-dolce">돌체라떼</h3>
                             <p lang="en">Dolce Latte</p>
                         </div>
-                        <button class="shop-product-pickup" type="button" data-product="dolce" aria-label="돌체라떼 픽업">PICK UP</button>
+                        <button class="shop-product-pickup" type="button" aria-disabled="true" tabindex="-1" data-product="dolce" aria-label="돌체라떼 픽업">PICK UP</button>
                     </article>
                 </li>
                 <li class="shop-product" data-category="drink">
@@ -332,7 +332,7 @@
                             <h3 id="product-mocha">카페모카</h3>
                             <p lang="en">Caffè Mocha</p>
                         </div>
-                        <button class="shop-product-pickup" type="button" data-product="mocha" aria-label="카페모카 픽업">PICK UP</button>
+                        <button class="shop-product-pickup" type="button" aria-disabled="true" tabindex="-1" data-product="mocha" aria-label="카페모카 픽업">PICK UP</button>
                     </article>
                 </li>
                 <li class="shop-product" data-category="drink">
@@ -342,7 +342,7 @@
                             <h3 id="product-coldbrew">콜드브루</h3>
                             <p lang="en">Cold Brew</p>
                         </div>
-                        <button class="shop-product-pickup" type="button" data-product="coldbrew" aria-label="콜드브루 픽업">PICK UP</button>
+                        <button class="shop-product-pickup" type="button" aria-disabled="true" tabindex="-1" data-product="coldbrew" aria-label="콜드브루 픽업">PICK UP</button>
                     </article>
                 </li>
                 <li class="shop-product" data-category="drink">
@@ -352,7 +352,7 @@
                             <h3 id="product-einspanner">아인슈페너</h3>
                             <p lang="en">Einspänner</p>
                         </div>
-                        <button class="shop-product-pickup" type="button" data-product="einspanner" aria-label="아인슈페너 픽업">PICK UP</button>
+                        <button class="shop-product-pickup" type="button" aria-disabled="true" tabindex="-1" data-product="einspanner" aria-label="아인슈페너 픽업">PICK UP</button>
                     </article>
                 </li>
                 <li class="shop-product" data-category="drink">
@@ -362,7 +362,7 @@
                             <h3 id="product-choco">초코라떼</h3>
                             <p lang="en">Chocolate Latte</p>
                         </div>
-                        <button class="shop-product-pickup" type="button" data-product="choco" aria-label="초코라떼 픽업">PICK UP</button>
+                        <button class="shop-product-pickup" type="button" aria-disabled="true" tabindex="-1" data-product="choco" aria-label="초코라떼 픽업">PICK UP</button>
                     </article>
                 </li>
                 <li class="shop-product" data-category="drink">
@@ -372,7 +372,7 @@
                             <h3 id="product-matcha">말차라떼</h3>
                             <p lang="en">Matcha Latte</p>
                         </div>
-                        <button class="shop-product-pickup" type="button" data-product="matcha" aria-label="말차라떼 픽업">PICK UP</button>
+                        <button class="shop-product-pickup" type="button" aria-disabled="true" tabindex="-1" data-product="matcha" aria-label="말차라떼 픽업">PICK UP</button>
                     </article>
                 </li>
                 <li class="shop-product" data-category="drink">
@@ -382,7 +382,7 @@
                             <h3 id="product-strawberry">딸기라떼</h3>
                             <p lang="en">Strawberry Latte</p>
                         </div>
-                        <button class="shop-product-pickup" type="button" data-product="strawberry" aria-label="딸기라떼 픽업">PICK UP</button>
+                        <button class="shop-product-pickup" type="button" aria-disabled="true" tabindex="-1" data-product="strawberry" aria-label="딸기라떼 픽업">PICK UP</button>
                     </article>
                 </li>
                 <li class="shop-product" data-category="drink">
@@ -392,7 +392,7 @@
                             <h3 id="product-peach">복숭아 아이스티</h3>
                             <p lang="en">Peach Iced Tea</p>
                         </div>
-                        <button class="shop-product-pickup" type="button" data-product="peach" aria-label="복숭아 아이스티 픽업">PICK UP</button>
+                        <button class="shop-product-pickup" type="button" aria-disabled="true" tabindex="-1" data-product="peach" aria-label="복숭아 아이스티 픽업">PICK UP</button>
                     </article>
                 </li>
                 <li class="shop-product" data-category="drink">
@@ -402,7 +402,7 @@
                             <h3 id="product-lemon">레몬 에이드</h3>
                             <p lang="en">Lemon Ade</p>
                         </div>
-                        <button class="shop-product-pickup" type="button" data-product="lemon" aria-label="레몬 에이드 픽업">PICK UP</button>
+                        <button class="shop-product-pickup" type="button" aria-disabled="true" tabindex="-1" data-product="lemon" aria-label="레몬 에이드 픽업">PICK UP</button>
                     </article>
                 </li>
                 <li class="shop-product" data-category="drink">
@@ -412,7 +412,7 @@
                             <h3 id="product-grape">청포도 에이드</h3>
                             <p lang="en">Green Grape Ade</p>
                         </div>
-                        <button class="shop-product-pickup" type="button" data-product="grape" aria-label="청포도 에이드 픽업">PICK UP</button>
+                        <button class="shop-product-pickup" type="button" aria-disabled="true" tabindex="-1" data-product="grape" aria-label="청포도 에이드 픽업">PICK UP</button>
                     </article>
                 </li>
                 <li class="shop-product" data-category="drink">
@@ -422,7 +422,7 @@
                             <h3 id="product-grapefruit">자몽 에이드</h3>
                             <p lang="en">Grapefruit Ade</p>
                         </div>
-                        <button class="shop-product-pickup" type="button" data-product="grapefruit" aria-label="자몽 에이드 픽업">PICK UP</button>
+                        <button class="shop-product-pickup" type="button" aria-disabled="true" tabindex="-1" data-product="grapefruit" aria-label="자몽 에이드 픽업">PICK UP</button>
                     </article>
                 </li>
                 <li class="shop-product" data-category="drink">
@@ -432,7 +432,7 @@
                             <h3 id="product-cherry">체리 에이드</h3>
                             <p lang="en">Cherry Ade</p>
                         </div>
-                        <button class="shop-product-pickup" type="button" data-product="cherry" aria-label="체리 에이드 픽업">PICK UP</button>
+                        <button class="shop-product-pickup" type="button" aria-disabled="true" tabindex="-1" data-product="cherry" aria-label="체리 에이드 픽업">PICK UP</button>
                     </article>
                 </li>
                 <li class="shop-product" data-category="drink">
@@ -442,7 +442,7 @@
                             <h3 id="product-peppermint">페퍼민트</h3>
                             <p lang="en">Peppermint Tea</p>
                         </div>
-                        <button class="shop-product-pickup" type="button" data-product="peppermint" aria-label="페퍼민트 픽업">PICK UP</button>
+                        <button class="shop-product-pickup" type="button" aria-disabled="true" tabindex="-1" data-product="peppermint" aria-label="페퍼민트 픽업">PICK UP</button>
                     </article>
                 </li>
                 <li class="shop-product" data-category="drink">
@@ -452,7 +452,7 @@
                             <h3 id="product-chamomile">캐모마일</h3>
                             <p lang="en">Chamomile Tea</p>
                         </div>
-                        <button class="shop-product-pickup" type="button" data-product="chamomile" aria-label="캐모마일 픽업">PICK UP</button>
+                        <button class="shop-product-pickup" type="button" aria-disabled="true" tabindex="-1" data-product="chamomile" aria-label="캐모마일 픽업">PICK UP</button>
                     </article>
                 </li>
                 <li class="shop-product" data-category="drink">
@@ -462,7 +462,7 @@
                             <h3 id="product-earlgrey">얼그레이</h3>
                             <p lang="en">Earl Grey Tea</p>
                         </div>
-                        <button class="shop-product-pickup" type="button" data-product="earlgrey" aria-label="얼그레이 픽업">PICK UP</button>
+                        <button class="shop-product-pickup" type="button" aria-disabled="true" tabindex="-1" data-product="earlgrey" aria-label="얼그레이 픽업">PICK UP</button>
                     </article>
                 </li>
                 <li class="shop-product" data-category="drink">
@@ -472,7 +472,7 @@
                             <h3 id="product-hibiscus">히비스커스</h3>
                             <p lang="en">Hibiscus Tea</p>
                         </div>
-                        <button class="shop-product-pickup" type="button" data-product="hibiscus" aria-label="히비스커스 픽업">PICK UP</button>
+                        <button class="shop-product-pickup" type="button" aria-disabled="true" tabindex="-1" data-product="hibiscus" aria-label="히비스커스 픽업">PICK UP</button>
                     </article>
                 </li>
                 </ul>
@@ -497,7 +497,7 @@
                                     <p lang="en">SCOOPIE Plush Keyring</p>
                                     <p class="goods-price">₩12000</p>
                                 </div>
-                                <button class="goods-cart" type="button" data-goods-cart="gs_cream" aria-label="SCOOPIE 인형 키링_크림 장바구니 담기" lang="en">Add to Cart</button>
+                                <button class="goods-cart" type="button" aria-disabled="true" tabindex="-1" data-goods-cart="gs_cream" aria-label="SCOOPIE 인형 키링_크림 장바구니 담기" lang="en">Add to Cart</button>
                             </article>
                         </li>
                         <li class="shop-product goods-product">
@@ -508,7 +508,7 @@
                                     <p lang="en">SCOOPIE Plush Keyring</p>
                                     <p class="goods-price">₩12000</p>
                                 </div>
-                                <button class="goods-cart" type="button" data-goods-cart="gs_strawberry" aria-label="SCOOPIE 인형 키링_딸기 장바구니 담기" lang="en">Add to Cart</button>
+                                <button class="goods-cart" type="button" aria-disabled="true" tabindex="-1" data-goods-cart="gs_strawberry" aria-label="SCOOPIE 인형 키링_딸기 장바구니 담기" lang="en">Add to Cart</button>
                             </article>
                         </li>
                         <li class="shop-product goods-product">
@@ -519,7 +519,7 @@
                                     <p lang="en">SCOOPIE Plush Keyring</p>
                                     <p class="goods-price">₩12000</p>
                                 </div>
-                                <button class="goods-cart" type="button" data-goods-cart="gs_choco" aria-label="SCOOPIE 인형 키링_초코 장바구니 담기" lang="en">Add to Cart</button>
+                                <button class="goods-cart" type="button" aria-disabled="true" tabindex="-1" data-goods-cart="gs_choco" aria-label="SCOOPIE 인형 키링_초코 장바구니 담기" lang="en">Add to Cart</button>
                             </article>
                         </li>
                         <li class="shop-product goods-product">
@@ -530,7 +530,7 @@
                                     <p lang="en">SCOOPIE Plush Keyring</p>
                                     <p class="goods-price">₩12000</p>
                                 </div>
-                                <button class="goods-cart" type="button" data-goods-cart="gs_matcha" aria-label="SCOOPIE 인형 키링_말차 장바구니 담기" lang="en">Add to Cart</button>
+                                <button class="goods-cart" type="button" aria-disabled="true" tabindex="-1" data-goods-cart="gs_matcha" aria-label="SCOOPIE 인형 키링_말차 장바구니 담기" lang="en">Add to Cart</button>
                             </article>
                         </li>
                         <li class="shop-product goods-product">
@@ -541,7 +541,7 @@
                                     <p lang="en">SCOOPIE Plush Keyring</p>
                                     <p class="goods-price">₩12000</p>
                                 </div>
-                                <button class="goods-cart" type="button" data-goods-cart="gs_blueberry" aria-label="SCOOPIE 인형 키링_블루베리 장바구니 담기" lang="en">Add to Cart</button>
+                                <button class="goods-cart" type="button" aria-disabled="true" tabindex="-1" data-goods-cart="gs_blueberry" aria-label="SCOOPIE 인형 키링_블루베리 장바구니 담기" lang="en">Add to Cart</button>
                             </article>
                         </li>
                         <li class="shop-product goods-product">
@@ -552,7 +552,7 @@
                                     <p lang="en">SCOOPIE Plush Keyring</p>
                                     <p class="goods-price">₩12000</p>
                                 </div>
-                                <button class="goods-cart" type="button" data-goods-cart="gs_cheese" aria-label="SCOOPIE 인형 키링_치즈 장바구니 담기" lang="en">Add to Cart</button>
+                                <button class="goods-cart" type="button" aria-disabled="true" tabindex="-1" data-goods-cart="gs_cheese" aria-label="SCOOPIE 인형 키링_치즈 장바구니 담기" lang="en">Add to Cart</button>
                             </article>
                         </li>
                         <li class="shop-product goods-product">
@@ -563,7 +563,7 @@
                                     <p lang="en">SCOOPIE Cake Plush Keyring</p>
                                     <p class="goods-price">₩12000</p>
                                 </div>
-                                <button class="goods-cart" type="button" data-goods-cart="gs_cake" aria-label="SCOOPIE 케이크 인형 키링 장바구니 담기" lang="en">Add to Cart</button>
+                                <button class="goods-cart" type="button" aria-disabled="true" tabindex="-1" data-goods-cart="gs_cake" aria-label="SCOOPIE 케이크 인형 키링 장바구니 담기" lang="en">Add to Cart</button>
                             </article>
                         </li>
                         <li class="shop-product goods-product">
@@ -574,7 +574,7 @@
                                     <p lang="en">SCOOPIE Face Keyring</p>
                                     <p class="goods-price">₩12000</p>
                                 </div>
-                                <button class="goods-cart" type="button" data-goods-cart="gs_face" aria-label="SCOOPIE 얼굴 키링 장바구니 담기" lang="en">Add to Cart</button>
+                                <button class="goods-cart" type="button" aria-disabled="true" tabindex="-1" data-goods-cart="gs_face" aria-label="SCOOPIE 얼굴 키링 장바구니 담기" lang="en">Add to Cart</button>
                             </article>
                         </li>
                         <li class="shop-product goods-product">
@@ -585,7 +585,7 @@
                                     <p lang="en">SCOOPIE Magnet Set</p>
                                     <p class="goods-price">₩12000</p>
                                 </div>
-                                <button class="goods-cart" type="button" data-goods-cart="gs_magnet" aria-label="SCOOPIE 마그넷 세트 장바구니 담기" lang="en">Add to Cart</button>
+                                <button class="goods-cart" type="button" aria-disabled="true" tabindex="-1" data-goods-cart="gs_magnet" aria-label="SCOOPIE 마그넷 세트 장바구니 담기" lang="en">Add to Cart</button>
                             </article>
                         </li>
                         <li class="shop-product goods-product">
@@ -596,7 +596,7 @@
                                     <p lang="en">SCOOPIE Strawberry Pouch</p>
                                     <p class="goods-price">₩12000</p>
                                 </div>
-                                <button class="goods-cart" type="button" data-goods-cart="gs_sb_pouch" aria-label="SCOOPIE 파우치_딸기 장바구니 담기" lang="en">Add to Cart</button>
+                                <button class="goods-cart" type="button" aria-disabled="true" tabindex="-1" data-goods-cart="gs_sb_pouch" aria-label="SCOOPIE 파우치_딸기 장바구니 담기" lang="en">Add to Cart</button>
                             </article>
                         </li>
                         <li class="shop-product goods-product">
@@ -607,7 +607,7 @@
                                     <p lang="en">SCOOPIE Chocolate Pouch</p>
                                     <p class="goods-price">₩12000</p>
                                 </div>
-                                <button class="goods-cart" type="button" data-goods-cart="gs_ch_pouch" aria-label="SCOOPIE 파우치_초코 장바구니 담기" lang="en">Add to Cart</button>
+                                <button class="goods-cart" type="button" aria-disabled="true" tabindex="-1" data-goods-cart="gs_ch_pouch" aria-label="SCOOPIE 파우치_초코 장바구니 담기" lang="en">Add to Cart</button>
                             </article>
                         </li>
                     </ul>
@@ -627,7 +627,7 @@
                                     <p lang="en">SCOOPIE Ribbon Plate</p>
                                     <p class="goods-price">₩12000</p>
                                 </div>
-                                <button class="goods-cart" type="button" data-goods-cart="tw_ribbon" aria-label="SCOOPIE 리본 접시 장바구니 담기" lang="en">Add to Cart</button>
+                                <button class="goods-cart" type="button" aria-disabled="true" tabindex="-1" data-goods-cart="tw_ribbon" aria-label="SCOOPIE 리본 접시 장바구니 담기" lang="en">Add to Cart</button>
                             </article>
                         </li>
                         <li class="shop-product goods-product">
@@ -638,7 +638,7 @@
                                     <p lang="en">SCOOPIE Heart Plate</p>
                                     <p class="goods-price">₩12000</p>
                                 </div>
-                                <button class="goods-cart" type="button" data-goods-cart="tw_heart" aria-label="SCOOPIE 하트 접시 장바구니 담기" lang="en">Add to Cart</button>
+                                <button class="goods-cart" type="button" aria-disabled="true" tabindex="-1" data-goods-cart="tw_heart" aria-label="SCOOPIE 하트 접시 장바구니 담기" lang="en">Add to Cart</button>
                             </article>
                         </li>
                         <li class="shop-product goods-product">
@@ -649,7 +649,7 @@
                                     <p lang="en">SCOOPIE Dessert Bowl</p>
                                     <p class="goods-price">₩12000</p>
                                 </div>
-                                <button class="goods-cart" type="button" data-goods-cart="tw_bowl" aria-label="SCOOPIE 디저트 볼 장바구니 담기" lang="en">Add to Cart</button>
+                                <button class="goods-cart" type="button" aria-disabled="true" tabindex="-1" data-goods-cart="tw_bowl" aria-label="SCOOPIE 디저트 볼 장바구니 담기" lang="en">Add to Cart</button>
                             </article>
                         </li>
                         <li class="shop-product goods-product">
@@ -660,7 +660,7 @@
                                     <p lang="en">SCOOPIE Cutlery Set</p>
                                     <p class="goods-price">₩12000</p>
                                 </div>
-                                <button class="goods-cart" type="button" data-goods-cart="tw_cutlery" aria-label="SCOOPIE 커트러리 세트 장바구니 담기" lang="en">Add to Cart</button>
+                                <button class="goods-cart" type="button" aria-disabled="true" tabindex="-1" data-goods-cart="tw_cutlery" aria-label="SCOOPIE 커트러리 세트 장바구니 담기" lang="en">Add to Cart</button>
                             </article>
                         </li>
                         <li class="shop-product goods-product">
@@ -671,7 +671,7 @@
                                     <p lang="en">SCOOPIE Muddler Set</p>
                                     <p class="goods-price">₩12000</p>
                                 </div>
-                                <button class="goods-cart" type="button" data-goods-cart="tw_muddler" aria-label="SCOOPIE 머들러 세트 장바구니 담기" lang="en">Add to Cart</button>
+                                <button class="goods-cart" type="button" aria-disabled="true" tabindex="-1" data-goods-cart="tw_muddler" aria-label="SCOOPIE 머들러 세트 장바구니 담기" lang="en">Add to Cart</button>
                             </article>
                         </li>
                         <li class="shop-product goods-product">
@@ -682,7 +682,7 @@
                                     <p lang="en">SCOOPIE Ribbon Mug</p>
                                     <p class="goods-price">₩12000</p>
                                 </div>
-                                <button class="goods-cart" type="button" data-goods-cart="tw_mug" aria-label="SCOOPIE 리본 머그 장바구니 담기" lang="en">Add to Cart</button>
+                                <button class="goods-cart" type="button" aria-disabled="true" tabindex="-1" data-goods-cart="tw_mug" aria-label="SCOOPIE 리본 머그 장바구니 담기" lang="en">Add to Cart</button>
                             </article>
                         </li>
                         <li class="shop-product goods-product">
@@ -693,7 +693,7 @@
                                     <p lang="en">SCOOPIE Glass</p>
                                     <p class="goods-price">₩12000</p>
                                 </div>
-                                <button class="goods-cart" type="button" data-goods-cart="tw_glass" aria-label="SCOOPIE 유리컵 장바구니 담기" lang="en">Add to Cart</button>
+                                <button class="goods-cart" type="button" aria-disabled="true" tabindex="-1" data-goods-cart="tw_glass" aria-label="SCOOPIE 유리컵 장바구니 담기" lang="en">Add to Cart</button>
                             </article>
                         </li>
                         <li class="shop-product goods-product">
@@ -704,7 +704,7 @@
                                     <p lang="en">SCOOPIE Strawberry Coaster</p>
                                     <p class="goods-price">₩12000</p>
                                 </div>
-                                <button class="goods-cart" type="button" data-goods-cart="tw_strawberry" aria-label="SCOOPIE 컵받침_딸기 장바구니 담기" lang="en">Add to Cart</button>
+                                <button class="goods-cart" type="button" aria-disabled="true" tabindex="-1" data-goods-cart="tw_strawberry" aria-label="SCOOPIE 컵받침_딸기 장바구니 담기" lang="en">Add to Cart</button>
                             </article>
                         </li>
                         <li class="shop-product goods-product">
@@ -715,7 +715,7 @@
                                     <p lang="en">SCOOPIE Cherry Coaster</p>
                                     <p class="goods-price">₩12000</p>
                                 </div>
-                                <button class="goods-cart" type="button" data-goods-cart="tw_cherry" aria-label="SCOOPIE 컵받침_체리 장바구니 담기" lang="en">Add to Cart</button>
+                                <button class="goods-cart" type="button" aria-disabled="true" tabindex="-1" data-goods-cart="tw_cherry" aria-label="SCOOPIE 컵받침_체리 장바구니 담기" lang="en">Add to Cart</button>
                             </article>
                         </li>
                     </ul>
@@ -740,7 +740,7 @@
                     <p class="shop-detail-price" data-detail-price>₩ 12,000</p>
                     <button class="shop-detail-nutrition-toggle" type="button" aria-expanded="false" aria-controls="shop-detail-nutrition">영양정보</button>
                 </div>
-                <button class="shop-detail-pickup" type="button">PICK UP</button>
+                <button class="shop-detail-pickup" type="button" aria-disabled="true" tabindex="-1">PICK UP</button>
                 <!-- 상품 영양정보 -->
                 <div class="shop-detail-nutrition-reveal" id="shop-detail-nutrition">
                     <div class="shop-detail-nutrition-clip">
@@ -780,8 +780,8 @@
                 <div class="footer-social">
                     <h2 lang="en">FOLLOW US</h2>
                     <div class="footer-social-links">
-                        <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="인스타그램 새 창으로 열기"><img src="img/shop/footer_insta.png" alt="" width="40" height="40" loading="lazy"></a>
-                        <a href="https://pf.kakao.com/" target="_blank" rel="noopener" aria-label="카카오톡 채널 새 창으로 열기"><img src="img/shop/footer_kakao.png" alt="" width="40" height="40" loading="lazy"></a>
+                        <a role="link" aria-disabled="true" aria-label="인스타그램"><img src="img/shop/footer_insta.png" alt="" width="40" height="40" loading="lazy"></a>
+                        <a role="link" aria-disabled="true" aria-label="카카오톡 채널"><img src="img/shop/footer_kakao.png" alt="" width="40" height="40" loading="lazy"></a>
                     </div>
                 </div>
             </div>
@@ -791,9 +791,9 @@
                 <!-- 푸터 약관과 저작권 -->
                 <div class="footer-legal">
                     <nav class="footer-policy-links" aria-label="약관 및 사업자 정보">
-                        <a class="footer-terms" href="terms.html">이용약관</a>
-                        <a href="privacy.html">개인정보처리방침</a>
-                        <a href="business-info.html">사업자 정보</a>
+                        <a class="footer-terms" role="link" aria-disabled="true">이용약관</a>
+                        <a role="link" aria-disabled="true">개인정보처리방침</a>
+                        <a role="link" aria-disabled="true">사업자 정보</a>
                     </nav>
                     <p class="footer-copyright" lang="en">© SCOOPIE. All rights reserved.</p>
                 </div>
