@@ -1,15 +1,10 @@
 /* 브랜드 소개 고정 구도 화면 맞춤 */
-// 영어 문구와 케이크 전체를 화면 안에 맞추고 신메뉴가 올라오기 전 온전히 보여준다.
+// 모든 화면에서 케이크를 중앙에 고정한 채 신메뉴가 덮도록 구도를 맞춘다.
 (() => {
     const section = document.querySelector('.brand-story');
     if (!section) return;
-    let letteringFrame = 0;
-    let letteringPinStart = 0;
-    let letteringExitDistance = 0;
-    let letteringPinDelay = 0;
-    let letteringScale = 1;
 
-    // 위아래 여백을 남기며 기존 글자와 케이크의 상대 배치를 같은 비율로 조절한다.
+    // 구도의 축소 비율을 계산하고 화면별 케이크 고정 위치를 맞춘다.
     function fitBrandComposition() {
         const rootSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
         const tablet = matchMedia('(width > 480px) and (max-width: 768px)').matches;
@@ -21,46 +16,32 @@
         const height = mobile ? baseHeight * widthScale : Math.min(baseHeight * widthScale, Math.max(1, innerHeight - 8 * rootSize));
         section.style.setProperty('--brand-tablet-scale', tablet ? widthScale : 1);
         section.style.setProperty('--brand-mobile-scale', mobile ? widthScale : 1);
-        // 모바일에서는 케이크를 중앙에 두고 슬로건과 로고가 함께 지나갈 여유를 확보한다.
+        // 케이크 위치를 측정하기 전에 이번 화면의 축소 비율을 반영한다.
+        section.style.setProperty('--brand-scene-scale', height / baseHeight);
         const cake = section.querySelector('.brand-story-cake');
-        const sceneTop = mobile
-            ? Math.max(rootSize, innerHeight / 2 - (cake.offsetTop + cake.offsetHeight / 2) * height / baseHeight)
-            : Math.max(rootSize, (innerHeight - height) / 2 - (tablet ? 0 : 2 * rootSize));
-        if (mobile) {
-            letteringScale = height / baseHeight;
+        // 작은 화면도 마지막 고정 화면에서 로고가 위로 벗어나고 케이크만 남도록 간격을 확보한다.
+        section.style.removeProperty('--brand-small-cake-top');
+        if (mobile || tablet) {
             const logo = section.querySelector('.brand-story-wordmark');
+            const scale = height / baseHeight;
+            const cakeTop = logo.offsetTop + logo.offsetHeight + (innerHeight / 2 + rootSize) / scale - cake.offsetHeight / 2;
+            section.style.setProperty('--brand-small-cake-top', `${Math.max(cake.offsetTop, cakeTop)}px`);
+        }
+        // PC와 동일하게 케이크 중심을 화면 중앙에 고정한다.
+        const sceneTop = innerHeight / 2 - (cake.offsetTop + cake.offsetHeight / 2) * height / baseHeight;
+        if (mobile || tablet) {
+            // 중앙에 고정된 뒤에도 신메뉴가 화면 아래에서 올라올 스크롤 거리를 확보한다.
             const stageTop = section.querySelector('.brand-story-cake-stage').offsetTop;
-            letteringExitDistance = Math.max(0, sceneTop + (logo.offsetTop + logo.offsetHeight) * letteringScale + rootSize);
-            letteringPinStart = section.getBoundingClientRect().top + scrollY + stageTop - sceneTop;
-            const basePinDelay = Math.max(0, sceneTop) + 2 * rootSize;
-            const closingHold = parseFloat(getComputedStyle(section).getPropertyValue('--brand-story-hold')) || 0;
-            letteringPinDelay = basePinDelay + closingHold;
-            const stageHeight = stageTop - sceneTop + innerHeight + basePinDelay + letteringExitDistance;
-            section.style.setProperty('--brand-mobile-height', `${Math.max(1740 * widthScale, stageHeight)}px`);
+            const stageHeight = stageTop - sceneTop + innerHeight;
+            section.style.setProperty(mobile ? '--brand-mobile-height' : '--brand-tablet-height', `${Math.max((mobile ? 1740 : 1765) * widthScale, stageHeight)}px`);
         } else {
             section.style.removeProperty('--brand-mobile-height');
-            section.style.removeProperty('--brand-mobile-lettering-offset');
+            section.style.removeProperty('--brand-tablet-height');
         }
         section.style.setProperty('--brand-scene-height', `${height}px`);
         section.style.setProperty('--brand-scene-top', `${sceneTop}px`);
-        section.style.setProperty('--brand-scene-scale', height / baseHeight);
-        updateMobileLetteringPosition();
-    }
-
-    // 케이크가 고정된 뒤 슬로건과 로고를 함께 위로 이동한다.
-    function updateMobileLetteringPosition() {
-        letteringFrame = 0;
-        if (!matchMedia('(max-width: 480px)').matches) return;
-        const offset = Math.min(Math.max(0, scrollY - letteringPinStart - letteringPinDelay), letteringExitDistance);
-        section.style.setProperty('--brand-mobile-lettering-offset', `${-offset / letteringScale}px`);
-    }
-
-    // 모바일 레터링 위치는 프레임당 한 번 갱신한다.
-    function requestMobileLetteringPosition() {
-        if (matchMedia('(max-width: 480px)').matches && !letteringFrame) letteringFrame = requestAnimationFrame(updateMobileLetteringPosition);
     }
     addEventListener('resize', fitBrandComposition);
-    addEventListener('scroll', requestMobileLetteringPosition, { passive: true });
     document.fonts.ready.then(fitBrandComposition);
     fitBrandComposition();
 })();
@@ -253,23 +234,32 @@
         if (isTablet || isMobile) {
             const inner = section.querySelector('.new-menu-inner');
             const visual = section.querySelector('.new-menu-visual');
-            const available = innerHeight - (inner.offsetHeight - visual.offsetHeight);
+            // 태블릿은 글씨 크기를 유지하고 접시와 양옆 사진만 남은 높이에 맞춘다.
+            if (isTablet) stage.style.setProperty('--new-menu-visual-limit', 28.5 * rootSize + 'px');
+            const bottomPadding = parseFloat(getComputedStyle(inner).paddingBottom);
+            const available = innerHeight - (inner.offsetHeight - visual.offsetHeight) + (isTablet ? bottomPadding - 1.25 * rootSize : 0);
             stage.style.setProperty('--new-menu-wave', (isTablet ? 1.6875 : 1) * rootSize + 'px');
             stage.style.setProperty('--new-menu-visual-limit', Math.max(8 * rootSize, available) + 'px');
             const contentHeight = inner.offsetHeight;
+            // 버튼 아래 여유를 맞추되 긴 화면에서도 전체 내용은 최대 32px까지만 내린다.
+            const tabletOffset = isTablet ? Math.min(2 * rootSize, Math.max(0, innerHeight - 1.25 * rootSize - contentHeight + bottomPadding)) : 0;
+            stage.style.setProperty('--new-menu-tablet-offset', tabletOffset + 'px');
             if (isMobile) {
                 // 제목·사진·상품 정보 사이 두 곳과 버튼 위에 남는 높이를 나눈다.
                 const spareHeight = Math.max(0, innerHeight - contentHeight - 2.5 * rootSize);
                 const gap = Math.min(2 * rootSize, spareHeight / 3);
                 if (gap > 0) stage.style.setProperty('--new-menu-mobile-gap', `${gap}px`);
             }
-            const sectionHeight = Math.max(innerHeight, contentHeight);
+            // 화면 높이를 채우고 하단 물결은 추가 높이로 화면 아래에 둔다.
+            const sectionHeight = Math.max(innerHeight, contentHeight + tabletOffset);
             stage.style.setProperty('--new-menu-height', sectionHeight + 'px');
-            pinTop = innerHeight - sectionHeight;
+            // 태블릿 상단 물결이 화면 밖으로 밀려나지 않도록 위쪽을 기준으로 고정한다.
+            pinTop = isTablet ? 0 : innerHeight - sectionHeight;
         } else {
             stage.style.removeProperty('--new-menu-wave');
             stage.style.removeProperty('--new-menu-height');
             stage.style.removeProperty('--new-menu-visual-limit');
+            stage.style.removeProperty('--new-menu-tablet-offset');
         }
         holdDistance = Math.max(innerHeight * .65, 480);
         transitionDistance = Math.max(innerHeight * .9, 640);
@@ -800,8 +790,10 @@
         const hidingX = centeredTabletPath || mobilePath ? innerRect.left + innerRect.width / 2 : cakeRect.left + cakeRect.width / 2;
         const strawberryX = THREE.MathUtils.lerp(innerRect.left + pathPoint.x, hidingX, hidingProgress);
         const strawberryY = THREE.MathUtils.lerp(innerRect.top + pathPoint.y, cakeRect.top + cakeRect.height * .55, hidingProgress);
+        // PC 딸기만 20% 줄이고 케이크에 닿는 판정에도 같은 크기를 반영한다.
+        const strawberrySize = 12.5 * rootSize * layoutScale * (matchMedia('(min-width: 769px)').matches ? .8 : 1);
         // 투명 여백을 제외한 케이크 윗부분에 닿기 전까지 문구와 로고보다 앞에 둔다.
-        const behindCake = hidingProgress > 0 && strawberryY + 6.25 * rootSize * layoutScale >= cakeRect.top + cakeRect.height * .17;
+        const behindCake = hidingProgress > 0 && strawberryY + strawberrySize / 2 >= cakeRect.top + cakeRect.height * .17;
         section.classList.toggle('is-strawberry-behind-cake', behindCake);
         strawberryGroup.position.set(
             strawberryX - canvasRect.left - viewportWidth / 2,
@@ -810,7 +802,7 @@
         );
         updateStrawberryRotation(currentProgress);
         const depthScale = 1 - THREE.MathUtils.smoothstep(currentProgress, .75, 1) * .12;
-        strawberryGroup.scale.setScalar(12.5 * rootSize * layoutScale * depthScale);
+        strawberryGroup.scale.setScalar(strawberrySize * depthScale);
         // 케이크 뒤에 완전히 들어간 딸기가 이후 스크롤에서 다시 드러나지 않게 한다.
         strawberryGroup.visible = currentProgress < (mobilePath ? .98 : .95);
         renderer.render(scene, camera);

@@ -335,12 +335,16 @@
     height: auto;
 }
 
-/* PC 고정 구도의 축소 비율을 보정해 케이크만 화면에서 100px 아래로 이동 */
+/* PC 딸기 20% 축소 및 로고 아래 케이크 간격 2.2배 확대 */
 @media (min-width: 769px) {
+    /* 케이크의 실제 화면 이동량만큼 높이를 늘려 아래 섹션도 함께 이동 */
+    .brand-story { --brand-story-height: calc(152.625rem + 3.85135rem * var(--brand-scene-scale, 1) + 120px); }
+    .brand-story-strawberry { scale: .8; }
     .brand-story-title { font-size: 4.5rem; }
     .brand-story-wordmark { left: 25.625rem; width: 23.75rem; }
     .brand-story-cake {
-        top: calc(20.5rem + 100px / var(--brand-scene-scale, 1));
+        /* 로고 하단 17.29054rem을 기준으로 기존 여백과 화면상 100px 간격을 함께 확대 */
+        top: calc(24.35135rem + 220px / var(--brand-scene-scale, 1));
         left: 11rem;
         width: 53rem;
     }
@@ -917,7 +921,7 @@
     .new-menu-shape path { stroke-width: .1875rem; }
 
     /* 태블릿 브랜드 소개 시안: 660px 대지 안의 상자와 중앙 레터링 및 케이크 */
-    .brand-story { --brand-story-height: calc(110.3125rem * var(--brand-tablet-scale, 1)); }
+    .brand-story { --brand-story-height: var(--brand-tablet-height, calc(110.3125rem * var(--brand-tablet-scale, 1))); }
     .brand-story-inner { container-type: inline-size; }
     .brand-story-message { right: auto; max-width: none; min-height: 8.7879cqw; height: auto; padding: .5rem; font-size: clamp(.8125rem, 3.3333cqw, 1.375rem); letter-spacing: .06em; line-height: 1.5; white-space: normal; transform: none; }
     .brand-story-message-first { top: 20.7576cqw; left: 0; width: 60.6061%; }
@@ -927,15 +931,16 @@
     .brand-story-composition { width: 41.25rem; height: 39.5rem; margin-left: -20.625rem; }
     .brand-story-title { top: .375rem; left: 0; width: 100%; font-size: 2.25rem; line-height: 3rem; -webkit-text-stroke-width: .3125rem; }
     .brand-story-wordmark { top: 6rem; left: 13.625rem; width: 14rem; }
-    .brand-story-cake { top: 12rem; left: 6.875rem; width: 27.5rem; }
+    /* 마지막에는 로고가 화면 위로 지나가고 케이크만 중앙에 남는 간격 */
+    .brand-story-cake { top: var(--brand-small-cake-top, 12rem); left: 6.875rem; width: 27.5rem; }
     .brand-story-strawberry-first, .brand-story-strawberry-second, .brand-story-strawberry-third { left: var(--tablet-berry-x); top: var(--tablet-berry-y); }
     .brand-story-strawberry-first { left: calc(50% - 3.25rem); }
     .brand-story-strawberry-fourth { left: calc(50% - 3.25rem); }
 
     /* 태블릿 신메뉴 시안: 660px 대지의 중앙 접시와 양옆 사진 및 하단 설명 */
     .has-menu-transitions .new-menu-inner {
-        /* 짧은 화면에서는 접시를 줄이기 전에 섹션 여백부터 줄인다. */
-        --new-menu-tablet-spacing: clamp(0rem, calc(100svh - 58rem), 9rem);
+        /* 화면 높이가 달라도 제목·접시·설명 사이의 기본 비율은 유지 */
+        --new-menu-tablet-spacing: 0rem;
         /* 600px 안팎에서는 요소 사이 간격을 조금 더 확보한다. */
         --new-menu-small-tablet-gap: clamp(0rem, calc((43.75rem - 100vw) * .08), .5rem);
         position: relative;
@@ -945,9 +950,11 @@
         width: var(--page-width);
         height: auto;
         margin-inline: auto;
-        padding-block: calc(3.6rem + var(--new-menu-tablet-spacing) * .35)
-            calc(1.9rem + var(--new-menu-tablet-spacing) * .4556);
+        margin-top: var(--new-menu-tablet-offset, 0px);
+        padding-block: calc(3.3rem + var(--new-menu-tablet-spacing) * .21)
+            calc(2.25rem + var(--new-menu-tablet-spacing) * .2278);
         transform: none;
+        transform-origin: center top;
     }
     .new-menu-heading { grid-area: 1 / 1; padding: 0; color: var(--color-chocolate-brown); }
     .new-menu-title { font-size: clamp(1.125rem, 3.6364cqw, 1.5rem); }
@@ -1128,8 +1135,8 @@
     /* 모바일 브랜드 소개 시안: 상자 세 개와 두 줄 문구 및 중앙 케이크 */
     .brand-story { --brand-story-height: var(--brand-mobile-height, calc(108.75rem * var(--brand-mobile-scale, 1))); }
     .brand-story-inner { container-type: normal; }
-    /* 모바일 소개 문구가 움직이는 딸기보다 앞에 오도록 배치 */
-    .brand-story-message { z-index: 5; }
+    /* 모바일도 딸기가 소개 문구 앞을 지나가도록 배치 */
+    .brand-story-message { z-index: 2; }
     .brand-story-message { right: auto; height: auto; min-height: calc(2.375rem * var(--brand-mobile-scale, 1)); padding: .375rem; border-width: 1px; font-size: clamp(.75rem, calc(.9375rem * var(--brand-mobile-scale, 1)), .9375rem); letter-spacing: .03em; line-height: 1.5; }
     .brand-story-message-first { top: calc(9.125rem * var(--brand-mobile-scale, 1)); left: 7.5%; width: 85%; }
     .brand-story-message-second { top: calc(30.25rem * var(--brand-mobile-scale, 1)); left: 10.3125%; width: 79.6875%; }
@@ -1138,13 +1145,13 @@
     .brand-story-composition { width: 20rem; height: 32rem; margin-left: -10rem; }
     .brand-story-title { top: 0; left: .5rem; width: 19rem; font-size: 2rem; line-height: 2.75rem; white-space: normal; -webkit-text-stroke-width: .25rem; }
     .brand-story-wordmark { top: 9rem; left: 3.4375rem; width: 13.125rem; }
-    .brand-story-title, .brand-story-wordmark { transform: translateY(var(--brand-mobile-lettering-offset, 0px)); }
     .brand-story-wordmark-text { display: none; }
     .brand-story-wordmark-mobile { display: block; width: 100%; height: auto; }
     /* 모바일 브랜드 문구와 PNG 로고 및 케이크는 첫 상자부터 스크롤 진입 시 등장 */
     .brand-scroll-reveal { opacity: 0; translate: 0 1.25rem; transition: opacity .9s ease, translate .9s ease; }
     .brand-scroll-reveal.is-revealed { opacity: 1; translate: 0 0; }
-    .brand-story-cake { top: 14.5rem; left: 1.25rem; width: 17.5rem; }
+    /* 화면 높이에 맞춰 로고와 케이크 사이 간격 확보 */
+    .brand-story-cake { top: var(--brand-small-cake-top, 14.5rem); left: 1.25rem; width: 17.5rem; }
     /* 시안 딸기는 경로 표식이므로 정적 대체 화면에서도 한 개만 표시 */
     .brand-story-strawberry { display: none; }
     .brand-story-strawberry-first { display: block; top: calc(2.1875rem * var(--brand-mobile-scale, 1)); left: 40%; width: 20%; }
@@ -1381,5 +1388,21 @@
     .has-menu-transitions .new-menu { align-items: start; }
 }
 @media (480px < width <= 768px) {
+    /* 위 여백은 유지하고 아래 물결은 고정 화면 아래에 배치 */
+    .has-menu-transitions .new-menu { align-items: start; }
     .new-menu-more { margin-top: calc(1rem + var(--new-menu-tablet-spacing, 0rem) / 9 + var(--new-menu-small-tablet-gap, 0rem) * .75); }
+}
+
+/* 낮은 태블릿 신메뉴: 글씨 가독성을 유지하고 사진과 내부 간격으로 높이를 조절 */
+@media (480px < width <= 768px) and (max-height: 760px) {
+    .has-menu-transitions .new-menu-inner { padding-block: 3rem 1rem; }
+    .new-menu-title { font-size: 1.25rem; }
+    .new-menu-subtitle { font-size: .875rem; }
+    .new-menu-visual { margin-top: .5rem; }
+    .new-menu-info { margin-top: .25rem; row-gap: 0; }
+    .new-menu-pagination button { height: 2rem; }
+    .new-menu-product-name { font-size: 1.125rem; }
+    .new-menu-product-english { font-size: .875rem; }
+    .new-menu-description { margin-top: .75rem; font-size: .8125rem; line-height: 1.5; }
+    .new-menu-more { margin-top: .75rem; }
 }
