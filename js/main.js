@@ -624,6 +624,9 @@
     track.addEventListener('transitionend', (event) => {
         if (event.target === track && event.propertyName === 'transform') finishTransition();
     });
+    // 좌우 버튼을 누르면 인접한 배너로 이동하고 끝에서는 처음과 마지막을 연결한다.
+    banner.querySelector('[data-banner-prev]')?.addEventListener('click', () => moveSlide(-1));
+    banner.querySelector('[data-banner-next]')?.addEventListener('click', () => moveSlide(1));
     dots.forEach((dot, index) => {
         dot.addEventListener('click', () => {
             const activeIndex = (position - 1 + count) % count;

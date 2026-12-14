@@ -53,8 +53,9 @@
 
 .main-banner-eyebrow {
     color: var(--color-strawberry);
+    font-family: "HS Jandari", "Hada Round", sans-serif;
     font-size: .875rem;
-    font-weight: 700;
+    font-weight: 400;
     letter-spacing: .25em;
     line-height: 1.5;
 }
@@ -97,6 +98,11 @@
 .main-banner a:focus-visible,
 .main-banner button:focus-visible { outline: 2px solid var(--color-strawberry); outline-offset: 4px; }
 
+/* 메인 배너 좌우 가장자리: 화살표 없이 클릭과 터치로 이동 */
+.main-banner-side { position: absolute; inset-block: 0; z-index: 3; width: 10%; min-width: 2.75rem; border: 0; background: transparent; cursor: pointer; }
+.main-banner-side-prev { left: 0; }
+.main-banner-side-next { right: 0; }
+
 /* 메인 배너 페이지 표시 */
 .main-banner-pagination {
     position: absolute;
@@ -104,20 +110,28 @@
     bottom: 2rem;
     display: flex;
     align-items: center;
-    gap: .25rem;
+    gap: 4px;
     transform: translateX(-50%);
 }
 
-.main-banner-dot { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; }
+/* 배너 동그라미 간격은 약 30% 줄이고 정수 크기로 원의 렌더링을 통일 */
+.main-banner-dot { display: grid; place-items: center; width: 27px; height: 40px; }
 .main-banner-dot::before {
-    width: .75rem;
-    height: .75rem;
-    border: 1.5px solid var(--color-text-body);
+    display: block;
+    box-sizing: border-box;
+    width: 6px;
+    height: 6px;
+    aspect-ratio: 1;
+    border: 1px solid var(--color-text-body);
     border-radius: 50%;
+    background: transparent;
     transition: background-color .2s ease;
     content: "";
 }
 .main-banner-dot[aria-current="true"]::before { background: var(--color-text-body); }
+
+/* 태블릿 전용 배너 문구는 해당 화면에서만 표시 */
+.main-banner-tablet-content { display: none; }
 
 /* 메인 배너 모션 접근성 */
 @media (prefers-reduced-motion: reduce) {
@@ -834,7 +848,6 @@
     .main-banner-description { font-size: .875rem; margin-top: .75rem; }
     .main-banner-link { margin-top: 1rem; }
     .main-banner-pagination { z-index: 2; bottom: .75rem; }
-    .main-banner-dot::before { width: .375rem; height: .375rem; border-width: 1px; }
 
     /* 태블릿 브랜드 소개 */
     .brand-story { --brand-story-height: calc(78rem + var(--brand-scene-height)); }
@@ -1351,7 +1364,6 @@
 
 /* 휴대폰과 태블릿의 배너 및 콘텐츠 버튼 */
 @media (max-width: 768px) {
-    .main-banner-dot { width: 2.5rem; height: 2.5rem; }
     .main-banner-link, .events-more, .store-guide-more, .new-menu-more, .menu-catalog-more { min-height: 2.5rem; }
     .main-banner-description { font-size: .875rem; word-break: keep-all; text-wrap: pretty; }
     .main-banner-pagination { bottom: .5rem; }
@@ -1405,4 +1417,58 @@
     .new-menu-product-english { font-size: .875rem; }
     .new-menu-description { margin-top: .75rem; font-size: .8125rem; line-height: 1.5; }
     .new-menu-more { margin-top: .75rem; }
+}
+
+/* 태블릿·모바일 메인 배너: 같은 이미지와 상단 중앙 문구 사용 */
+@media (max-width: 768px) {
+    .main-banner { container-type: inline-size; border-bottom: 1rem solid var(--color-chocolate-brown); }
+    .main-banner-viewport { height: auto; aspect-ratio: 768 / 760; }
+    .main-banner-track, .main-banner-slide { height: 100%; }
+    .main-banner-slide picture { display: block; position: absolute; inset: 0; }
+    .main-banner .main-banner-image { object-fit: cover; object-position: center; }
+    .main-banner-slide::after { content: none; }
+    /* 픽업·쇼케이스 배너의 문구 뒤에 같은 분홍 그라데이션 적용 */
+    .main-banner-slide-pickup::after,
+    .main-banner-slide-cake::after {
+        z-index: 0;
+        background: linear-gradient(to bottom, var(--color-light-pink) 0%, var(--color-light-pink) 22%, transparent 48%);
+        content: "";
+    }
+    .main-banner .main-banner-content:not(.main-banner-tablet-content) { display: none; }
+    .main-banner .main-banner-tablet-content {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        width: 100%;
+        height: 100%;
+        padding: 9.1146cqw 1.25rem 0;
+        text-align: center;
+    }
+    .main-banner-tablet-content .main-banner-eyebrow { font-size: clamp(.6875rem, 1.6927cqw, .8125rem); letter-spacing: .25em; line-height: 1.5; }
+    .main-banner-tablet-content .main-banner-title { width: 100%; max-width: none; margin-top: .5rem; font-family: "HS Jandari", "Hada Round", sans-serif; font-size: clamp(1.125rem, 3.125cqw, 1.5rem); font-weight: 400; letter-spacing: .05em; line-height: 1.2; }
+    .main-banner-tablet-content .main-banner-subtitle { margin-top: .375rem; font-size: clamp(.875rem, 2.34375cqw, 1.125rem); letter-spacing: .025em; line-height: 1.5; }
+    .main-banner-tablet-content .main-banner-description { margin-top: 1rem; font-size: clamp(.75rem, 1.8229cqw, .875rem); letter-spacing: .025em; line-height: 1.5; text-wrap: initial; }
+    .main-banner-tablet-content .main-banner-description br { display: initial; }
+    .main-banner-tablet-content .main-banner-link { min-height: 2.5rem; gap: .375rem; margin-top: .5rem; font-size: clamp(.75rem, 1.8229cqw, .875rem); letter-spacing: .05em; text-decoration: none; transition: color .2s ease; }
+    .main-banner-pagination { bottom: .25rem; }
+}
+
+/* 모바일 메인 배너 시안: 360 × 390 사진과 하단 크림색 그라데이션 위 왼쪽 문구 */
+@media (max-width: 480px) {
+    .main-banner-viewport { height: auto; aspect-ratio: 360 / 390; }
+    .main-banner-slide { background: var(--color-vanilla); }
+    .main-banner-slide picture { top: 0; }
+    .main-banner .main-banner-slide::after { z-index: 0; background: linear-gradient(to bottom, transparent 45%, color-mix(in srgb, var(--color-vanilla) 80%, transparent) 72%, var(--color-vanilla) 94%); content: ""; }
+    .main-banner .main-banner-tablet-content { align-items: flex-start; justify-content: flex-end; padding: 0 clamp(1.25rem, 5.5556cqw, 1.625rem) 1.25rem; text-align: left; }
+    .main-banner-tablet-content .main-banner-eyebrow { font-size: clamp(.625rem, 3.3333cqw, .875rem); letter-spacing: .12em; }
+    .main-banner-tablet-content .main-banner-title { margin-top: .25rem; font-size: clamp(1.125rem, 6.1111cqw, 1.625rem); letter-spacing: -.025em; }
+    .main-banner-slide-house .main-banner-title { font-size: clamp(1rem, 5cqw, 1.25rem); }
+    .main-banner-tablet-content .main-banner-subtitle { margin-top: .25rem; font-size: clamp(.8125rem, 3.8889cqw, 1.0625rem); }
+    .main-banner-tablet-content .main-banner-description { display: none; }
+    .main-banner-tablet-content .main-banner-link { min-height: 1.75rem; margin-top: .5rem; font-size: clamp(.75rem, 3.3333cqw, .875rem); }
+    /* 시안은 하단 문구를 중심으로 구성하고 좌우 이동은 사진 영역에서 유지 */
+    .main-banner-pagination { display: none; }
+    .main-banner-side { inset-block-end: 42%; }
 }

@@ -115,9 +115,10 @@
             <div class="main-banner-viewport">
                 <div class="main-banner-track">
                     <!-- 메인 배너 픽업 이벤트 -->
-                    <article class="main-banner-slide" role="group" aria-roledescription="슬라이드" aria-label="1 / 4: 온라인 픽업 이벤트">
+                    <article class="main-banner-slide main-banner-slide-pickup" role="group" aria-roledescription="슬라이드" aria-label="1 / 4: 온라인 픽업 이벤트">
                         <picture>
-                            <source media="(max-width: 768px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==">
+                            <source media="(max-width: 480px)" srcset="img/main/banner_mobile_01.jpg">
+                            <source media="(max-width: 768px)" srcset="img/main/banner_tablet_01.jpg">
                             <img class="main-banner-image" src="img/main/banner_01.jpg" alt="픽업 상자와 다양한 딸기 케이크" width="3840" height="1840" fetchpriority="high">
                         </picture>
                         <div class="main-banner-content">
@@ -127,12 +128,21 @@
                             <p class="main-banner-description">좋아하는 케이크를 온라인으로 간편하게 예약해보세요. <br>원하는 날짜에 매장에서 픽업하고, 소중한 순간을 함께하세요.</p>
                             <a class="main-banner-link" href="menu.html#pickup">픽업 예약하기 <span aria-hidden="true">→</span></a>
                         </div>
+                        <!-- 태블릿 픽업 이벤트 문구 -->
+                        <div class="main-banner-content main-banner-tablet-content">
+                            <p class="main-banner-eyebrow">ONLINE PICK - UP EVENT</p>
+                            <h2 class="main-banner-title">PICK UP YOUR SCOOPIE</h2>
+                            <p class="main-banner-subtitle">오늘의 즐거움, 미리 골라 두세요</p>
+                            <p class="main-banner-description">좋아하는 케이크를 온라인으로 간편하게 예약해보세요.<br>원하는 날짜에 매장에서 픽업하고, 소중한 순간을 함께하세요.</p>
+                            <a class="main-banner-link" href="sub1.html#menu">픽업 예약하기 <span aria-hidden="true">→</span></a>
+                        </div>
                     </article>
 
                     <!-- 메인 배너 케이크 컬렉션 -->
-                    <article class="main-banner-slide" role="group" aria-roledescription="슬라이드" aria-label="2 / 4: 케이크 컬렉션" aria-hidden="true" inert>
+                    <article class="main-banner-slide main-banner-slide-cake" role="group" aria-roledescription="슬라이드" aria-label="2 / 4: 케이크 컬렉션" aria-hidden="true" inert>
                         <picture>
-                            <source media="(max-width: 768px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==">
+                            <source media="(max-width: 480px)" srcset="img/main/banner_mobile_02.jpg">
+                            <source media="(max-width: 768px)" srcset="img/main/banner_tablet_02.jpg">
                             <img class="main-banner-image" src="img/main/banner_02.jpg" alt="다양한 케이크가 진열된 분홍색 쇼케이스" width="1920" height="920">
                         </picture>
                         <div class="main-banner-content">
@@ -142,12 +152,21 @@
                             <p class="main-banner-description">한입 가득 퍼지는 달콤함부터 기분 좋은 설렘까지. <br>SCOOPIE의 다양한 케이크 속에서 나만의 취향을 찾아보세요.</p>
                             <a class="main-banner-link" href="menu.html">메뉴 보러가기 <span aria-hidden="true">→</span></a>
                         </div>
+                        <!-- 태블릿 케이크 컬렉션 문구 -->
+                        <div class="main-banner-content main-banner-tablet-content">
+                            <p class="main-banner-eyebrow">SCOOPIE CAKE MENU</p>
+                            <h2 class="main-banner-title">FIND YOUR FAVORITE</h2>
+                            <p class="main-banner-subtitle">오늘의 취향을 골라보세요</p>
+                            <p class="main-banner-description">상큼한 과일 케이크부터 깊고 진한 초콜릿 케이크까지,<br>SCOOPIE의 다양한 케이크 속에서 나만의 달콤함을 찾아보세요.</p>
+                            <a class="main-banner-link" href="sub1.html#menu">메뉴 자세히 보기 <span aria-hidden="true">→</span></a>
+                        </div>
                     </article>
 
                     <!-- 메인 배너 매장 소개 -->
-                    <article class="main-banner-slide" role="group" aria-roledescription="슬라이드" aria-label="3 / 4: SCOOPIE 매장 소개" aria-hidden="true" inert>
+                    <article class="main-banner-slide main-banner-slide-house" role="group" aria-roledescription="슬라이드" aria-label="3 / 4: SCOOPIE 매장 소개" aria-hidden="true" inert>
                         <picture>
-                            <source media="(max-width: 768px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==">
+                            <source media="(max-width: 480px)" srcset="img/main/banner_mobile_03.jpg">
+                            <source media="(max-width: 768px)" srcset="img/main/banner_tablet_03.jpg">
                             <img class="main-banner-image" src="img/main/banner_03.jpg" alt="크림색과 분홍색으로 꾸며진 SCOOPIE 하우스" width="1920" height="920">
                         </picture>
                         <div class="main-banner-content">
@@ -155,14 +174,23 @@
                             <h2 class="main-banner-title">WELCOME TO SCOOPIE HOUSE</h2>
                             <p class="main-banner-subtitle">달콤한 하루를 만나는 곳</p>
                             <p class="main-banner-description">좋아하는 케이크와 편안한 휴식 한 조각. <br>SCOOPIE에서 기분 좋은 순간을 만나보세요.</p>
-                            <a class="main-banner-link" href="sub3.html#store-guide">가까운 매장 찾기 <span aria-hidden="true">→</span></a>
+                            <a class="main-banner-link" href="sub3.html#store-guide">SCOOPIE 매장 안내 <span aria-hidden="true">→</span></a>
+                        </div>
+                        <!-- 태블릿 매장 소개 문구 -->
+                        <div class="main-banner-content main-banner-tablet-content">
+                            <p class="main-banner-eyebrow">SCOOPIE HOUSE</p>
+                            <h2 class="main-banner-title">WELCOME TO SCOOPIE HOUSE</h2>
+                            <p class="main-banner-subtitle">잠깐의 여유도 달콤하게 즐겨요</p>
+                            <p class="main-banner-description">좋아하는 케이크와 음료를 곁에 두고,<br>SCOOPIE에서 기분 좋은 휴식을 즐겨보세요.</p>
+                            <a class="main-banner-link" href="sub3.html#store-guide">SCOOPIE 매장 안내 <span aria-hidden="true">→</span></a>
                         </div>
                     </article>
 
                     <!-- 메인 배너 신메뉴 -->
-                    <article class="main-banner-slide" role="group" aria-roledescription="슬라이드" aria-label="4 / 4: 신메뉴 컬렉션" aria-hidden="true" inert>
+                    <article class="main-banner-slide main-banner-slide-new" role="group" aria-roledescription="슬라이드" aria-label="4 / 4: 신메뉴 컬렉션" aria-hidden="true" inert>
                         <picture>
-                            <source media="(max-width: 768px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==">
+                            <source media="(max-width: 480px)" srcset="img/main/banner_mobile_04.jpg">
+                            <source media="(max-width: 768px)" srcset="img/main/banner_tablet_04.jpg">
                             <img class="main-banner-image" src="img/main/banner_04.jpg" alt="초콜릿 체리, 딸기 말차, 무화과 케이크로 구성한 신메뉴 3종" width="1920" height="920">
                         </picture>
                         <div class="main-banner-content">
@@ -172,9 +200,21 @@
                             <p class="main-banner-description">진한 초콜릿과 향긋한 말차, 달콤한 무화과까지. <br>서로 다른 매력을 담은 세 가지 케이크를 만나보세요.</p>
                             <a class="main-banner-link" href="menu.html#new">신메뉴 보러가기 <span aria-hidden="true">→</span></a>
                         </div>
+                        <!-- 태블릿 신메뉴 컬렉션 문구 -->
+                        <div class="main-banner-content main-banner-tablet-content">
+                            <p class="main-banner-eyebrow">SCOOPIE NEW COLLECTION</p>
+                            <h2 class="main-banner-title">A NEW LAYER OF JOY</h2>
+                            <p class="main-banner-subtitle">새로운 맛으로 즐거움을 더해요</p>
+                            <p class="main-banner-description">진한 체리 초코부터 딸기 말차, 무화과 생크림까지.<br>서로 다른 매력을 담은 세 가지 신메뉴를 만나보세요.</p>
+                            <a class="main-banner-link" href="sub1.html#menu">신메뉴 자세히 보기 <span aria-hidden="true">→</span></a>
+                        </div>
                     </article>
                 </div>
             </div>
+
+            <!-- 메인 배너 좌우 이동 -->
+            <button class="main-banner-side main-banner-side-prev" type="button" data-banner-prev aria-label="이전 배너 보기"></button>
+            <button class="main-banner-side main-banner-side-next" type="button" data-banner-next aria-label="다음 배너 보기"></button>
 
             <!-- 메인 배너 페이지 표시 -->
             <div class="main-banner-pagination" role="group" aria-label="배너 선택">
