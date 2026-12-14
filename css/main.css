@@ -103,6 +103,14 @@
 .main-banner-side-prev { left: 0; }
 .main-banner-side-next { right: 0; }
 
+/* PC 배너 이동 영역은 절반으로 줄이고 링크 클릭을 우선 처리 */
+@media (min-width: 769px) {
+    .main-banner-side { width: 5%; }
+    .main-banner-track { position: relative; z-index: 4; pointer-events: none; }
+    .main-banner-content { z-index: 4; pointer-events: none; }
+    .main-banner-content .main-banner-link { pointer-events: auto; }
+}
+
 /* 메인 배너 페이지 표시 */
 .main-banner-pagination {
     position: absolute;
@@ -1457,18 +1465,21 @@
 
 /* 모바일 메인 배너 시안: 360 × 390 사진과 하단 크림색 그라데이션 위 왼쪽 문구 */
 @media (max-width: 480px) {
-    .main-banner-viewport { height: auto; aspect-ratio: 360 / 390; }
+    .main-banner-viewport { height: calc(108.3333cqw + 1.5rem); aspect-ratio: auto; }
     .main-banner-slide { background: var(--color-vanilla); }
-    .main-banner-slide picture { top: 0; }
-    .main-banner .main-banner-slide::after { z-index: 0; background: linear-gradient(to bottom, transparent 45%, color-mix(in srgb, var(--color-vanilla) 80%, transparent) 72%, var(--color-vanilla) 94%); content: ""; }
-    .main-banner .main-banner-tablet-content { align-items: flex-start; justify-content: flex-end; padding: 0 clamp(1.25rem, 5.5556cqw, 1.625rem) 1.25rem; text-align: left; }
+    .main-banner-slide picture { top: 0; bottom: 1.5rem; }
+    .main-banner .main-banner-slide::after { bottom: 1.5rem; z-index: 0; background: linear-gradient(to bottom, transparent 45%, color-mix(in srgb, var(--color-vanilla) 80%, transparent) 72%, var(--color-vanilla) 94%); content: ""; }
+    .main-banner .main-banner-tablet-content { align-items: flex-start; justify-content: flex-end; padding: 0 clamp(1.25rem, 5.5556cqw, 1.625rem) 2.75rem; text-align: left; }
     .main-banner-tablet-content .main-banner-eyebrow { font-size: clamp(.625rem, 3.3333cqw, .875rem); letter-spacing: .12em; }
     .main-banner-tablet-content .main-banner-title { margin-top: .25rem; font-size: clamp(1.125rem, 6.1111cqw, 1.625rem); letter-spacing: -.025em; }
     .main-banner-slide-house .main-banner-title { font-size: clamp(1rem, 5cqw, 1.25rem); }
     .main-banner-tablet-content .main-banner-subtitle { margin-top: .25rem; font-size: clamp(.8125rem, 3.8889cqw, 1.0625rem); }
     .main-banner-tablet-content .main-banner-description { display: none; }
     .main-banner-tablet-content .main-banner-link { min-height: 1.75rem; margin-top: .5rem; font-size: clamp(.75rem, 3.3333cqw, .875rem); }
-    /* 시안은 하단 문구를 중심으로 구성하고 좌우 이동은 사진 영역에서 유지 */
-    .main-banner-pagination { display: none; }
+    /* 링크 아래에 원형 페이지 표시를 두고 좌우 이동은 사진 영역에서 유지 */
+    .main-banner-pagination { display: flex; bottom: -.25rem; }
+    /* 모바일 원형 표시의 크기와 간격은 PC·태블릿보다 작게 배치 */
+    .main-banner-dot { width: 12px; height: 32px; }
+    .main-banner-dot::before { width: 4px; height: 4px; }
     .main-banner-side { inset-block-end: 42%; }
 }
